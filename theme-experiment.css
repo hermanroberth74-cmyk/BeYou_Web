@@ -1,0 +1,6 @@
+/* SAMPLE 1 — warm editorial: gentle painterly corners, familiar Be-You UI */
+:root{--ink:#382c3c;--ink-soft:#66565f;--faint:#867b79;--bg:#f8f3ea;--surface:#fffaf4;--surface-soft:#f0e5dc;--line:#e6d9cd;--sage:#a95541;--sage-dark:#8b4235;--sage-soft:#f4e3d6;--lilac:#f2e7ec}
+body{background:radial-gradient(ellipse 42% 34% at 96% 14%,#eacfae74,transparent 100%),radial-gradient(ellipse 36% 45% at 0% 85%,#d1a5b447,transparent 100%),var(--bg)}
+.topbar{background:#fffaf4e8}.btn:not(.soft):not(.white):not(.outline):not(.flat),.twin-explore{background:#ad573f;border-color:#ad573f;color:#fff}.btn:hover:not(.soft):not(.white):not(.outline):not(.flat){background:#85402e}
+.twin-main-thread,.chat-thread{background:linear-gradient(145deg,#fffaf4,#f6ece8)}.processing-shell{background:radial-gradient(circle at 8% 15%,#f0d7b4,transparent 30%),radial-gradient(circle at 93% 20%,#e3bdb5,transparent 34%),transparent}
+.discover-stage::before{opacity:.9}.twin-avatar{background:radial-gradient(circle at 27% 22%,#fff5d5,#e5b29e)}

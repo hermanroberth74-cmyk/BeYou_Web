@@ -814,3 +814,179 @@ html,body,.app-shell,main#app{max-width:100%;min-width:0}
 @media(max-width:390px){.heritage-intro .slide-visual{height:120px!important;max-height:120px!important;flex-basis:120px!important}}
 .vibe-twin-date-label{font-size:.9rem;margin:16px 0 7px;font-weight:750;color:#7d4e3e}
 .vibe-preview-exchange,.vibe-gallery-exchange{white-space:pre-line;line-height:1.7}
+
+/* Twin Date presented as a clear conversation in both compact and expanded profiles. */
+.vibe-twin-thread{display:flex;flex-direction:column;gap:10px;width:100%;min-width:0;margin:11px 0 14px;}
+.vibe-twin-turn{display:flex;flex-direction:column;align-items:flex-start;max-width:91%;min-width:0;}
+.vibe-twin-turn.mine{align-self:flex-end;align-items:flex-end;}
+.vibe-twin-turn.other{align-self:flex-start;}
+.vibe-twin-speaker{font:650 .69rem/1.35 system-ui,sans-serif;color:#77665d;margin:0 7px 4px;}
+.vibe-twin-bubble{width:fit-content;max-width:100%;min-width:0;padding:10px 13px;border-radius:15px 15px 15px 5px;background:#f0e9e1;color:#392f2a;font:.88rem/1.48 system-ui,sans-serif;overflow-wrap:break-word;word-break:normal;}
+.vibe-twin-turn.mine .vibe-twin-bubble{background:#e3ece4;color:#2c4034;border-radius:15px 15px 5px 15px;}
+.vibe-words-preview{min-width:0;overflow:visible;}
+.vibe-words-preview blockquote,.vibe-gallery-profile blockquote{display:block;max-width:100%;height:auto;max-height:none;overflow:visible;white-space:normal;overflow-wrap:break-word;word-break:normal;line-height:1.48;padding-block:3px;}
+.vibe-discover-refresh .vibe-info{height:auto;max-height:none;overflow:visible;}
+.vibe-gallery-profile{overflow:visible;}
+@media(max-width:700px){.vibe-words-preview blockquote{font-size:clamp(1.05rem,4.7vw,1.32rem);line-height:1.48}.vibe-twin-bubble{font-size:.83rem;line-height:1.45;padding:9px 11px}.vibe-twin-turn{max-width:94%}}
+
+/* Be-You 2026-11-29: compact four-step story and in-chat onboarding */
+.steps-visual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;width:100%;padding:20px 10px}
+.steps-visual>div{background:rgba(255,255,255,.66);border:1px solid rgba(70,65,58,.12);border-radius:17px;padding:20px 15px;display:flex;flex-direction:column;gap:12px;min-height:105px}
+.steps-visual b{font-size:22px;color:#8e664f}.steps-visual span{font-size:16px;line-height:1.35;color:#3d3a35;font-weight:600}
+.twin-guided{padding:18px;border-top:1px solid rgba(100,90,75,.12);background:rgba(245,239,231,.55);display:grid;gap:11px}
+.twin-guided>strong{font-size:16px;line-height:1.5}.twin-guided .chat-chips{display:flex;gap:9px;flex-wrap:wrap}
+.twin-guided .chip-btn{white-space:normal;text-align:left}.twin-guided .chip-btn:disabled{opacity:.42;cursor:not-allowed}
+@media (max-width:640px){.steps-visual{gap:8px;padding:9px 0}.steps-visual>div{padding:12px 10px;min-height:85px}.steps-visual b{font-size:16px}.steps-visual span{font-size:13px}.twin-guided{padding:14px}}
+
+/* 2026-11-29: local conversational Twin and appearance cards inside chat */
+.twin-inline-attraction { margin: 14px 18px 16px; padding: 18px; border: 1px solid #e6d9cd; border-radius: 17px; background: #fffaf5; }
+.twin-inline-attraction .visual-swiper { max-width: 430px; margin: 16px auto 10px; }
+.twin-inline-attraction .visual-swipe-card { max-width: 370px; margin-left: auto; margin-right: auto; }
+.twin-inline-attraction .visual-swipe-card img { object-fit: cover; }
+.twin-inline-attraction .photo-feedback { margin-bottom: 12px; }
+.twin-inline-attraction .visual-swipe-actions { justify-content: center; }
+.twin-inline-attraction .btn { margin-top: 12px; }
+@media (max-width:640px) {
+  .twin-inline-attraction { margin: 10px 9px 14px; padding: 12px; }
+  .twin-inline-attraction .visual-swipe-card { max-height: 340px; }
+}
+
+/* Panel 00: show the process as readable numbered text, not an illustration. */
+.heritage-intro .heritage-slide-layout.step00-text-only{display:block;min-height:0;padding:14px 34px 32px}
+.heritage-intro .step00-text-only .heritage-slide-content{width:100%;max-width:740px;margin:0 auto}
+.be-you-step00-text{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:14px}
+.be-you-step00-text li{display:flex;align-items:baseline;gap:20px;font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;line-height:1.35;color:#2b2924}
+.be-you-step00-text .step00-number{font-variant-numeric:tabular-nums;font-size:.81rem;letter-spacing:.11em;font-weight:700;color:#9b4c37;min-width:2.4em}
+@media(max-width:600px){.heritage-intro .heritage-slide-layout.step00-text-only{padding:10px 22px 24px}.be-you-step00-text{gap:12px;margin-top:18px}.be-you-step00-text li{gap:14px;font-size:1.1rem}}
+
+/* Friendly Twin v3: a focused, full-width conversation with no sidebar or questionnaire. */
+body:has(.twin-full-page) {background:#faf8f4}
+body:has(.twin-full-page) .site-footer {display:none}
+.twin-full-page{padding:18px 20px 36px;min-height:calc(100dvh - 92px);display:flex;justify-content:center;align-items:flex-start}
+.twin-main-shell{width:min(100%,900px);height:min(820px,calc(100dvh - 132px));min-height:480px;display:flex;flex-direction:column;border:1px solid #e8dfd7;border-radius:22px;background:#fff;box-shadow:0 12px 50px #2c20140a;overflow:hidden}
+.twin-main-header{height:82px;min-height:82px;display:flex;align-items:center;gap:14px;padding:12px 23px;border-bottom:1px solid #eee9e4;background:#fff}
+.twin-symbol{background:#f8ece0;color:#9e5841;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:23px}
+.twin-main-header h2{font-size:1.04rem;line-height:1.2;margin:0;font-weight:720;color:#292724}
+.twin-main-header p{margin:5px 0 0;font-size:.78rem;color:#84766d}
+.twin-icon-button{border:0;background:#f8f3ee;color:#7e6557;border-radius:50%;cursor:pointer;font-size:1.25rem;width:36px;height:36px;display:grid;place-items:center;margin-left:auto}
+.twin-main-thread{padding:24px max(16px,5%);flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#fff 15%,#fdfbf9)}
+.twin-turn{max-width:82%;display:flex;flex-direction:column;min-width:0}
+.twin-turn.mine{align-self:flex-end}.twin-turn.other{align-self:flex-start}
+.twin-bubble{font-size:.97rem;line-height:1.5;font-weight:400;padding:12px 17px;border-radius:19px;background:#f4eee8;color:#352f2a;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:none}
+.twin-turn.mine .twin-bubble{background:#dfece7;color:#23372f;border-radius:19px 19px 5px 19px}
+.twin-turn.other .twin-bubble{border-radius:19px 19px 19px 5px}
+.twin-bubble.thinking{color:#8e7c6f;font-style:italic}
+.twin-main-footer{border-top:1px solid #eee6de;padding:13px max(16px,5%) 10px;background:#fff}
+.twin-chat-quick,.twin-chat-more,.twin-card-actions{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.twin-pill{border-radius:22px;border:1px solid #e7ddd4;background:#fff;color:#6d564a;font-size:.82rem;font-weight:550;padding:9px 13px;cursor:pointer;line-height:1.25}
+.twin-pill:hover{background:#fbf4ed}.twin-pill.primary{background:#926550;color:white;border-color:#926550}
+.twin-chat-more{padding-top:2px}
+.twin-composer{display:flex;align-items:end;gap:12px;background:#faf9f7;border:1px solid #e6dfd8;border-radius:20px;padding:10px 11px 10px 16px}
+.twin-composer textarea{border:0!important;outline:0!important;box-shadow:none!important;background:transparent!important;resize:none;flex:1;width:100%;min-height:30px;max-height:120px;font-family:inherit;font-size:.97rem;line-height:1.45;color:#27221f;padding:5px 0}
+.twin-composer button{border:0;background:#936b58;color:white;border-radius:14px;cursor:pointer;width:42px;height:40px;font-size:23px;flex-shrink:0}
+.twin-composer button:disabled{opacity:.55}
+.twin-footnote{text-align:center;font-size:.71rem;color:#8f8177;margin:8px 0 0}
+.twin-chat-card{border:1px solid #e7d9c9;background:#fffaf6;border-radius:18px;padding:17px 20px;align-self:center;width:min(100%,470px);color:#40372f}
+.twin-chat-card strong{display:block;font-size:1rem;margin:6px 0}
+.twin-chat-card p{font-size:.9rem;line-height:1.5;margin:5px 0 15px;color:#67594f}
+.twin-card-eyebrow{letter-spacing:.13em;color:#986b52;font-size:.66rem;font-weight:700}
+.twin-chat-card .twin-card-actions{margin-bottom:0}
+.twin-chat-card.twin-inline-attraction{margin:8px auto 16px;padding:16px;max-width:470px}
+.twin-profile-drawer{padding:16px 27px;background:#faf8f5;border-top:1px solid #e5d9cd;overflow:auto;max-height:35%}
+.twin-profile-drawer .row{margin-bottom:10px}
+.twin-profile-item{display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding:7px 0;border-bottom:1px solid #ebe4de;font-size:.84rem}
+.twin-profile-item span{color:#85756a}.twin-profile-item strong{text-align:right;font-size:.84rem;max-width:65%;overflow-wrap:anywhere}
+@media(max-width:680px){.twin-full-page{padding:0;min-height:calc(100dvh - 70px)}.twin-main-shell{height:calc(100dvh - 70px);min-height:420px;border-radius:0;border-left:0;border-right:0;box-shadow:none}.twin-main-header{min-height:66px;height:66px;padding:10px 17px}.twin-main-thread{padding:16px 14px;gap:12px}.twin-turn{max-width:91%}.twin-bubble{font-size:.93rem;padding:11px 13px}.twin-main-footer{padding:9px 12px 7px}.twin-pill{font-size:.78rem;padding:8px 11px}.twin-chat-quick{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.twin-chat-quick .twin-pill{flex-shrink:0}.twin-chat-card{max-width:100%;padding:14px}.twin-composer{border-radius:16px}}
+
+body:has(.twin-full-page) .env-pill{display:none}
+
+/* Small status line: adds clarity without changing the existing Twin design. */
+.twin-profile-feedback{color:#536e5d;font-weight:600}
+.twin-profile-review-link{border:0;background:none;color:#405d50;text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+
+.twin-profile-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.twin-profile-small{border:1px solid #dfe8df;border-radius:20px;background:#f8faf8;color:#516d5b;padding:5px 10px;font-size:.74rem;cursor:pointer}
+.twin-profile-small:hover{background:#e8f0e9}
+
+/* Be Safe: warm minimal panels, consistent with the existing Be-You UI */
+.safe-page{max-width:1100px}.safe-urgent{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 24px;margin-bottom:24px;border:1px solid #e8cdbb;background:#fff3e9;border-radius:20px}.safe-urgent strong{font-size:1.04rem}.safe-urgent p{margin:5px 0 0;font-size:.84rem}.safe-emergency{background:#9e4938;border-color:#9e4938}.safe-grid{display:grid;grid-template-columns:1.22fr .9fr;gap:20px}.safe-panel{padding:26px;margin-bottom:18px}.safe-panel h3{margin:8px 0 12px}.safe-panel h4{margin:22px 0 10px}.safe-panel .form-field{margin:13px 0}.safe-contact{display:grid;grid-template-columns:1fr 1fr;gap:10px;border-top:1px solid var(--line);padding:4px 0}.safe-actions{display:flex;flex-wrap:wrap;gap:9px;margin:17px 0 8px}.safe-actions .btn{white-space:normal}.safe-status{background:#eef1e8;border-radius:12px;padding:13px;font-size:.85rem;color:#465b4d;margin:15px 0}.safe-overdue{background:#fff0e8;color:#9e4938}.safe-numbers{display:grid;gap:8px}.safe-numbers a{display:flex;align-items:center;gap:16px;border:1px solid var(--line);border-radius:14px;padding:12px;text-decoration:none}.safe-numbers b{min-width:80px;color:#8f4938;font-size:1.15rem}.safe-numbers span{font-size:.84rem}.safe-tip-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}.safe-tip-grid p{font-size:.88rem;margin:0}.safe-privacy{font-size:.76rem;color:var(--ink-soft);margin:7px 0 22px}@media(max-width:760px){.safe-grid,.safe-tip-grid{grid-template-columns:1fr}.safe-urgent{align-items:flex-start;flex-direction:column}.safe-contact{grid-template-columns:1fr;gap:0}.safe-panel{padding:19px}}
+.safe-chat{margin-bottom:20px}.safe-guide-bubble{background:#eef1e8;border-radius:20px 20px 20px 5px;padding:17px 20px;color:#425a4d;max-width:760px;margin:12px 0 16px}.safe-guide-options{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}.safe-guide-options .twin-pill{cursor:pointer}
+
+/* Be-You shared chat inbox and conversational safety -- retains the existing color palette */
+.settings-simple{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.settings-simple .pref-block{min-width:0}
+.chat-inbox-panel{min-width:0}.chat-inbox-panel .twin-full-page{padding:0!important;min-height:0!important}.chat-inbox-panel .twin-main-shell{width:100%!important;max-width:none!important;margin:0!important;min-height:0!important}.chat-inbox-panel .twin-main-thread{min-height:330px;max-height:58vh;overflow-y:auto}.chat-inbox-panel .twin-main-header{position:static}
+.safe-conversation{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow-sm);min-width:0}.safe-chat-thread{padding:20px;display:flex;flex-direction:column;gap:12px;background:linear-gradient(170deg,#fafbf9,#f2f5ef);max-height:62vh;overflow-y:auto;min-height:210px}.safe-chat-thread .bubble{max-width:92%}.safe-chat-thread .bubble.mine{align-self:flex-end}.safe-chat-fields{background:#fff;border:1px solid #e4e9e1;border-radius:17px;padding:20px;display:flex;flex-direction:column;gap:12px}.safe-chat-fields .safe-contact{display:grid;grid-template-columns:1fr 1fr;gap:12px}.safe-chat-fields .safe-actions{display:flex;flex-wrap:wrap;gap:8px}.safe-conversation .safe-guide-options{display:flex;flex-wrap:wrap;gap:8px;padding:15px 19px;background:white;border-top:1px solid var(--line)}.safe-support-footer{padding:13px 19px;background:#fff;border-top:1px solid var(--line);font-size:.84rem;color:var(--ink-soft)}.safe-support-footer a{color:var(--sage-dark);font-weight:700}.safe-inline-call{background:#fff8f1;border-radius:12px;padding:16px;border:1px solid #e9dacb}.safe-inline-call p{margin:8px 0}.chat-inbox-panel .safe-chat-thread{max-height:52vh}.chat-inbox-panel .safe-conversation{height:auto}
+@media(max-width:780px){.settings-simple{grid-template-columns:1fr}.chat-inbox-panel .twin-main-thread{max-height:55vh}.safe-chat-fields .safe-contact{grid-template-columns:1fr}.safe-chat-thread{max-height:55vh}}
+
+/* 2026-11-30: small warm editorial additions. Existing chemistry and vibe styles unchanged. */
+.twin-full-page{display:block;max-width:1180px;margin:0 auto;padding:24px 20px 55px}
+.twin-main-shell{margin:0 auto;width:min(100%,850px);height:min(710px,calc(100dvh - 135px));min-height:475px;border-color:#e4d8cb;box-shadow:0 12px 45px rgba(110,69,46,.055)}
+.twin-below{width:min(100%,850px);margin:18px auto 0;display:grid;gap:14px}
+.twin-below-card{border:1px solid #e6d9cd;border-radius:20px;padding:24px;background:#fffcf8;box-shadow:0 7px 28px rgba(99,64,43,.035)}
+.twin-below-card h3{margin:8px 0 8px;letter-spacing:-.035em;font-size:1.28rem;color:#362d28}
+.twin-below-card p{max-width:610px;margin:0 0 14px;color:#78695f;font-size:.88rem;line-height:1.6}
+.twin-explore{background:linear-gradient(112deg,#f3e5d8,#f7f4ed 68%,#edf0e7);border-color:#e7d5c6}
+.twin-info-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.twin-answers-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.twin-answers-form input{background:#fff;border:1px solid #e7d9ca;border-radius:11px;padding:11px 12px;width:100%;min-width:0}
+.twin-answer-actions{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.twin-answers-form>.tiny{grid-column:1/-1}
+.safe-compose{display:flex;gap:10px;align-items:end;padding:14px 18px 5px;background:#fff;border-top:1px solid #ece1d7}
+.safe-compose textarea{flex:1;min-width:0;resize:vertical;min-height:48px;max-height:140px;border:1px solid #e3d8cd;background:#fffcf8;border-radius:13px;padding:11px 13px;color:var(--ink)}
+.safe-compose-note{margin:0;padding:4px 18px 10px;background:#fff;color:#8a7b71;font-size:.72rem}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+@media(max-width:680px){.twin-full-page{padding:0 0 35px}.twin-main-shell{height:calc(100dvh - 70px);min-height:400px;border-radius:0}.twin-below{padding:0 14px}.twin-info-cards,.twin-answers-form{grid-template-columns:1fr}.twin-below-card{padding:20px}.safe-compose{flex-wrap:wrap}.safe-compose textarea{flex-basis:100%}.safe-compose button{margin-left:auto}}
+
+/* Non-production swipe-card review toolbar, separate preview URL. */
+.preview-vibes-toolbar{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px;padding:13px 20px;background:#fff8ee;border-bottom:1px solid #e8d6c6;color:#805342;font-size:.81rem;font-weight:650}.preview-vibes-toolbar button,.preview-vibes-toolbar a{background:#fff;border:1px solid #dec8b6;border-radius:20px;padding:7px 12px;color:#8f4938;font:inherit;text-decoration:none;cursor:pointer}.twin-attraction-transition small{display:block;color:#86786e;margin-top:10px;font-size:.75rem}
+
+
+/* ===== Close-to-original sharpened palette / lighter sploshes ===== */
+:root{
+  --sage:#b54835;
+  --sage-dark:#872f24;
+  --sage-soft:#f8e6d9;
+  --line:#dfd0c0;
+}
+.logo-dot,.logo-mark,.eyebrow,.small-link,.ghost-link,.btn.flat,.heritage-slide-number,.be-you-step00-text .step00-number{color:#b54835}
+.btn,.btn[aria-pressed="true"]{background:#b54835;border-color:#b54835}
+.btn:hover:not(:disabled){background:#8d3529;border-color:#8d3529}
+.btn.outline{color:#964031;border-color:#cfb29f}
+
+/* Keep original home design, only sharpen existing accent colors slightly */
+.restored-home .heritage-hero::before{
+  background:
+    linear-gradient(154deg, rgba(255,255,255,0) 20%, rgba(246,206,88,.08) 22%, rgba(246,206,88,.22) 26%, rgba(246,206,88,.08) 30%, transparent 34%),
+    linear-gradient(172deg, rgba(255,240,195,0) 0%, rgba(242,206,97,.30) 58%, rgba(236,187,60,.48) 90%, rgba(224,156,43,.60) 100%),
+    #f1d7a3;
+  opacity:.34;
+}
+.restored-home .heritage-hero::after{
+  background:
+    linear-gradient(205deg, transparent 10%, rgba(83,126,198,.08) 13%, rgba(83,126,198,.20) 18%, rgba(83,126,198,.06) 23%, transparent 28%),
+    radial-gradient(circle at 34% 24%, rgba(90,131,201,.22), transparent 42%),
+    linear-gradient(180deg, rgba(214,222,235,.86), rgba(201,213,232,.94));
+  opacity:.28;
+}
+.restored-home .heritage-hero .heritage-abstract img{filter:saturate(1.10) contrast(1.03)}
+
+/* Intro popup: small subtle painterly streaks only in empty spaces */
+.heritage-intro{position:relative;overflow:hidden}
+.heritage-intro::before,.heritage-intro::after{content:"";position:absolute;pointer-events:none;z-index:0}
+.heritage-intro::before{
+  width:180px;height:130px;right:-34px;top:76px;opacity:.22;
+  border-radius:50% 50% 62% 38%/42% 40% 60% 58%;
+  background:
+    linear-gradient(150deg, transparent 8%, rgba(244,201,82,.12) 20%, rgba(244,201,82,.28) 34%, rgba(244,201,82,.08) 46%, transparent 62%),
+    linear-gradient(112deg, transparent 20%, rgba(177,70,53,.12) 31%, transparent 44%),
+    radial-gradient(circle at 28% 56%, rgba(84,125,198,.10), transparent 42%);
+}
+.heritage-intro::after{
+  width:150px;height:110px;left:30px;bottom:98px;opacity:.18;
+  border-radius:56% 44% 45% 55%/49% 58% 42% 51%;
+  background:
+    linear-gradient(220deg, rgba(82,125,200,.20), rgba(82,125,200,.01) 58%),
+    linear-gradient(28deg, transparent 12%, rgba(244,204,88,.10) 24%, rgba(244,204,88,.24) 32%, transparent 44%);
+}
+.heritage-intro .modal-header,.heritage-intro .heritage-slide-layout,.heritage-intro .modal-footer{position:relative;z-index:1}
+.heritage-intro .slide-visual{background:#f3ede3}
