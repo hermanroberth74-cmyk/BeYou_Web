@@ -1834,3 +1834,137 @@ body:has(.chats-conversation) .site-footer{display:none}
 .twin-composer button.twin-voice-toggle:hover{background:#f7e9dd}
 .twin-connection-error{font-size:.73rem;color:#a34132;padding:6px 2px 0}
 @media(max-width:600px){.twin-composer button.twin-voice-toggle{width:34px;height:36px;flex-basis:34px;font-size:16px}.chats-conversation .twin-chat-quick{max-height:140px!important;overflow-y:auto!important;scrollbar-width:thin}}
+
+/* ============================ BE-YOU · v9 ============================
+   Scoped updates: header art, swipe-first Discovery, dual-message falling droplets,
+   intro example and Twin conversation. No changes to the swipe-vibe card screens.
+   ================================================================== */
+/* Different abstract symbol in header; original vivid composition remains in Discovery. */
+.topbar .header-art img {filter:none!important;object-fit:contain;}
+
+/* Landing page: keep the original form/layout while lifting saturation on its SVG artwork. */
+.restored-home .heritage-hero .heritage-abstract img {filter:saturate(1.13) contrast(1.03)!important;}
+
+/* Introduction: no extra eyebrow headings. The close control remains keyboard/touch accessible. */
+.heritage-intro .intro-v9-header {min-height:44px;display:flex;justify-content:flex-end;align-items:center;padding:11px 20px 2px!important;}
+.heritage-intro .intro-v9-header .modal-x {margin:0 2px 0 auto;min-width:36px;min-height:36px;}
+.heritage-intro .intro-example-v9 {width:100%;max-width:740px;margin:6px auto 0;}
+.heritage-intro .intro-example-v9 .intro-example-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;}
+.heritage-intro .intro-example-v9 .intro-example-gallery figure {min-width:0;margin:0;background:#f1ece3;border-radius:12px;overflow:hidden;}
+.heritage-intro .intro-example-v9 .intro-example-gallery img {display:block;width:100%;height:130px;object-fit:cover;}
+.heritage-intro .intro-example-v9 .intro-example-gallery figcaption {color:#76675c;font-size:.67rem;padding:6px 8px;line-height:1.28;}
+.heritage-intro .intro-example-v9 .intro-example-story {margin-top:12px;}
+.heritage-intro .intro-connection-quote {font:italic 1.12rem/1.35 Georgia,serif;color:#844235;padding:13px 15px;background:#f4eadf;border-radius:11px;}
+.heritage-intro .intro-connection-track {display:flex;gap:7px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:.75rem;color:#71665c;margin:12px 0;}
+.heritage-intro .intro-connection-track a {color:#a44937;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+@media (max-width:620px){
+ .heritage-intro .intro-example-v9 .intro-example-gallery img {height:87px;}
+ .heritage-intro .intro-example-v9 .intro-example-gallery figcaption {font-size:.61rem;padding:5px 6px;}
+ .heritage-intro .intro-example-v9 .intro-example-story {margin-top:8px;}
+ .heritage-intro .intro-connection-quote {font-size:.94rem;padding:9px 11px;}
+ .heritage-intro .intro-connection-track {font-size:.67rem;margin:8px 0;}
+}
+
+/* New Twin conversation affordances. Nobody sees portrait cards until agreeing. */
+.twin-attraction-form {display:grid;gap:10px;margin-top:12px;}
+.twin-attraction-form textarea {width:100%;min-height:76px;border:1px solid #d5c7ba;border-radius:11px;padding:12px;background:#fffdf9;color:#332d29;font:inherit;resize:vertical;}
+.twin-attraction-transition .twin-card-actions {gap:8px;flex-wrap:wrap;}
+.twin-chat-quick .explore-pill {color:#1f61b7!important;border:1px solid #efc74b!important;background:linear-gradient(115deg,#fff1ad,#e6effc)!important;font-weight:780!important;}
+.twin-chat-quick .explore-pill:hover {background:linear-gradient(115deg,#ffe47f,#cfddf6)!important;}
+
+/* Discovery fills the available screen on mobile and permits horizontal page swipes. */
+body:has(.studio-v9) .site-footer {display:none!important;}
+.studio-v9.processing-shell {display:flex;flex-direction:column;justify-content:space-between;width:min(1070px,calc(100% - 32px));padding:12px 0 23px;min-height:0;}
+.studio-v9 .studio-vibe-stage {flex:1;min-height:570px;max-height:690px;overflow:hidden;position:relative;touch-action:pan-y;}
+.studio-v9 .studio-vibe-center {top:48%!important;transform:translate(-50%,-50%);z-index:2;pointer-events:none;}
+.studio-v9 .studio-vibe-title {font-family:'Segoe UI',system-ui,sans-serif;font-style:normal!important;font-size:clamp(2.2rem,4.2vw,3rem);font-weight:770;color:#2d2925;white-space:nowrap;margin:0 0 10px;}
+.studio-v9 .chemistry-art {width:clamp(210px,29vw,280px);max-width:280px;margin:0 auto 5px;}
+.studio-v9 .studio-vibe-center #studio-brand-message {font-size:clamp(1.25rem,2.2vw,1.9rem);max-width:420px;min-height:2.5em;margin:4px auto 4px;}
+.studio-v9 .studio-vibe-subtitle {font-size:.92rem;font-weight:720;color:#98503f;margin-top:0;}
+.studio-v9 .studio-v7-cta {flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:7px;margin:0 auto;z-index:5;}
+.studio-v9 .studio-v7-cta #studio-demo-cta {min-width:215px;min-height:48px;}
+.studio-v9 .studio-release-status {margin:0;min-height:21px;font-size:.81rem;font-variant-numeric:tabular-nums;font-weight:650;color:#886c5c;text-align:center;}
+
+/* Each droplet contains TWO chat turns; the entire unit, including its label,
+   drifts and tilts beside the central logo rather than colliding with it. */
+.studio-v9 .studio-float {position:absolute!important;width:clamp(130px,17vw,174px)!important;max-width:none!important;display:flex!important;flex-direction:column!important;gap:5px!important;align-items:stretch!important;margin:0!important;padding:0!important;text-align:left!important;z-index:4!important;border:0!important;background:transparent!important;box-shadow:none!important;pointer-events:auto!important;cursor:pointer;transform-origin:50% 20%;will-change:transform,opacity;animation-duration:19s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;animation-fill-mode:both!important;}
+.studio-v9 .studio-float-label {display:block;position:relative;align-self:center;white-space:nowrap;padding:1px 5px!important;font-size:.63rem!important;letter-spacing:.065em!important;color:#a14939!important;font-weight:770!important;text-transform:uppercase;}
+.studio-v9 .studio-float-dialogue {display:flex;flex-direction:column;gap:4px;position:relative;isolation:isolate;padding:4px 4px 12px;}
+.studio-v9 .studio-float-dialogue:after {content:"";width:14px;height:20px;position:absolute;bottom:-4px;left:45%;background:#e8d2bb;clip-path:polygon(0 0,100% 0,50% 100%);opacity:.85;z-index:-1;}
+.studio-v9 .studio-float-bubble {display:block!important;box-sizing:border-box;font:600 clamp(.66rem,.84vw,.77rem)/1.25 'Segoe UI',system-ui,sans-serif!important;padding:7px 9px!important;max-width:96%!important;width:fit-content!important;min-width:0!important;overflow-wrap:break-word;border:1.5px solid #bca391!important;border-radius:15px 15px 14px 5px!important;color:#41392f!important;background:#fffbf6!important;box-shadow:0 5px 13px #37241416!important;animation:none!important;transform:none!important;opacity:1!important;}
+.studio-v9 .studio-float-bubble.mine {align-self:flex-end!important;margin-left:10px!important;border-radius:15px 15px 4px 14px!important;background:#dfeafa!important;border-color:#9bb8d7!important;color:#314b68!important;}
+.studio-v9 .studio-float-visited .studio-float-label:after {content:' ✓';color:#466f58;}
+.studio-v9 .studio-float:hover {z-index:7!important;animation-play-state:paused!important;filter:saturate(1.12);}
+.studio-v9 .studio-float:focus-visible {outline:3px solid #d55843;outline-offset:3px;border-radius:12px;animation-play-state:paused!important;}
+
+.studio-v9 .studio-float-1{left:1%!important;right:auto!important;top:0!important;bottom:auto!important;animation-name:v9DropLeft!important;animation-delay:-2s!important;}
+.studio-v9 .studio-float-2{right:1%!important;left:auto!important;top:0!important;bottom:auto!important;animation-name:v9DropRight!important;animation-delay:-10s!important;}
+.studio-v9 .studio-float-3{left:3%!important;right:auto!important;top:0!important;bottom:auto!important;animation-name:v9DropLeft!important;animation-delay:-13s!important;}
+.studio-v9 .studio-float-4{right:4%!important;left:auto!important;top:0!important;bottom:auto!important;animation-name:v9DropRight!important;animation-delay:-5s!important;}
+.studio-v9 .studio-float-5{left:2%!important;right:auto!important;top:0!important;bottom:auto!important;animation-name:v9DropLeft!important;animation-delay:-17s!important;}
+
+/* At the 'impact' keyframe the drops rotate away from the title into their lanes. */
+@keyframes v9DropLeft {
+  0% {transform:translate(28px,-195px) rotate(0deg);opacity:0}
+  12% {transform:translate(20px,-65px) rotate(0deg);opacity:.97}
+  24% {transform:translate(9px,35px) rotate(0deg);opacity:1}
+  32% {transform:translate(-1px,105px) rotate(-13deg);opacity:1}
+  40% {transform:translate(-11px,165px) rotate(-5deg);opacity:1}
+  78% {transform:translate(-7px,455px) rotate(1deg);opacity:.96}
+  100% {transform:translate(4px,660px) rotate(4deg);opacity:0}
+}
+@keyframes v9DropRight {
+  0% {transform:translate(-25px,-190px) rotate(0deg);opacity:0}
+  12% {transform:translate(-20px,-65px) rotate(0deg);opacity:.97}
+  24% {transform:translate(-10px,35px) rotate(0deg);opacity:1}
+  32% {transform:translate(4px,102px) rotate(13deg);opacity:1}
+  40% {transform:translate(10px,160px) rotate(5deg);opacity:1}
+  78% {transform:translate(7px,455px) rotate(-1deg);opacity:.96}
+  100% {transform:translate(-4px,660px) rotate(-4deg);opacity:0}
+}
+
+@media (max-width:760px){
+ .studio-v9.processing-shell {height:calc(100dvh - var(--studio-header-height,112px))!important;max-height:calc(100dvh - var(--studio-header-height,112px))!important;padding:4px 0 12px!important;overflow:hidden!important;width:calc(100% - 18px)!important;}
+ .studio-v9 .studio-vibe-stage{flex:1!important;min-height:0!important;height:auto!important;max-height:none!important;margin:0!important;}
+ .studio-v9 .studio-vibe-center {top:46%!important;width:calc(100% - 75px)!important;max-width:315px!important;}
+ .studio-v9 .studio-vibe-title{font-size:clamp(1.75rem,7.7vw,2.4rem)!important;margin:0 0 6px!important;}
+ .studio-v9 .chemistry-art{width:min(190px,55vw)!important;max-width:190px!important;margin:0 auto 3px!important;}
+ .studio-v9 .studio-vibe-center #studio-brand-message{font-size:clamp(1.15rem,4.5vw,1.58rem)!important;min-height:2.6em!important;margin:1px auto 2px!important;max-width:260px!important;}
+ .studio-v9 .studio-vibe-subtitle{font-size:.83rem!important;}
+ .studio-v9 .studio-v7-cta{padding-bottom:0!important;gap:7px!important;}
+ .studio-v9 .studio-v7-cta #studio-demo-cta{min-height:45px;padding:10px 20px!important;}
+ .studio-v9 .studio-release-status{font-size:.73rem!important;}
+ .studio-v9 .studio-float{width:clamp(116px,32vw,145px)!important;max-width:none!important;}
+ .studio-v9 .studio-float-label{font-size:.49rem!important;}
+ .studio-v9 .studio-float-dialogue{gap:3px;padding:3px 2px 7px;}
+ .studio-v9 .studio-float-bubble{font-size:clamp(.59rem,2.4vw,.68rem)!important;line-height:1.19!important;padding:6px 7px!important;}
+ .studio-v9 .studio-float-1,.studio-v9 .studio-float-3,.studio-v9 .studio-float-5{left:0!important;}
+ .studio-v9 .studio-float-2,.studio-v9 .studio-float-4{right:0!important;}
+}
+@media(max-width:390px){
+ .studio-v9 .studio-vibe-center{top:47%!important;}
+ .studio-v9 .studio-vibe-title{font-size:1.7rem!important;}
+ .studio-v9 .chemistry-art{width:155px!important;}
+ .studio-v9 .studio-vibe-center #studio-brand-message{font-size:1.17rem!important;}
+ .studio-v9 .studio-float{width:120px!important;}
+ .studio-v9 .studio-float-bubble{font-size:.59rem!important;}
+}
+@media(prefers-reduced-motion:reduce){.studio-v9 .studio-float{animation:none!important;opacity:1!important;transform:none!important;top:auto!important;bottom:2%!important;}.studio-v9 .studio-float:nth-of-type(3),.studio-v9 .studio-float:nth-of-type(4),.studio-v9 .studio-float:nth-of-type(5){display:none!important;}}
+
+/* v9 visibility polish: the central title always reads above moving chat droplets. */
+.studio-v9 .studio-vibe-center {z-index:6!important;}
+.studio-v9 .studio-float {z-index:4!important;}
+@media (max-width:760px){
+ .studio-v9 .studio-float {width:clamp(103px,28vw,130px)!important;}
+ .studio-v9 .studio-float-bubble{font-size:clamp(.57rem,2.25vw,.66rem)!important;padding:6px 7px!important;}
+}
+@media (max-width:390px){.studio-v9 .studio-float{width:103px!important}.studio-v9 .studio-float-bubble{font-size:.57rem!important}}
+
+.heritage-intro [data-intro-swipe]{touch-action:pan-y;}
+/* Small bubbles should still be legible on real phones. */
+@media (max-width:760px){
+ .studio-v9 .studio-float{width:clamp(112px,31vw,140px)!important;}
+ .studio-v9 .studio-float-label{font-size:.56rem!important;}
+ .studio-v9 .studio-float-bubble{font-size:clamp(.62rem,2.7vw,.7rem)!important;line-height:1.21!important;}
+}
+@media (max-width:390px){.studio-v9 .studio-float{width:112px!important}.studio-v9 .studio-float-bubble{font-size:.62rem!important}}

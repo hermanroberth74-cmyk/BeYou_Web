@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 140" role="img" aria-label="Be-You abstract mark">
+<path d="M16 23 L71 12 L93 64 L34 82 Z" fill="#226BC9"/>
+<path d="M147 20 C187 18 215 36 201 78 C193 106 150 102 137 67 Z" fill="#F8C52D"/>
+<path d="M36 115 Q77 76 111 102 Q151 120 193 110" fill="none" stroke="#283744" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M91 39 Q120 -1 137 31 Q153 65 124 78 Q101 92 87 69 Z" fill="none" stroke="#D62F3E" stroke-width="9" stroke-linecap="round"/>
+<rect x="160" y="102" width="34" height="14" rx="2" transform="rotate(-20 160 102)" fill="#D62F3E"/>
+<circle cx="68" cy="87" r="24" fill="#94AEA3" opacity=".92"/>
+<circle cx="207" cy="18" r="5" fill="#226BC9"/>
+</svg>
