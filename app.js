@@ -96,7 +96,8 @@
     {label:'01 · Talk to your twin',title:'Tell your twin about you.',copy:'Tell your twin who you are, what you are looking for, and what kind of person you are drawn to. Give it enough nuance, values, humour, style, and attraction cues so it can represent you more faithfully than a normal profile ever could.',note:'You stay in control of what you share and update.',visual:`<div class="twin-visual"><div class="twin-orb">YOU</div><span class="twin-link"></span><div class="twin-orb accent">TWIN</div><small>Your twin learns your voice, style, and intentions</small></div>`},
     {label:'02 · Explore virtual dates',title:'The twin explores virtual dates.',copy:'Your twin explores hypothetical conversations and date dynamics with other twins. It looks for chemistry, values, humour, attraction, and the subtle things that can make two people click before you ever have to judge a conventional profile.',note:'It handles the early compatibility work for you.',visual:`<div class="network-visual"><span class="node you">YOU</span><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><i class="orbit o1"></i><i class="orbit o2"></i><small>Fictional connection exploration</small></div>`},
     {label:'03 · Swipe the potential',title:'Swipe the potential connection.',copy:'You explore the potential connection, not a gallery of traditional profiles. The point is to feel the fit first: the vibe, the chemistry, and the sense that this could be someone worth meeting.',note:'No endless swiping on faces.',visual:`<div class="experience-visual"><div class="experience-image"><span class="sun"></span><span class="trail"></span></div><span class="visual-kicker">A POSSIBLE CONNECTION</span><h3>Music. Art. A long walk.</h3><p>Swipe on the vibe</p></div>`},
-    {label:'04 · Chat and meet',title:'Chat and meet.',copy:'If something feels promising, you take over. Start chatting as yourselves and decide if you want to meet in real life. The twin opens the door; the connection is still yours.',note:'The real story starts when the two of you choose it.',visual:`<div class="chat-visual"><div class="mini-bubble left">Our twins talked about jazz.</div><div class="mini-bubble right">So, what should we listen to? 🎶</div><div class="plan-chip"><span>YOUR CHOICE</span><b>Chat · Reveal · Meet →</b></div></div>`}
+    {label:'04 · Chat and meet',title:'Chat and meet.',copy:'If something feels promising, you take over. Start chatting as yourselves and decide if you want to meet in real life. The twin opens the door; the connection is still yours.',note:'The real story starts when the two of you choose it.',visual:`<div class="chat-visual"><div class="mini-bubble left">Our twins talked about jazz.</div><div class="mini-bubble right">So, what should we listen to? 🎶</div><div class="plan-chip"><span>YOUR CHOICE</span><b>Chat · Reveal · Meet →</b></div></div>`},
+    {label:'',title:'A glimpse of the connection.',copy:'No profiles to judge. Just a glimpse of what your twins might discover together.',note:'Illustrative example only · not a real match.',visual:''}
   ];
   function originalSlideVisual(i){return originalSlides[i].visual;}
   const italics = text => text.replace(/\bYou\b/g, '<i>You</i>');
@@ -357,7 +358,7 @@
     document.getElementById('modal-root').innerHTML=`<div class="modal-scrim" data-dismiss="consent"><section class="consent-modal" role="dialog" aria-modal="true" aria-labelledby="consent-modal-title"><div class="row spread"><div class="eyebrow">BE-YOU · EVERYONE DESERVES RESPECT</div><button class="modal-x" data-action="close-modal" aria-label="Close">×</button></div><h2 id="consent-modal-title">A small promise before we connect.</h2><p>Consent must be freely given, specific and ongoing. Anyone can change their mind, at any time. Pressure or silence are not consent; check in, listen and respect boundaries.</p><label class="inline-check consent-confirm"><input type="checkbox" id="consent-gate-check"><span>I understand these principles of sexual consent and agree to respect others' boundaries.</span></label><button class="btn" id="consent-gate-continue" data-action="accept-consent" disabled>Continue to Be-You</button><p class="tiny">This acknowledgement is required to use the prototype. Optional intimate-preference questions are separate and may be skipped.</p></section></div>`;
   }
   function setRoute(next){
-    if(next==='twin' && !store.twinPrivacyAcknowledged){showTwinPrivacyGate();return;}
+    if((next==='twin'||(next==='messages'&&selectedInbox==='twin')) && !store.twinPrivacyAcknowledged){showTwinPrivacyGate();return;}
     // Discover always opens the original chemistry screen first.
     // Only its explicit release button can reveal the daily vibe collection.
     if(next==='discover')next='studio';
@@ -376,7 +377,13 @@
     route=next;render();window.scrollTo(0,0);
     if(next==='discover' && store.vibeIntroVersion!=='human-art-short-definition-v6')showVibeIntro();
   }
-  function nav(){const items=store.onboardComplete?[['twin','My Twin'],['discover','Discover'],['messages','Chats'],['preferences','Preferences']]:[['home','Home'],['twin','Meet your twin'],['messages','Chats'],['preferences','Preferences']];document.getElementById('main-nav').innerHTML=items.map(([key,label])=>`<button class="nav-btn ${route===key?'active':''}" data-route="${key}">${label}</button>`).join('');document.getElementById('environment-label').textContent='Be-You';document.getElementById('footer-status').textContent=LOCAL?'Human connection · 18+':'Human connection · 18+'}
+  function nav(){
+    const items=[['messages','Chats'],['studio','Discover'],['preferences','Preferences']];
+    const active=route==='twin'?'messages':(route==='discover'?'studio':route);
+    document.getElementById('main-nav').innerHTML=items.map(([key,label])=>`<button class="nav-btn ${active===key?'active':''}" data-route="${key}">${label}</button>`).join('');
+    document.getElementById('environment-label').textContent='Be-You';
+    document.getElementById('footer-status').textContent='Human connection · 18+';
+  }
   function render(){nav();if(route==='home')return renderHome();if(route==='onboard')return renderOnboard();if(route==='studio')return renderStudio();if(route==='twin')return renderTwin();if(route==='discover')return renderDiscover();if(route==='messages')return renderMessages();if(route==='safe')return renderBeSafe();if(route==='preferences')return renderPreferences();setRoute('home')}
   function renderHome(){
     clearInterval(restoredQuoteTimer);
@@ -386,8 +393,47 @@
   function showIntro(){introIndex=0;renderIntro()}
   function renderIntro(){
     const s=originalSlides[introIndex];
-    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim heritage-modal-scrim" data-dismiss="intro"><section class="intro-modal heritage-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title"><div class="modal-header"><span class="eyebrow">BEFORE WE BEGIN</span><button class="modal-x" data-action="close-modal" aria-label="Close introduction">×</button></div><div class="heritage-slide-layout ${introIndex===0?'step00-text-only':''}"><div class="heritage-slide-content"><div class="heritage-slide-heading">${introIndex===0?``:`<span class="heritage-slide-number">0${introIndex}</span><span class="heritage-slide-label">${e(s.label.replace(/^0?\d+\s*[·.:-]\s*/,''))}</span>`}</div><h2 id="intro-title" class="heritage-slide-title">${italics(e(s.title))}</h2><p class="heritage-slide-copy">${italics(e(s.copy))}</p>${introIndex===0?`<ol class="be-you-step00-text"><li><span class="step00-number">01</span><span>Tell your twin about you, what you want, and your type.</span></li><li><span class="step00-number">02</span><span>Your twin explores virtual dates and early compatibility.</span></li><li><span class="step00-number">03</span><span>You swipe the potential connection, not a standard profile.</span></li><li><span class="step00-number">04</span><span>Chat and meet if it feels right.</span></li></ol>`:''}</div>${introIndex===0?'':`<div class="slide-visual" aria-hidden="true">${originalSlideVisual(introIndex)}</div>`}</div><div class="modal-footer"><button class="btn flat" data-action="intro-back" ${introIndex===0?'disabled':''}>← Back</button><div class="dots" aria-label="Step ${introIndex+1} of ${originalSlides.length}">${originalSlides.map((_,i)=>`<i class="${i===introIndex?'active':''}"></i>`).join('')}</div><button class="btn" data-action="intro-next">${introIndex===originalSlides.length-1?'Meet your twin →':'Next →'}</button></div></section></div>`;
+    const isOverview=introIndex===0;
+    const isExample=introIndex===originalSlides.length-1;
+    const isFourth=introIndex===4;
+    const example=`<div class="intro-example" aria-label="Fictional example of a possible connection">
+      <div class="intro-example-gallery">
+        <figure><img src="assets/vibes/human/play-lemons.webp" alt="Hand-painted lemons and blue leaves" loading="lazy"><figcaption>Painting · @isroart</figcaption></figure>
+        <figure><img src="assets/vibes/human/wonder-library.webp" alt="Daylit library with bookshelves" loading="lazy"><figcaption>Photography · @photographybyog</figcaption></figure>
+      </div>
+      <div class="intro-example-story">
+        <span class="intro-example-kicker">A FICTIONAL VIRTUAL DATE</span>
+        <div class="intro-example-line"><b>One twin</b><p>“A quiet bookshop, or getting lost somewhere new?”</p></div>
+        <div class="intro-example-line other"><b>The other twin</b><p>“Bookshop first. Then we can get lost together.”</p></div>
+        <p class="intro-example-explainer">A potential connection in words and art, before anyone sees a conventional profile photo.</p>
+      </div>
+    </div>`;
+    const heading=isOverview?'':isExample?'<span class="heritage-slide-label">A glimpse, not a profile</span>':`<span class="heritage-slide-number">${introIndex}.</span><span class="heritage-slide-label">${e(s.label.replace(/^0?\d+\s*[·.:-]\s*/,''))}</span>`;
+    const body=isOverview?`<ol class="be-you-step00-text">
+      <li><span class="step00-number">1.</span><span>Tell your twin about you, what you're looking for, and your type.</span></li>
+      <li><span class="step00-number">2.</span><span>Your twin explores virtual dates and early compatibility.</span></li>
+      <li><span class="step00-number">3.</span><span>Swipe the potential connection, not a conventional profile.</span></li>
+      <li><span class="step00-number">4.</span><span>Chat and meet if it feels right.</span></li>
+    </ol>`:'';
+    const footerActions=isFourth?`<div class="intro-end-actions"><button class="btn outline intro-secondary" data-action="intro-next">See an example →</button><button class="btn" data-action="intro-meet">Meet your twin →</button></div>`:
+      `<button class="btn" data-action="${isExample?'intro-meet':'intro-next'}">${isExample?'Meet your twin →':'Next →'}</button>`;
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim heritage-modal-scrim" data-dismiss="intro">
+      <section class="intro-modal heritage-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-roledescription="carousel">
+        <div class="modal-header"><span class="eyebrow">${isExample?'SEE THE POSSIBILITY':'BEFORE WE BEGIN'}</span><button class="modal-x" data-action="close-modal" aria-label="Close introduction">×</button></div>
+        <div class="heritage-slide-layout ${isOverview?'step00-text-only':''} ${isExample?'intro-example-layout':''}" data-intro-swipe tabindex="0" aria-label="Introduction, page ${introIndex+1} of ${originalSlides.length}. Swipe left or right to navigate.">
+          <div class="heritage-slide-content"><div class="heritage-slide-heading">${heading}</div>
+            <h2 id="intro-title" class="heritage-slide-title">${italics(e(s.title))}</h2>
+            <p class="heritage-slide-copy">${italics(e(s.copy))}</p>${body}
+          </div>
+          ${isExample?example:isOverview?'':`<div class="slide-visual" aria-hidden="true">${originalSlideVisual(introIndex)}</div>`}
+        </div>
+        <div class="modal-footer"><button class="btn flat" data-action="intro-back" ${isOverview?'disabled':''}>← Back</button>
+          <div class="intro-progress"><div class="dots" aria-label="Page ${introIndex+1} of ${originalSlides.length}">${originalSlides.map((_,i)=>`<i class="${i===introIndex?'active':''}"></i>`).join('')}</div><span class="intro-swipe-hint">← Swipe →</span></div>
+          ${footerActions}
+        </div>
+      </section></div>`;
   }
+  function goMeetTwin(){document.getElementById('modal-root').innerHTML='';store.stage=0;save();if(!store.twinPrivacyAcknowledged)showTwinPrivacyGate();else{selectedInbox='twin';setRoute('messages');}}
   const fields=(group,key,label,type='text',opts={},full=false)=>{const val=store[group]?.[key]??'';let input;if(type==='select'){input=`<select data-group="${group}" name="${key}">${Object.entries(opts).map(([v,n])=>`<option value="${e(v)}" ${String(val)===v?'selected':''}>${e(n)}</option>`).join('')}</select>`}else if(type==='textarea'){input=`<textarea data-group="${group}" name="${key}" placeholder="${e(opts.placeholder||'')}" rows="3">${e(val)}</textarea>`}else input=`<input data-group="${group}" name="${key}" type="${type}" value="${e(val)}" placeholder="${e(opts.placeholder||'')}" ${opts.min?`min="${opts.min}"`:''} ${opts.max?`max="${opts.max}"`:''}>`;return `<label class="form-field ${full?'full':''}"><span>${e(label)}</span>${input}${opts.note?`<small>${e(opts.note)}</small>`:''}</label>`};
   const stepTitles=[['A little about you.','The basics help us understand who might be relevant. Nothing needs to sound impressive.'],['Tell me who you are.','Five starting points, not a personality test. Answer in your own words. Skip anything you don’t want to share.'],['Your type. Your terms.','Attraction matters too. Describe your preferences, non-negotiables, and where you’re flexible.'],['Explore what catches your eye.',''],['The ways you love.','What feels natural when you give and receive affection? Choose as many as you like.'],['Add photos','Optional photos for twin-assisted attraction matching. You can change them any time.']];
   function renderOnboard(){const n=Math.min(5,store.stage||0),meta=stepTitles[n];app.innerHTML=`<div class="wrap-narrow onboard-layout page-enter"><div class="eyebrow">YOUR FIRST CHAPTER · ${n+1} OF 6</div><div class="stepper">${Array.from({length:6},(_,i)=>`<i class="${i<=n?'done':''}"></i>`).join('')}</div><div class="onboard-title"><h2>${meta[0]}</h2>${meta[1]?`<p>${meta[1]}</p>`:''}</div><div class="onboard-form">${n===0?basicForm():n===1?deeperForm():n===2?physicalForm():n===3?calibrationForm():n===4?affectionOnboardForm():photoUploadForm()}${n!==3?`<div class="onboard-actions"><button class="btn outline" data-action="step-back" ${n===0?'disabled':''}>← Back</button><button class="btn" data-action="${n===5?'complete-onboard':'step-next'}">${n===5?(editingPhotosFromTwin?'Save & return to My Twin →':'Explore chemistry →'):'Continue →'}</button></div>`:`<div class="onboard-actions"><button class="btn outline" data-action="step-back">← Back</button><button class="btn soft" data-action="skip-calib">Continue to affection →</button></div>`}</div></div>`}
@@ -550,10 +596,15 @@
         store.twinLastProfileUpdate=changed.length?`Twin draft updated: ${changed.map(key=>TWIN_FIELDS.find(x=>x[0]===key)?.[1]||key).slice(0,3).join(', ')}${changed.length>3?' + more':''}`:'No new profile details confirmed from this reply.';
       }else store.twinLastProfileUpdate='Conversation received. No profile update was confirmed.';
       store.guidedMessages.push({mine:false,text:result.reply||'Could you tell me a bit more?'});
+      if(store.twinVoiceReplies)readTwinAloud(result.reply||'');
       if(result.suggest_attraction&&!store.ratings.length)store.twinAttractionOffer=true;
       save();
     }catch(err){twinMessageError=err.message;store.guidedMessages.push({mine:false,text:'I couldn’t reach Qwen just now. Check the local Twin AI window, then try again.'});save();}
     finally{twinBusy=false;if(route==='messages'&&selectedInbox==='twin')renderMessages();else renderTwin();}
+  }
+  function readTwinAloud(message){
+    if(!message||!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
+    try{window.speechSynthesis.cancel();const utt=new SpeechSynthesisUtterance(String(message).slice(0,3500));utt.rate=1;utt.lang=navigator.language||'en-US';window.speechSynthesis.speak(utt);}catch(_){notice('Spoken replies are not available in this browser.');}
   }
   function twinMessages(){
     if(!store.guidedMessages.length){store.guidedMessages=[{mine:false,text:"Hi! I’m your guide and your digital twin. I’m here to get to know the real you. Share as much or as little as you feel comfortable with — you can always change your mind. First things first: what should I call you?"}];save();}
@@ -589,9 +640,9 @@
       ${showCards?`<div class="twin-chat-card twin-inline-attraction"><div class="row spread"><strong>A little about attraction</strong><button class="twin-icon-button" data-action="inline-attraction" aria-label="Close attraction cards">×</button></div><p>These are fictional appearance examples. Go with your instinct; no need to overthink it.</p>${calibrationForm()}<button type="button" class="twin-pill" data-action="share-photo-summary">Talk about my choices</button></div>`:''}
       </div>
       ${store.twinProfileOpen?`<section class="twin-profile-drawer"><div class="row spread"><strong>What I've learned so far</strong><button class="twin-icon-button" data-action="twin-profile-toggle">×</button></div><p class="tiny">Draft notes, not a psychological assessment. Tell your twin to correct anything inaccurate.</p>${profileHtml}<div class="twin-card-actions"><button class="twin-pill" data-action="twin-clear-profile">Start fresh</button></div></section>`:''}
-      <footer class="twin-main-footer"><div class="twin-chat-quick"><button type="button" class="twin-pill" data-action="twin-prompt" data-prompt="What would you like to know about me next?">Get to know me</button><button type="button" class="twin-pill" data-action="attraction-conversation">♡ Attraction</button><button type="button" class="twin-pill" data-action="open-studio">Explore Discovery</button><button type="button" class="twin-pill" data-action="twin-profile-toggle">My story${complete?' · '+complete:''}</button><button type="button" class="twin-pill" data-action="twin-more">More ···</button></div>
+      <footer class="twin-main-footer"><div class="twin-chat-quick"><button type="button" class="twin-pill" data-action="twin-prompt" data-prompt="What would you like to know about me next?">Get to know me</button><button type="button" class="twin-pill" data-action="attraction-conversation">♡ Attraction</button><button type="button" class="twin-pill" data-action="open-studio">Explore virtual dates →</button><button type="button" class="twin-pill" data-action="twin-profile-toggle">My story${complete?' · '+complete:''}</button><button type="button" class="twin-pill" data-action="twin-more">More ···</button></div>
       ${store.twinMoreOpen?`<div class="twin-chat-more"><button type="button" class="twin-pill" data-action="open-privacy">AI & privacy</button><button type="button" class="twin-pill" data-action="open-studio">Explore virtual dates</button><button type="button" class="twin-pill" data-action="twin-prompt" data-prompt="How does Be-You work?">Ask about Be-You</button></div>`:''}
-      <form id="twin-form" class="twin-composer"><textarea id="twin-text" rows="1" placeholder="Say whatever's on your mind…" aria-label="Message your Twin" maxlength="6500"></textarea><button type="submit" ${twinBusy?'disabled':''} aria-label="Send message">➜</button></form><p class="twin-footnote">${store.twinLastProfileUpdate?`<span class="twin-profile-feedback">${e(store.twinLastProfileUpdate)} · <button type="button" class="twin-profile-review-link" data-action="twin-profile-toggle">Review my story</button></span><br>`: ''}${twinMessageError?'Connection issue: '+e(twinMessageError):'You decide what to share · <button type="button" class="twin-profile-review-link" data-action="open-privacy">About AI &amp; your data</button>'}</p></footer>
+      <form id="twin-form" class="twin-composer"><textarea id="twin-text" rows="1" placeholder="Say whatever's on your mind…" aria-label="Message your Twin" maxlength="6500"></textarea><button class="twin-mic" type="button" data-action="dictate" data-target="twin-text" aria-label="Speak to type a message" title="Dictate with your browser’s speech service; review before sending">🎙</button><button type="submit" ${twinBusy?'disabled':''} aria-label="Send message">➜</button></form><div class="twin-voice-row"><button type="button" class="twin-voice-replies ${store.twinVoiceReplies?'on':''}" data-action="twin-voice-toggle" aria-pressed="${!!store.twinVoiceReplies}">${store.twinVoiceReplies?'🔊 Spoken replies on':'🔈 Spoken replies off'}</button><span>Mic uses browser speech recognition, which may process audio externally. Review before sending.</span></div><p class="twin-footnote">${store.twinLastProfileUpdate?`<span class="twin-profile-feedback">${e(store.twinLastProfileUpdate)} · <button type="button" class="twin-profile-review-link" data-action="twin-profile-toggle">Review my story</button></span><br>`: ''}${twinMessageError?'Connection issue: '+e(twinMessageError):'You decide what to share · <button type="button" class="twin-profile-review-link" data-action="open-privacy">About AI &amp; your data</button>'}</p></footer>
       </div>${route==='twin'?twinBelowChat():''}</div>`;
     const thread=document.getElementById('chat-thread');if(thread)thread.scrollTop=thread.scrollHeight;
     if(LOCAL && twinConnection==='checking')twinConnect();
@@ -797,7 +848,7 @@
       const history=store.demoMessages[selected.id]||[];
       content=`<div class="surface chat-shell"><div class="chat-head"><div class="twin-avatar">✧</div><div><h3>${e(vibePerson(selected))}</h3><p>Fictional chat example · not delivered</p></div></div><div class="chat-thread" id="chat-thread"><div class="bubble">So apparently our twins have had an imaginary first conversation. Where should we start? 😄</div>${history.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><form id="demo-message-form" class="compose"><textarea id="demo-message" rows="2" maxlength="2000" placeholder="Write a demo message…"></textarea><button class="btn" type="submit">Send ↗</button></form></div>`;
     }
-    app.innerHTML=`<div class="wrap app-page page-enter"><div class="page-head"><div><div class="eyebrow">YOUR CONVERSATIONS</div><h2>Chats<span class="serif">.</span></h2><p>Your Twin and Be Safe are always available. Real-user messaging is not yet connected.</p></div></div><div class="inbox-grid"><div class="surface inbox-list"><div class="section-label" style="padding:19px 18px 9px">PINNED</div><button class="inbox-item ${selectedInbox==='twin'?'active':''}" data-action="inbox" data-id="twin"><strong>✦ My Twin</strong><span>Talk about yourself or your dates</span></button><button class="inbox-item ${selectedInbox==='safe'?'active':''}" data-action="inbox" data-id="safe"><strong>♡ Be Safe</strong><span>Safety, contacts & check-ins</span></button>${incoming.length?`<div class="section-label" style="padding:19px 18px 9px">EXAMPLE CONNECTIONS</div>${incoming.map(v=>`<button class="inbox-item ${selectedInbox===v.id?'active':''}" data-action="inbox" data-id="${v.id}"><strong>${e(vibePerson(v))}</strong><span>Fictional connection</span></button>`).join('')}`:`<p class="tiny" style="padding:12px 18px">No connection previews selected yet.</p>`}</div><div class="chat-inbox-panel ${selectedInbox==='twin'?'twin-inbox-panel':''}">${content}</div></div></div>`;
+    app.innerHTML=`<div class="wrap app-page page-enter chats-page"><div class="page-head"><div><div class="eyebrow">YOUR CONVERSATIONS</div><h2>Chats<span class="serif">.</span></h2><p>Your Twin and Be Safe are always available. Real-user messaging is not yet connected.</p></div></div><div class="inbox-grid"><div class="surface inbox-list"><div class="section-label" style="padding:19px 18px 9px">PINNED</div><button class="inbox-item ${selectedInbox==='twin'?'active':''}" data-action="inbox" data-id="twin"><strong>✦ My Twin</strong><span>Talk about yourself or your dates</span></button><button class="inbox-item ${selectedInbox==='safe'?'active':''}" data-action="inbox" data-id="safe"><strong>♡ Be Safe</strong><span>Safety, contacts & check-ins</span></button>${incoming.length?`<div class="section-label" style="padding:19px 18px 9px">EXAMPLE CONNECTIONS</div>${incoming.map(v=>`<button class="inbox-item ${selectedInbox===v.id?'active':''}" data-action="inbox" data-id="${v.id}"><strong>${e(vibePerson(v))}</strong><span>Fictional connection</span></button>`).join('')}`:`<p class="tiny" style="padding:12px 18px">No connection previews selected yet.</p>`}</div><div class="chat-inbox-panel ${selectedInbox==='twin'?'twin-inbox-panel':''}">${content}</div></div></div>`;
     const thread=document.getElementById('chat-thread');if(thread)thread.scrollTop=thread.scrollHeight;
     if(selectedInbox==='twin'&&LOCAL&&twinConnection==='checking')twinConnect();
   }
@@ -848,7 +899,7 @@
       return;
     }
     if(action && action.startsWith('safe-')){safeHandle(action);return;}
-    if(action==='begin-twin'){if(!document.getElementById('twin-gate-agree')?.checked)return;store.twinPrivacyAcknowledged=true;store.onboardComplete=true;save();document.getElementById('modal-root').innerHTML='';setRoute('twin');return;}
+    if(action==='begin-twin'){if(!document.getElementById('twin-gate-agree')?.checked)return;store.twinPrivacyAcknowledged=true;store.onboardComplete=true;selectedInbox='twin';save();document.getElementById('modal-root').innerHTML='';setRoute('messages');return;}
     if(action==='twin-confirm-field'){
       const key=btn.dataset.field, value=store.twinProfile?.[key];
       if(!TWIN_FIELDS.some(x=>x[0]===key)||!normalize(value))return;
@@ -862,6 +913,12 @@
       const input=document.getElementById('twin-text');
       if(input){input.value=`Please correct what you know about my ${key}. The accurate information is: `;input.focus();}
       return;
+    }
+    if(action==='twin-voice-toggle'){
+      if(!('speechSynthesis' in window)){notice('This browser does not support spoken replies.');return;}
+      store.twinVoiceReplies=!store.twinVoiceReplies;save();
+      if(!store.twinVoiceReplies)window.speechSynthesis.cancel();
+      redrawTwin();notice(store.twinVoiceReplies?'Spoken replies enabled.':'Spoken replies disabled.');return;
     }
     if(action==='twin-profile-toggle'){store.twinProfileOpen=!store.twinProfileOpen;save();redrawTwin();return;}
     if(action==='twin-more'){store.twinMoreOpen=!store.twinMoreOpen;save();redrawTwin();return;}
@@ -903,7 +960,8 @@
     if(action==='dismiss-vibe-intro'){store.vibeIntroSeen=true;store.vibeIntroVersion='human-art-short-definition-v6';save();document.getElementById('modal-root').innerHTML='';return}
     if(action==='artist-submissions-info'){notice('Artist submissions are planned, but not open in this prototype. A submission form and rights agreement will be added later.');return}
     if(action==='close-modal'){document.getElementById('modal-root').innerHTML='';return}
-    if(action==='intro-next'){if(introIndex<originalSlides.length-1){introIndex++;renderIntro()}else{document.getElementById('modal-root').innerHTML='';store.stage=0;save();showTwinPrivacyGate()}return}
+    if(action==='intro-next'){if(introIndex<originalSlides.length-1){introIndex++;renderIntro()}else goMeetTwin();return}
+    if(action==='intro-meet'){goMeetTwin();return}
     if(action==='intro-back'){introIndex=Math.max(0,introIndex-1);renderIntro();return}
     if(action==='edit-private-photos'){editingPhotosFromTwin=true;store.stage=5;save();setRoute('onboard');return}
     if(action==='step-next'){advanceStep();return}if(action==='step-back'){store.stage=Math.max(0,store.stage-1);save();renderOnboard();return}
@@ -919,11 +977,10 @@
       const recognition=new Recognition();window.__beYouSpeech=recognition;
       recognition.lang=document.documentElement.lang==='sv'?'sv-SE':(navigator.language||'en-US');
       recognition.interimResults=false;recognition.continuous=true;
-      const initial=target.value.trim();
-      recognition.onresult=event=>{const words=Array.from(event.results).slice(event.resultIndex).filter(r=>r.isFinal).map(r=>r[0]?.transcript||'').join(' ').trim();if(!words)return;target.value=[target.value.trim(),words].filter(Boolean).join(' ');target.dispatchEvent(new Event('input',{bubbles:true}));};
+            recognition.onresult=event=>{const words=Array.from(event.results).slice(event.resultIndex).filter(r=>r.isFinal).map(r=>r[0]?.transcript||'').join(' ').trim();if(!words)return;target.value=[target.value.trim(),words].filter(Boolean).join(' ');target.dispatchEvent(new Event('input',{bubbles:true}));};
       recognition.onerror=event=>{if(event.error!=='aborted')notice('Voice input unavailable: '+event.error+'. You can type your answer instead.');};
-      recognition.onend=()=>{if(window.__beYouSpeech===recognition)window.__beYouSpeech=null;btn.classList.remove('recording');btn.textContent='🎙 Speak my answer';};
-      try{recognition.start();btn.classList.add('recording');btn.textContent='■ Stop speaking';}catch(err){window.__beYouSpeech=null;notice('Could not start voice input: '+err.message)}
+      recognition.onend=()=>{if(window.__beYouSpeech===recognition)window.__beYouSpeech=null;btn.classList.remove('recording');btn.textContent=btn.dataset.target==='twin-text'?'🎙':'🎙 Speak my answer';};
+      try{recognition.start();btn.classList.add('recording');btn.textContent=btn.dataset.target==='twin-text'?'■':'■ Stop speaking';}catch(err){window.__beYouSpeech=null;notice('Could not start voice input: '+err.message)}
       return;
     }
     if(action==='affection-toggle'){
@@ -957,7 +1014,7 @@
     if(action==='media-prev'||action==='media-next'){shiftGallery(action==='media-next'?1:-1);return}
     if(action==='vibe-pass'||action==='vibe-like'){galleryOpen=false;flagVibe(action==='vibe-like'?'like':'pass');return}
     if(action==='reset-vibes'){store.likes={};store.mediaIndex=0;store.vibeIndex='2';save();renderDiscover();return}
-    if(action==='inbox'){selectedInbox=btn.dataset.id;renderMessages();return}
+    if(action==='inbox'){selectedInbox=btn.dataset.id;if(selectedInbox==='twin'&&!store.twinPrivacyAcknowledged){showTwinPrivacyGate();return;}renderMessages();return}
     if(action==='save-preferences'){save();notice('Your answers are saved in this browser. To update the local twin, share changes in chat.');return}
     if(action==='share-looks'){if(!LOCAL||!backendState?.started)return;const p=store.physical;const lines=[['Attraction',p.appearance],['Hard limits',p.limits],['Flexibility',p.flex],['What grows attraction',p.expression]].filter(x=>normalize(x[1])).map(x=>`${x[0]}: ${x[1]}`);if(!lines.length){notice('Describe some preferences first.');return}if(!confirm('Send these NON-INTIMATE preferences to your private local AI twin for modelling?'))return;try{await api('/api/chat',{mode:'twin',message:'I want you to remember these voluntarily shared attraction preferences as preferences, NOT personality diagnoses:\n'+lines.join('\n')});backendState=await api('/api/state');notice('Sent explicitly to your local Twin.')}catch(err){notice(err.message)}return}
     if(action==='remove-private-photo'){store.privatePhotos.splice(Number(btn.dataset.index),1);save();renderOnboard();return}
@@ -994,12 +1051,29 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
     }
     if(ev.target.id==='twin-form'){ev.preventDefault();const input=document.getElementById('twin-text');const msg=input?.value||'';if(input)input.value='';if(input)delete input.dataset.helpMode;await sendGuidedMessage(msg,'chat')}if(ev.target.id==='demo-message-form'){ev.preventDefault();const input=document.getElementById('demo-message');const text=normalize(input?.value);if(!text)return;if(selectedInbox==='twin'){setRoute('twin');return}const arr=store.demoMessages[selectedInbox]||[];arr.push({mine:true,text:first(text,2000)});arr.push({mine:false,text:'Thanks for your message. This conversation is only an interaction preview.'});store.demoMessages[selectedInbox]=arr;save();renderMessages()}});
   document.addEventListener('keydown',ev=>{
+    if(document.querySelector('.heritage-intro') && ['ArrowLeft','ArrowRight'].includes(ev.key) && !ev.target.closest('input,textarea,button')){ev.preventDefault();const next=introIndex+(ev.key==='ArrowRight'?1:-1);if(next>=0&&next<originalSlides.length){introIndex=next;renderIntro();}return;}
     if(galleryOpen){if(ev.key==='Escape'){ev.preventDefault();galleryOpen=false;document.getElementById('modal-root').innerHTML='';return;}if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();shiftGallery(ev.key==='ArrowRight'?1:-1);return;}}if(ev.key==='Escape'&&document.querySelector('.modal-scrim')){if(document.querySelector('.vibe-intro-scrim')){store.vibeIntroSeen=true;store.vibeIntroVersion='human-art-short-definition-v6';save()}document.getElementById('modal-root').innerHTML='';return}if(ev.key==='Enter'&&!ev.shiftKey&&ev.target.id==='twin-text'){ev.preventDefault();ev.target.closest('form')?.requestSubmit()}});
   // Image failures are visible instead of appearing as a blank swipe card.
   document.addEventListener('error',ev=>{
     const img=ev.target;if(!img.matches?.('.visual-swipe-card img'))return;
     img.closest('.visual-swipe-card')?.querySelector('.photo-asset-error')?.removeAttribute('hidden');
   },true);
+  // Swipe left/right on the introduction, without interfering with normal vertical scrolling.
+  let introGesture=null;
+  document.addEventListener('pointerdown',ev=>{
+    const slide=ev.target.closest('[data-intro-swipe]');
+    if(!slide||ev.target.closest('button,a,input,textarea'))return;
+    introGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};
+  });
+  document.addEventListener('pointerup',ev=>{
+    if(!introGesture||introGesture.id!==ev.pointerId)return;
+    const dx=ev.clientX-introGesture.x,dy=ev.clientY-introGesture.y;
+    introGesture=null;
+    if(!document.querySelector('.heritage-intro')||Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;
+    const next=introIndex+(dx<0?1:-1);
+    if(next>=0&&next<originalSlides.length){introIndex=next;renderIntro();}
+  });
+  document.addEventListener('pointercancel',()=>{introGesture=null});
   // Review the fictional chat log with swipe gestures; no AI guesses become source evidence.
   let studioGesture=null;
   document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.studio-log-card');if(!card||route!=='studio'||ev.target.closest('button,textarea,input'))return;studioGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};});

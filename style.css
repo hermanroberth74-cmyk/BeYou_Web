@@ -1369,3 +1369,130 @@ body:has(.twin-full-page) .env-pill{display:none}
     --mobile-art-width:40%;
   }
 }
+
+/* ===========================================================
+   DEC 01 · CONVERSATIONAL INTRO UX (v5)
+   Changes scoped to intro panels, combined Chats + voice controls.
+   Original hero artwork and other screens remain unchanged.
+   =========================================================== */
+.heritage-intro .heritage-slide-number{font-size:clamp(2.4rem,4.7vw,3.55rem);letter-spacing:-.07em;font-weight:650}
+.heritage-intro [data-intro-swipe]{touch-action:pan-y;outline-offset:-4px}
+.heritage-intro [data-intro-swipe]:focus-visible{outline:2px solid #b6533c}
+.heritage-intro .modal-header .eyebrow{letter-spacing:.13em}
+.heritage-intro .intro-progress{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:80px}
+.heritage-intro .intro-swipe-hint{font-size:10px;letter-spacing:.035em;color:#9e8d7f;white-space:nowrap}
+.heritage-intro .intro-end-actions{display:flex;align-items:center;gap:9px;justify-content:flex-end;flex-wrap:wrap}
+.heritage-intro .intro-end-actions .btn{min-width:0;padding:12px 18px;font-size:.86rem}
+.heritage-intro .intro-end-actions .btn.outline{color:#a34836;border-color:#cba998;background:#fffcf8}
+.heritage-intro .intro-end-actions .btn.outline:hover{background:#f8e9df}
+
+/* A real example of the *connection*, never a fake user profile. */
+.heritage-intro .intro-example-layout{
+  display:block!important;
+  padding:12px 32px 28px;
+  min-height:0;
+  overflow-y:auto;
+}
+.heritage-intro .intro-example-layout .heritage-slide-content{margin:0 auto 18px;max-width:900px}
+.heritage-intro .intro-example-layout .heritage-slide-heading{margin-bottom:2px}
+.heritage-intro .intro-example-layout .heritage-slide-label{font-size:.77rem;letter-spacing:.12em;text-transform:uppercase;font-weight:750;color:#ad5440}
+.heritage-intro .intro-example-layout .heritage-slide-title{font-size:clamp(1.6rem,3vw,2.4rem);font-weight:680;line-height:1.15;margin:7px 0 8px}
+.heritage-intro .intro-example-layout .heritage-slide-copy{max-width:710px;font-size:.93rem}
+.heritage-intro .intro-example{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:20px;align-items:stretch}
+.heritage-intro .intro-example-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+.heritage-intro .intro-example-gallery figure{margin:0;border-radius:12px;overflow:hidden;background:#ece9e2;border:1px solid #e8dfd3;min-width:0}
+.heritage-intro .intro-example-gallery img{width:100%;height:220px;object-fit:cover;display:block}
+.heritage-intro .intro-example-gallery figcaption{font-size:.64rem;letter-spacing:.018em;line-height:1.35;color:#7a675e;background:#fffdf9;padding:7px 9px}
+.heritage-intro .intro-example-story{border:1px solid #eadfd4;background:#f6eee7;border-radius:13px;padding:15px 16px;min-width:0}
+.heritage-intro .intro-example-kicker{display:block;color:#a5503b;font-size:.66rem;font-weight:760;letter-spacing:.11em;margin-bottom:12px}
+.heritage-intro .intro-example-line{max-width:92%;margin:0 12% 9px 0}
+.heritage-intro .intro-example-line.other{margin:0 0 9px 8%}
+.heritage-intro .intro-example-line b{display:block;font-size:.67rem;font-weight:700;color:#795b4e;margin:0 4px 3px}
+.heritage-intro .intro-example-line p{border-radius:11px 11px 11px 3px;background:#fffdf9;color:#403731;font-size:.83rem;padding:10px 11px;margin:0;line-height:1.48}
+.heritage-intro .intro-example-line.other p{background:#dde8e3;border-radius:11px 11px 3px 11px}
+.heritage-intro .intro-example-explainer{font-size:.75rem;line-height:1.5;color:#6b5c53;margin:14px 0 0}
+
+/* Twin microphone and opt-in spoken replies. Speech recognition can be cloud processed. */
+.twin-composer button.twin-mic{color:#9e4938;background:transparent;border:1px solid #e9cfc1;box-shadow:none;width:40px;height:40px;border-radius:12px;font-size:19px;display:grid;place-items:center;white-space:nowrap}
+.twin-composer button.twin-mic:hover,.twin-composer button.twin-mic.recording{background:#f4e3d8;border-color:#c2775d}
+.twin-composer button.twin-mic.recording{color:#b44236}
+.twin-voice-row{display:flex;align-items:center;flex-wrap:wrap;gap:7px 12px;padding:6px 3px 0}
+.twin-voice-row .twin-voice-replies{border:0;background:transparent;color:#9f4834;font-weight:650;font-size:.74rem;cursor:pointer;padding:1px 0;text-decoration:underline;text-underline-offset:2px}
+.twin-voice-row .twin-voice-replies.on{color:#376657}
+.twin-voice-row span{color:#887b72;font-size:.68rem;line-height:1.3}
+
+@media(max-width:800px){
+  .heritage-intro .heritage-slide-heading{gap:9px}
+  .heritage-intro .heritage-slide-number{font-size:clamp(2.2rem,8vw,3rem)}
+  .heritage-intro .intro-example-layout{padding:0 20px 14px!important}
+  .heritage-intro .intro-example-layout .heritage-slide-content{margin-bottom:14px}
+  .heritage-intro .intro-example-layout .heritage-slide-title{font-size:clamp(1.45rem,6.1vw,1.9rem)!important;margin:5px 0 8px}
+  .heritage-intro .intro-example-layout .heritage-slide-copy{font-size:.87rem}
+  .heritage-intro .intro-example{display:block}
+  .heritage-intro .intro-example-gallery{gap:8px;margin-bottom:12px}
+  .heritage-intro .intro-example-gallery img{height:clamp(110px,22dvh,175px)}
+  .heritage-intro .intro-example-gallery figcaption{font-size:.6rem;padding:5px 6px}
+  .heritage-intro .intro-example-story{padding:12px 13px}
+  .heritage-intro .intro-example-line p{font-size:.8rem;padding:8px 10px}
+  .heritage-intro .intro-example-explainer{font-size:.73rem;margin-top:8px}
+}
+@media(max-width:600px){
+  .heritage-intro .modal-footer{gap:6px!important}
+  .heritage-intro .intro-progress{min-width:50px}
+  .heritage-intro .intro-swipe-hint{font-size:9px}
+  .heritage-intro .intro-end-actions{width:100%;justify-content:space-between;gap:7px}
+  .heritage-intro .intro-end-actions .btn{flex:1;min-width:0!important;padding:10px 8px!important;font-size:.77rem}
+  .heritage-intro .modal-footer:has(.intro-end-actions){flex-wrap:wrap}
+  .heritage-intro .modal-footer:has(.intro-end-actions)>.btn.flat{order:0}
+  .heritage-intro .modal-footer:has(.intro-end-actions)>.intro-progress{order:1}
+  .heritage-intro .modal-footer:has(.intro-end-actions)>.intro-end-actions{order:2}
+  .heritage-intro .step00-text-only .be-you-step00-text li{align-items:baseline;gap:11px}
+  .heritage-intro .step00-text-only .step00-number{min-width:1.8em;font-size:.93rem}
+  .twin-composer{gap:6px!important;padding-left:9px!important}
+  .twin-composer button.twin-mic{width:35px;height:36px;font-size:17px}
+  .twin-voice-row span{font-size:.62rem}
+}
+@media(prefers-reduced-motion:reduce){.heritage-intro *{scroll-behavior:auto}}
+
+/* Small-screen chats: one place for My Twin and all conversations, without a long list before the chat. */
+@media(max-width:700px){
+  .chats-page{padding-top:9px!important;padding-bottom:24px!important}
+  .chats-page>.page-head{display:none!important}
+  .chats-page .inbox-grid{display:flex;flex-direction:column;gap:8px}
+  .chats-page .inbox-list{
+    display:flex;flex-direction:row;align-items:stretch;gap:6px;
+    min-height:0!important;overflow-x:auto;overflow-y:hidden;
+    padding:5px!important;border-radius:14px;scrollbar-width:thin;
+    flex:0 0 auto;
+  }
+  .chats-page .inbox-list .section-label,.chats-page .inbox-list p.tiny{display:none!important}
+  .chats-page .inbox-list .inbox-item{
+    flex:0 0 auto;width:auto;min-width:105px;max-width:170px;
+    padding:10px 12px!important;border-radius:10px;
+    display:flex;flex-direction:column;gap:2px;white-space:normal;
+  }
+  .chats-page .inbox-list .inbox-item strong{font-size:.87rem}
+  .chats-page .inbox-list .inbox-item span{font-size:.65rem;line-height:1.2}
+  .chats-page .chat-inbox-panel .twin-main-shell{
+    min-height: min(570px, calc(100dvh - 174px))!important;
+    height: calc(100dvh - 174px)!important;
+    max-height:700px;
+  }
+  .chats-page .chat-inbox-panel .twin-main-thread{min-height:0!important;max-height:none!important}
+  .chats-page .chat-inbox-panel .twin-full-page{padding:0!important;min-height:0!important}
+}
+@media(max-width:390px){
+  .heritage-intro .intro-example-gallery img{height:128px!important}
+  .heritage-intro .intro-example-story{padding:10px 12px}
+  .heritage-intro .intro-example-gallery{margin-bottom:9px}
+}
+/* Back is a text action, not a second primary CTA. Preserve contrast on mobile tap/hover. */
+.heritage-intro .modal-footer .btn.flat,
+.heritage-intro .modal-footer .btn.flat:hover:not(:disabled),
+.heritage-intro .modal-footer .btn.flat:active{
+  color:#a54c38!important;
+  background:transparent!important;
+  border-color:transparent!important;
+  transform:none!important;
+  box-shadow:none!important;
+}
