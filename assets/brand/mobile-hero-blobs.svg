@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="710" viewBox="0 0 412 710" role="img" aria-label="Yellow upper-right shape meeting a blue-grey lower-right shape">
+  <!-- EDITABLE MOBILE BLOBS: edit each named path in Inkscape or Figma.
+       This is a background, not the artwork: the original Be-You shapes are a separate HTML image.
+       412x710 is the design canvas; website CSS stretches it to the mobile hero dimensions. -->
+  <path id="yellow-blob" fill="#F4DD93" d="M 294,-60 C 256,28 264,106 297,165 C 331,226 326,266 306,312 C 299,328 303,347 331,359 C 378,380 443,341 484,264 L 484,-60 Z"/>
+  <path id="grey-blue-blob" fill="#DCE2E6" d="M 483,321 C 411,309 359,321 325,347 C 288,376 270,410 247,457 C 210,534 194,625 204,760 L 483,760 Z"/>
+</svg>

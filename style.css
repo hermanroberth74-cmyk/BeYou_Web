@@ -1202,3 +1202,126 @@ body:has(.twin-full-page) .env-pill{display:none}
 /* intro overview wording / feel */
 .heritage-intro .step00-text-only .heritage-slide-title{margin-top:4px!important}
 .heritage-intro .step00-text-only .heritage-slide-copy{font-size:1.06rem;line-height:1.55}
+
+
+
+/* =============================================================
+   MOBILE HERO · DESKTOP COMPOSITION REPRODUCTION · v3
+   Only this landing section changes; desktop layout is untouched.
+   Edit these values to reposition the artwork without editing JS:
+     --mobile-art-top:   vertical position from top of HERO
+     --mobile-art-right: distance from right side of HERO
+     --mobile-art-width: artwork width as % of phone width
+   To reshape the two blobs open assets/brand/mobile-hero-blobs.svg
+   in Inkscape/Figma, or simply draw on the included PNG layout guide.
+   ============================================================= */
+@media (max-width:760px){
+  .restored-home .heritage-hero{
+    --mobile-art-top: 49%;
+    --mobile-art-right: 1.5%;
+    --mobile-art-width: 46%;
+    box-sizing:border-box!important;
+    min-height:max(690px, calc(100svh - 94px))!important;
+    padding:0 6.2% 28px!important;
+    overflow:hidden!important;
+    isolation:isolate!important;
+    background-color:#FAF6EE!important;
+    background-image:url('assets/brand/mobile-hero-blobs.svg')!important;
+    background-repeat:no-repeat!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+  }
+  /* The two legacy CSS ovals caused the detached dot effect. */
+  .restored-home .heritage-hero::before,
+  .restored-home .heritage-hero::after{content:none!important;display:none!important}
+  /* The experimental extra blue dash/red line was never requested. */
+  .restored-home .heritage-hero .hero-copy::after,
+  .restored-home .heritage-hero .hero-side::before{content:none!important;display:none!important}
+  .restored-home .heritage-hero .hero-copy{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:100%!important;
+    padding-top:clamp(128px, 17svh, 164px)!important;
+    margin:0!important;
+    position:relative;
+    z-index:2!important;
+  }
+  .restored-home .heritage-hero h1{
+    max-width:100%!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+  }
+  .restored-home .heritage-hero .catchphrase{
+    margin-top:18px!important;
+    max-width:64%!important;
+    font-size:clamp(.98rem,4.1vw,1.14rem)!important;
+    line-height:1.4!important;
+    position:relative;
+    z-index:2;
+  }
+  /* Shift action downward, leaving the artwork beside the button, not under it. */
+  .restored-home .heritage-hero .hero-actions{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:flex-start!important;
+    justify-content:flex-start!important;
+    gap:10px!important;
+    margin-top:clamp(74px, 11svh, 110px)!important;
+    z-index:3!important;
+    position:relative!important;
+    max-width:51%!important;
+  }
+  .restored-home .heritage-hero .hero-actions .btn{
+    min-width:0!important;
+    width:min(190px,100%)!important;
+    padding:13px 15px!important;
+    border-radius:12px!important;
+  }
+  .restored-home .heritage-hero .ready{font-size:.92rem!important;white-space:nowrap!important}
+  /* Original colorful Be-You artwork, moved to where the two blobs meet. */
+  .restored-home .heritage-hero .heritage-abstract{
+    box-sizing:border-box!important;
+    position:absolute!important;
+    left:auto!important;
+    right:var(--mobile-art-right)!important;
+    top:var(--mobile-art-top)!important;
+    bottom:auto!important;
+    width:var(--mobile-art-width)!important;
+    max-width:none!important;
+    height:auto!important;
+    transform:none!important;
+    opacity:1!important;
+    z-index:2!important;
+    pointer-events:none!important;
+    filter:none!important;
+  }
+  .restored-home .heritage-hero .heritage-abstract img{
+    width:100%!important;
+    height:auto!important;
+    display:block!important;
+    opacity:1!important;
+    filter:none!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+  }
+  .restored-home .heritage-hero .hero-side{
+    position:absolute!important;
+    left:6.2%!important;
+    right:auto!important;
+    top:auto!important;
+    bottom:7%!important;
+    z-index:2!important;
+    margin:0!important;
+    padding:0!important;
+  }
+}
+@media (max-width:390px){
+  .restored-home .heritage-hero{
+    --mobile-art-top:49.5%;
+    --mobile-art-right:1%;
+    --mobile-art-width:47%;
+    min-height:max(670px, calc(100svh - 95px))!important;
+  }
+  .restored-home .heritage-hero .hero-copy{padding-top:clamp(122px, 16svh, 151px)!important}
+  .restored-home .heritage-hero .catchphrase{max-width:61%!important}
+}
