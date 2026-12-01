@@ -23,7 +23,7 @@
   if(PREVIEW_MODE){store.onboardComplete=true;store.consentAcknowledged=true;store.vibeIndex=store.vibeIndex||'2';}
   const save = () => {try {localStorage.setItem(KEY, JSON.stringify(store));} catch {notice('Browser storage is unavailable. Your draft may not be saved.');}};
   let route = PREVIEW_MODE ? 'discover' : 'home'; // Preview is a separate, explicitly requested design sandbox.
-  let studioIndex=0, studioEditing=false;
+  let studioIndex=0, studioEditing=false, studioReviewOpen=false;
   let abstractLast=-1, abstractStudio=1;
   function nextAbstract(){let next=(Math.floor(Math.random()*7)+1); if(abstractLast>0&&next>=abstractLast)next++; abstractLast=next;return next;}
   const artPath=n=>`assets/art/personality-abstract-${String(n).padStart(2,'0')}.svg`;
@@ -367,10 +367,10 @@
       consentGate(next);return;
     }
     clearInterval(restoredQuoteTimer);restoredQuoteTimer=null;
-    if(next!=='studio'){clearInterval(studioInterval);studioInterval=null;}
+    if(next!=='studio'){clearInterval(studioInterval);studioInterval=null;studioReviewOpen=false;const overlay=document.querySelector('#modal-root .studio-overlay');if(overlay)overlay.remove();}
     if(next==='studio'&&route!=='studio'){
       if(!store.studioStartedAt)store.studioStartedAt=Date.now();
-      abstractStudio=nextAbstract();studioEditing=false;studioIndex=0;save();
+      abstractStudio=nextAbstract();studioEditing=false;studioReviewOpen=false;studioIndex=0;save();
     }
     if(next==='discover')prepareDailyDemo();
     if(next!=='discover'&&galleryOpen){document.getElementById('modal-root').innerHTML='';galleryOpen=false;}
@@ -378,16 +378,16 @@
     if(next==='discover' && store.vibeIntroVersion!=='human-art-short-definition-v6')showVibeIntro();
   }
   function nav(){
-    const items=[['messages','Chats'],['studio','Discover'],['preferences','Preferences']];
+    const items=[['messages','Messages'],['studio','Discover'],['preferences','Preferences']];
     const active=route==='twin'?'messages':(route==='discover'?'studio':route);
     document.getElementById('main-nav').innerHTML=items.map(([key,label])=>`<button class="nav-btn ${active===key?'active':''}" data-route="${key}">${label}</button>`).join('');
-    document.getElementById('environment-label').textContent='Be-You';
+    const env=document.getElementById('environment-label');if(env)env.textContent='Be-You';
     document.getElementById('footer-status').textContent='Human connection · 18+';
   }
   function render(){nav();if(route==='home')return renderHome();if(route==='onboard')return renderOnboard();if(route==='studio')return renderStudio();if(route==='twin')return renderTwin();if(route==='discover')return renderDiscover();if(route==='messages')return renderMessages();if(route==='safe')return renderBeSafe();if(route==='preferences')return renderPreferences();setRoute('home')}
   function renderHome(){
     clearInterval(restoredQuoteTimer);
-    app.innerHTML=`<div class="restored-home page-enter"><section class="heritage-hero"><div class="hero-copy"><p class="want" style="font-size:clamp(2rem, 5vw, 4rem)">I want</p><h1 id="authLine" aria-live="polite"></h1><p class="catchphrase">Show people the Real <i>You</i>.</p><div class="hero-actions"><span class="ready">Ready to…</span><button class="btn heritage-cta" data-action="intro">Be-You <span aria-hidden="true">→</span></button></div></div><div class="heritage-abstract" aria-hidden="true"><img src="${artPath(nextAbstract())}" alt="" width="600" height="420"></div><div class="hero-side"><span id="authCount">01 / 04</span><span class="side-line"></span></div></section>${LOCAL&&backendState?.started?'<div class="heritage-resume"><button class="btn outline small" data-action="resume-twin">Continue with my existing Twin →</button></div>':''}</div>`;
+    app.innerHTML=`<div class="restored-home page-enter"><section class="heritage-hero"><div class="hero-copy"><p class="want" style="font-size:clamp(2rem, 5vw, 4rem)">I want</p><h1 id="authLine" aria-live="polite"></h1><p class="catchphrase">Show people the Real <i>You</i>.</p><div class="hero-actions"><span class="ready">Ready to…</span><button class="btn heritage-cta" data-action="intro">Be-You <span aria-hidden="true">→</span></button></div></div><div class="heritage-abstract" aria-hidden="true"><img src="${artPath(nextAbstract())}" alt="" width="600" height="420"></div><div class="hero-side"><span id="authCount">01 / 04</span><span class="side-line"></span></div></section>${LOCAL&&backendState?.started?'<div class="heritage-resume"><button class="btn outline small" data-action="resume-twin">Continue with my existing Twin</button></div>':''}</div>`;
     startRestoredAuthenticity();
   }
   function showIntro(){introIndex=0;renderIntro()}
@@ -415,11 +415,12 @@
       <li><span class="step00-number">3.</span><span>Swipe the potential connection, not a conventional profile.</span></li>
       <li><span class="step00-number">4.</span><span>Chat and meet if it feels right.</span></li>
     </ol>`:'';
-    const footerActions=isFourth?`<div class="intro-end-actions"><button class="btn outline intro-secondary" data-action="intro-next">See an example →</button><button class="btn" data-action="intro-meet">Meet your twin →</button></div>`:
-      `<button class="btn" data-action="${isExample?'intro-meet':'intro-next'}">${isExample?'Meet your twin →':'Next →'}</button>`;
+    const footerActions=isFourth?`<div class="intro-end-actions"><button class="btn outline intro-secondary" data-action="intro-next">See an example</button><button class="btn" data-action="intro-meet">Meet your twin</button></div>`:
+      isExample?`<div class="intro-end-actions"><button class="btn" data-action="intro-meet">Meet your twin</button></div>`:'';
+    const introDots=`<div class="dots intro-clickable-dots" role="group" aria-label="Introduction pages">${originalSlides.map((_,i)=>`<button type="button" class="intro-step-dot ${i===introIndex?'active':''}" data-action="intro-go" data-index="${i}" aria-label="Go to introduction page ${i+1} of ${originalSlides.length}" ${i===introIndex?'aria-current="step"':''}></button>`).join('')}</div>`;
     document.getElementById('modal-root').innerHTML=`<div class="modal-scrim heritage-modal-scrim" data-dismiss="intro">
       <section class="intro-modal heritage-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-roledescription="carousel">
-        <div class="modal-header"><span class="eyebrow">${isExample?'SEE THE POSSIBILITY':'BEFORE WE BEGIN'}</span><button class="modal-x" data-action="close-modal" aria-label="Close introduction">×</button></div>
+        <div class="modal-header"><span class="eyebrow">${isExample?'A POSSIBLE CONNECTION':'HOW BE-YOU WORKS'}</span><button class="modal-x" data-action="close-modal" aria-label="Close introduction">×</button></div>
         <div class="heritage-slide-layout ${isOverview?'step00-text-only':''} ${isExample?'intro-example-layout':''}" data-intro-swipe tabindex="0" aria-label="Introduction, page ${introIndex+1} of ${originalSlides.length}. Swipe left or right to navigate.">
           <div class="heritage-slide-content"><div class="heritage-slide-heading">${heading}</div>
             <h2 id="intro-title" class="heritage-slide-title">${italics(e(s.title))}</h2>
@@ -427,10 +428,7 @@
           </div>
           ${isExample?example:isOverview?'':`<div class="slide-visual" aria-hidden="true">${originalSlideVisual(introIndex)}</div>`}
         </div>
-        <div class="modal-footer"><button class="btn flat" data-action="intro-back" ${isOverview?'disabled':''}>← Back</button>
-          <div class="intro-progress"><div class="dots" aria-label="Page ${introIndex+1} of ${originalSlides.length}">${originalSlides.map((_,i)=>`<i class="${i===introIndex?'active':''}"></i>`).join('')}</div><span class="intro-swipe-hint">← Swipe →</span></div>
-          ${footerActions}
-        </div>
+        <div class="modal-footer intro-minimal-footer"><div class="intro-progress">${introDots}</div>${footerActions}</div>
       </section></div>`;
   }
   function goMeetTwin(){document.getElementById('modal-root').innerHTML='';store.stage=0;save();if(!store.twinPrivacyAcknowledged)showTwinPrivacyGate();else{selectedInbox='twin';setRoute('messages');}}
@@ -468,18 +466,14 @@
   function studioDemoTick(){
     if(route!=='studio'){clearInterval(studioInterval);studioInterval=null;return;}
     const open=releaseIsOpen();
-    const clock=document.getElementById('studio-demo-clock');
-    const message=document.getElementById('studio-brand-message');
-    const bar=document.getElementById('studio-demo-bar');
     const cta=document.getElementById('studio-demo-cta');
-    const releaseTime=document.getElementById('studio-release-time');
-    if(clock)clock.textContent=open?'Today’s fictional connections are ready':`Next release in ${timeUntilRelease()}`;
-    if(releaseTime)releaseTime.textContent=RELEASE_MODE==='demo'?'TEST MODE · 2 minutes after entering Discovery':`Daily at ${releaseLabel()} · local time`;
-    // A restrained animation while waiting, not a fake matching-completion percentage.
-    if(bar){bar.style.width=open?'100%':'35%';bar.style.opacity=open?'1':'.7';}
-    if(cta){cta.disabled=!open;cta.textContent=open?'Swipe today’s vibes →':RELEASE_MODE==='demo'?'Vibes unlock in '+timeUntilRelease():'Vibes unlock at '+releaseLabel();}
+    if(cta){
+      cta.disabled=!open;
+      cta.textContent=open?'Explore connections':`Connections in ${timeUntilRelease()}`;
+    }
+    const message=document.getElementById('studio-brand-message');
     if(message){
-      const idx=Math.floor((Date.now()-Number(store.studioStartedAt||Date.now()))/4100)%STUDIO_MESSAGES.length;
+      const idx=Math.floor((Date.now()-Number(store.studioStartedAt||Date.now()))/5100)%STUDIO_MESSAGES.length;
       const msg=STUDIO_MESSAGES[Math.max(0,idx)];
       if(message.dataset.headline!==String(idx)){
         message.classList.remove('studio-quote-in');
@@ -488,36 +482,48 @@
         void message.offsetWidth;message.classList.add('studio-quote-in');
       }
     }
-    // Never auto-navigate: users may be reading or editing a virtual-date response.
   }
   function renderStudio(){
     if(!store.studioStartedAt){store.studioStartedAt=Date.now();save();}
-    const done=Object.keys(store.previewDone).length;
     const scene=SCENARIOS[studioIndex];
     const previewStatus=store.previewJudgments[studioIndex];
-    app.innerHTML=`<div class="wrap processing-shell page-enter chemistry-v2 chemistry-v3">
-      <div class="processing-intro">
-        <div class="eyebrow">SWIPE THE VIBE.</div>
-        <div class="chemistry-art"><img src="${artPath(abstractStudio)}" width="600" height="420" alt="Original abstract composition representing the complexity of human personalities"></div>
-        <h2 id="studio-brand-message" data-headline="0" class="chemistry-main-headline studio-quote-in">${e(STUDIO_MESSAGES[0][0])}<span class="serif">${e(STUDIO_MESSAGES[0][1])}</span></h2>
-        <div class="chemistry-timer" role="status" aria-live="off"><span class="chemistry-timer-dot"></span><span id="studio-demo-clock">Checking release time…</span><span class="chemistry-demo-label" id="studio-release-time">Daily connection preview</span></div>
-        <div class="chemistry-progress"><span id="studio-demo-bar"></span></div>
-        <div class="loading-rail"><i class="loading-dot"></i><i class="loading-dot"></i><i class="loading-dot"></i><span id="studio-ai-status">${LOCAL?(backendState?.started?'My Twin is ready.':waiting?'Connecting to your local My Twin…':'Ready to explore.'): 'Preparing your connections…'}</span></div>
-      </div>
-      <section class="studio-reviews" aria-label="Optional twin conversation feedback">
-        <div class="studio-review-head"><div><strong>Does this sound like you?</strong></div><span class="studio-reviewed-count">${done} of 3 reviewed</span></div>
-        <div class="studio-log-carousel"><button class="studio-chevron" data-action="studio-prev" aria-label="Previous fictional conversation">‹</button><article class="studio-log-card" data-studio-swipe="${studioIndex}" tabindex="0" aria-label="Fictional twin conversation. Swipe right if represented or left if not, or edit the reply.">
-          <div class="studio-log-top"><span>EXAMPLE CONVERSATION ${studioIndex+1} / 3</span><strong>${e(scene.label)}</strong></div>
-          <div class="studio-thread">${STUDIO_CONTEXTS[studioIndex].map(m=>`<div class="studio-turn ${m.side}"><span>${m.side==='mine'?'Your Twin':'Other Twin'} · demo</span><div class="studio-message">${e(m.text)}</div></div>`).join('')}<div class="studio-turn other"><span>Other Twin</span><div class="studio-message">${e(scene.other)}</div></div><div class="studio-turn mine latest"><span>Your Twin</span><div class="studio-message">${e(scene.you)}</div></div></div>
-          <div class="studio-response-actions"><button class="studio-yes" data-action="studio-yes">✓ Sounds like me</button><button class="studio-edit" data-action="studio-no">× Not really</button><button class="studio-skip" data-action="studio-edit">✎ Edit reply</button></div>
-          <div class="studio-editor" ${studioEditing?'':'hidden'}><label for="studio-editor-text">What would you actually say? (optional)</label><textarea id="studio-editor-text" data-preview="${studioIndex}" placeholder="I'd probably say…">${e(store.previewNotes[studioIndex]||'')}</textarea><div class="studio-editor-buttons"><button class="btn small" data-action="studio-save">Save my version</button><button class="btn outline small" data-action="studio-cancel">Cancel</button></div></div>
-          <div class="studio-review-status">${previewStatus==='no'?'✓ Noted: this didn’t feel like you.':previewStatus==='yes'?'✓ Noted: sounds like you.':previewStatus==='edit'?'✓ Saved your own reply.':'Your choice is always optional.'}</div>
-        </article><button class="studio-chevron" data-action="studio-next" aria-label="Next fictional conversation">›</button></div>
-        <div class="studio-pages">${SCENARIOS.map((_,i)=>`<button data-action="studio-jump" data-index="${i}" class="${studioIndex===i?'active':''}" aria-label="View conversation ${i+1}"></button>`).join('')}</div>
+    const smallMoments=[
+      {question:'Do you think any city is overrated?',reply:'We need criteria first!'},
+      {question:'No itinerary when travelling?',reply:'Spontaneous, with a backup plan.'},
+      {question:'Can disagreement be a good thing?',reply:'When both people are curious.'}
+    ];
+    const floating=smallMoments.map((moment,i)=>`<button type="button" class="studio-float studio-float-${i+1} ${store.previewJudgments[i]?'studio-float-visited':''}" data-action="studio-open" data-index="${i}" aria-label="Open fictional virtual date ${i+1}: ${e(SCENARIOS[i].label)}">
+        <span class="studio-float-label">VIRTUAL DATE <b>${i+1}</b></span>
+        <span class="studio-float-bubble other">${e(moment.question)}</span>
+        <span class="studio-float-bubble mine">${e(moment.reply)}</span>
+      </button>`).join('');
+    const review=studioReviewOpen?`<div class="studio-overlay modal-scrim" data-dismiss="studio">
+        <section class="studio-review-dialog" role="dialog" aria-modal="true" aria-labelledby="studio-review-title">
+          <div class="studio-review-dialog-head"><div><span class="eyebrow">A FICTIONAL VIRTUAL DATE · ${studioIndex+1} OF 3</span><h2 id="studio-review-title">${e(scene.label)}</h2></div><button type="button" class="modal-x" data-action="studio-close" aria-label="Close this conversation">×</button></div>
+          <div class="studio-review-scroll"><div class="studio-thread">${STUDIO_CONTEXTS[studioIndex].map(m=>`<div class="studio-turn ${m.side}"><span>${m.side==='mine'?'Your Twin':'Other Twin'} · example</span><div class="studio-message">${e(m.text)}</div></div>`).join('')}<div class="studio-turn other"><span>Other Twin · example</span><div class="studio-message">${e(scene.other)}</div></div><div class="studio-turn mine latest"><span>Your Twin · example</span><div class="studio-message">${e(store.previewNotes[studioIndex]&&previewStatus==='edit'?store.previewNotes[studioIndex]:scene.you)}</div></div></div>
+          <div class="studio-check"><strong>Would your Twin say this?</strong><span>Review your Twin’s reply, not the other person’s private details.</span></div>
+          <div class="studio-response-actions"><button class="studio-yes" data-action="studio-yes">♥ Yes</button><button class="studio-edit" data-action="studio-no">× No</button><button class="studio-skip" data-action="studio-edit">✎ Edit my reply</button></div>
+          <div class="studio-editor" ${studioEditing?'':'hidden'}><label for="studio-editor-text">How would you actually reply?</label><textarea id="studio-editor-text" data-preview="${studioIndex}" placeholder="I'd probably say…">${e(store.previewNotes[studioIndex]||'')}</textarea><div class="studio-editor-buttons"><button class="btn small" data-action="studio-save">Save reply</button><button class="btn outline small" data-action="studio-cancel">Cancel</button></div></div>
+          ${previewStatus?`<p class="studio-review-status">${previewStatus==='edit'?'Your version was saved in this browser.':previewStatus==='yes'?'Previously marked as representing you.':'Previously marked as not representing you.'}</p>`:''}
+          </div>
+          <div class="studio-review-dialog-foot"><span>Illustrative dialogue · not a real match</span><button type="button" class="small-link" data-action="studio-close">Close</button></div>
+        </section>
+      </div>`:'';
+    app.innerHTML=`<div class="wrap processing-shell page-enter chemistry-v2 chemistry-v3 studio-v7">
+      <section class="studio-vibe-stage" aria-label="Explore illustrative virtual dates">
+        ${floating}
+        <div class="studio-vibe-center">
+          <div class="studio-vibe-title">Swipe the <em>Vibe.</em></div>
+          <div class="chemistry-art"><img src="${artPath(abstractStudio)}" width="600" height="420" alt="Abstract Be-You artwork"></div>
+          <h2 id="studio-brand-message" data-headline="0" class="chemistry-main-headline studio-quote-in">${e(STUDIO_MESSAGES[0][0])}<span class="serif">${e(STUDIO_MESSAGES[0][1])}</span></h2>
+          <span class="studio-vibe-subtitle">Moments from possible conversations</span>
+        </div>
       </section>
-      <div class="chemistry-cta"><button class="btn" data-action="open-released-vibes" id="studio-demo-cta" disabled>Waiting for daily release…</button><button class="small-link" data-route="twin">Keep talking to My Twin ↗</button></div>
-      <p class="tiny chemistry-disclaimer">Release preview · The three conversations and vibe profiles are fictional examples, not real matches.</p>
+      <div class="chemistry-cta studio-v7-cta"><button class="btn" data-action="open-released-vibes" id="studio-demo-cta" disabled>Explore connections</button><button class="small-link" data-route="twin">Talk to My Twin</button></div>
+      <p class="studio-v7-privacy">These virtual dates are fictional examples. No private conversations from real users are displayed.</p>
     </div>`;
+    const modalRoot=document.getElementById('modal-root');
+    if(modalRoot)modalRoot.innerHTML=review;
     clearInterval(studioInterval);studioDemoTick();
     if(route==='studio')studioInterval=setInterval(studioDemoTick,1000);
   }
@@ -541,7 +547,7 @@
   function nextTwinQuestion(){return TWIN_QUESTIONS[Math.min(store.guidedIndex||0,TWIN_QUESTIONS.length)]||null;}
   function guidedIntro(){if(!store.guidedMessages.length){store.guidedMessages=[{mine:false,text:'Hey, I’m your Twin. You can tell me about yourself, ask me anything, or just talk. I’ll help you explore what matters to you and the kind of connection you’re looking for. What would you like to start with?'}];save();}}
   function showTwinPrivacyGate(){
-    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="twin-gate-heading"><div class="row spread"><span class="eyebrow">BEFORE YOU MEET YOUR TWIN</span><button class="modal-x" data-action="close-modal" aria-label="Close">×</button></div><h2 id="twin-gate-heading">A little about AI, your data and control.</h2><p><strong>AI:</strong> ${LOCAL?'Here, your messages go to the local model running through Ollama and your backend. This does not yet provide real matchmaking.':'This hosted website does not connect to your local Ollama model. To test live AI, open the app on your computer.'}</p><p><strong>Data:</strong> Your answers and messages are saved in this browser (localStorage), not encrypted. Avoid sensitive information on a shared device. The local Twin chat service also saves chat data in an unencrypted JSON file on this computer.</p><p><strong>Your choice:</strong> Skip questions, edit answers, and use Clear data in the header to erase this browser's information. Clearing browser data does not delete either local backend's saved data. You can delete the new twin-chat history from My story → Start fresh.</p><p><strong>Attraction:</strong> Appearance cards are fictional and their ratings are stored in this browser. You can share a written summary with the local AI; ratings are not yet used by a dedicated matchmaking model.</p><label class="inline-check consent-confirm"><input id="twin-gate-agree" type="checkbox"><span>I am 18 or older and understand how this local test stores my information.</span></label><button class="btn" data-action="begin-twin" id="begin-twin-button" disabled>Talk to my twin →</button><p class="tiny">This acknowledgement is not consent for future production processing of sensitive personal data.</p></section></div>`;
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="twin-gate-heading"><div class="row spread"><span class="eyebrow">BEFORE YOU MEET YOUR TWIN</span><button class="modal-x" data-action="close-modal" aria-label="Close">×</button></div><h2 id="twin-gate-heading">A little about AI, your data and control.</h2><p><strong>AI:</strong> ${LOCAL?'Here, your messages go to the local model running through Ollama and your backend. This does not yet provide real matchmaking.':'This hosted website does not connect to your local Ollama model. To test live AI, open the app on your computer.'}</p><p><strong>Data:</strong> Your answers and messages are saved in this browser (localStorage), not encrypted. Avoid sensitive information on a shared device. The local Twin chat service also saves chat data in an unencrypted JSON file on this computer.</p><p><strong>Your choice:</strong> Skip questions, edit answers, and use Preferences → Clear browser data to erase this browser's information. Clearing browser data does not delete either local backend's saved data. You can delete the new twin-chat history from My story → Start fresh.</p><p><strong>Attraction:</strong> Appearance cards are fictional and their ratings are stored in this browser. You can share a written summary with the local AI; ratings are not yet used by a dedicated matchmaking model.</p><label class="inline-check consent-confirm"><input id="twin-gate-agree" type="checkbox"><span>I am 18 or older and understand how this local test stores my information.</span></label><button class="btn" data-action="begin-twin" id="begin-twin-button" disabled>Talk to my twin →</button><p class="tiny">This acknowledgement is not consent for future production processing of sensitive personal data.</p></section></div>`;
   }
   function saveGuidedAnswer(q,text){
     if(q.key==='age'){
@@ -640,7 +646,7 @@
       ${showCards?`<div class="twin-chat-card twin-inline-attraction"><div class="row spread"><strong>A little about attraction</strong><button class="twin-icon-button" data-action="inline-attraction" aria-label="Close attraction cards">×</button></div><p>These are fictional appearance examples. Go with your instinct; no need to overthink it.</p>${calibrationForm()}<button type="button" class="twin-pill" data-action="share-photo-summary">Talk about my choices</button></div>`:''}
       </div>
       ${store.twinProfileOpen?`<section class="twin-profile-drawer"><div class="row spread"><strong>What I've learned so far</strong><button class="twin-icon-button" data-action="twin-profile-toggle">×</button></div><p class="tiny">Draft notes, not a psychological assessment. Tell your twin to correct anything inaccurate.</p>${profileHtml}<div class="twin-card-actions"><button class="twin-pill" data-action="twin-clear-profile">Start fresh</button></div></section>`:''}
-      <footer class="twin-main-footer"><div class="twin-chat-quick"><button type="button" class="twin-pill" data-action="twin-prompt" data-prompt="What would you like to know about me next?">Get to know me</button><button type="button" class="twin-pill" data-action="attraction-conversation">♡ Attraction</button><button type="button" class="twin-pill" data-action="open-studio">Explore virtual dates →</button><button type="button" class="twin-pill" data-action="twin-profile-toggle">My story${complete?' · '+complete:''}</button><button type="button" class="twin-pill" data-action="twin-more">More ···</button></div>
+      <footer class="twin-main-footer"><div class="twin-chat-quick"><button type="button" class="twin-pill" data-action="twin-prompt" data-prompt="What would you like to know about me next?">Get to know me</button><button type="button" class="twin-pill" data-action="attraction-conversation">♡ Attraction</button><button type="button" class="twin-pill" data-action="open-studio">Explore virtual dates</button><button type="button" class="twin-pill" data-action="twin-profile-toggle">My story${complete?' · '+complete:''}</button><button type="button" class="twin-pill" data-action="twin-more">More ···</button></div>
       ${store.twinMoreOpen?`<div class="twin-chat-more"><button type="button" class="twin-pill" data-action="open-privacy">AI & privacy</button><button type="button" class="twin-pill" data-action="open-studio">Explore virtual dates</button><button type="button" class="twin-pill" data-action="twin-prompt" data-prompt="How does Be-You work?">Ask about Be-You</button></div>`:''}
       <form id="twin-form" class="twin-composer"><textarea id="twin-text" rows="1" placeholder="Say whatever's on your mind…" aria-label="Message your Twin" maxlength="6500"></textarea><button class="twin-mic" type="button" data-action="dictate" data-target="twin-text" aria-label="Speak to type a message" title="Dictate with your browser’s speech service; review before sending">🎙</button><button type="submit" ${twinBusy?'disabled':''} aria-label="Send message">➜</button></form><div class="twin-voice-row"><button type="button" class="twin-voice-replies ${store.twinVoiceReplies?'on':''}" data-action="twin-voice-toggle" aria-pressed="${!!store.twinVoiceReplies}">${store.twinVoiceReplies?'🔊 Spoken replies on':'🔈 Spoken replies off'}</button><span>Mic uses browser speech recognition, which may process audio externally. Review before sending.</span></div><p class="twin-footnote">${store.twinLastProfileUpdate?`<span class="twin-profile-feedback">${e(store.twinLastProfileUpdate)} · <button type="button" class="twin-profile-review-link" data-action="twin-profile-toggle">Review my story</button></span><br>`: ''}${twinMessageError?'Connection issue: '+e(twinMessageError):'You decide what to share · <button type="button" class="twin-profile-review-link" data-action="open-privacy">About AI &amp; your data</button>'}</p></footer>
       </div>${route==='twin'?twinBelowChat():''}</div>`;
@@ -663,7 +669,7 @@
   function sceneSurface(moment,large=false){
     if(moment.kind==='sound'||moment.kind==='poem'||moment.kind==='activity'||moment.kind==='exchange'||moment.kind==='quote'){
       const header={sound:'THE SOUNDSCAPE',poem:'WORDS',activity:'SOMETHING YOU COULD DO',exchange:'A MOMENT FROM YOUR TWINS’ CONVERSATION',quote:'WORDS BY A HUMAN'}[moment.kind];
-      return `<div class="vibe-text-slide vibe-text-${moment.kind}"><span class="eyebrow">${header}</span><div class="vibe-text-content">${e(moment.text).replace(/\n/g,'<br>')}</div>${moment.kind==='quote'?`<small>${e(moment.author)} · ${e(moment.work)}</small>`:''}${moment.kind==='sound'&&moment.audio?`<small>${e(moment.audio.title)} · ${e(moment.audio.artist)} · ${e(moment.audio.license)}</small>${large?`<button class="vibe-audio-control" type="button" data-action="play-vibe-audio" data-vibe="${e(activeVibe().id)}" aria-label="Listen to ${e(moment.audio.title)}"><span aria-hidden="true">🔊</span> <span>Listen to track ↗</span></button>`:`<small>🔊 Open the collection to listen</small>`}`:''}${moment.kind==='exchange'?'<small>Illustrative twin exchange</small>':''}</div>`;
+      return `<div class="vibe-text-slide vibe-text-${moment.kind}"><span class="eyebrow">${header}</span><div class="vibe-text-content">${e(moment.text).replace(/\n/g,'<br>')}</div>${moment.kind==='quote'?`<small>${e(moment.author)} · ${e(moment.work)}</small>`:''}${moment.kind==='sound'&&moment.audio?`<small>${e(moment.audio.title)} · ${e(moment.audio.artist)} · ${e(moment.audio.license)}</small>${large?`<button class="vibe-audio-control" type="button" data-action="play-vibe-audio" data-vibe="${e(activeVibe().id)}" aria-label="Listen to ${e(moment.audio.title)}"><span aria-hidden="true">🔊</span> <span>Listen to track</span></button>`:`<small>🔊 Open the collection to listen</small>`}`:''}${moment.kind==='exchange'?'<small>Illustrative twin exchange</small>':''}</div>`;
     }
     const img=`<img src="${e(moment.src)}" alt="${e(moment.caption)}" loading="${large?'eager':'lazy'}" onerror="this.style.opacity='0'">`;
     const caption=`<span class="vibe-photo-caption">${moment.title?`<strong>${e(moment.title)}</strong>`:''}<small>${e(moment.caption)}</small></span>`;
@@ -674,12 +680,12 @@
     if(!releaseIsOpen()){setRoute('studio');return;}
     prepareDailyDemo();
     const remaining=activeVibes();
-    if(!remaining.length){app.innerHTML=`<div class="wrap app-page"><div class="empty-state"><div class="eyebrow">YOUR THREE FOR TODAY</div><h2>That's your three <span class="serif">glimpses.</span></h2><button class="btn" data-action="reset-vibes">Explore the vibes again ↺</button><button class="btn soft" data-route="messages">Messages →</button></div></div>`;return;}
+    if(!remaining.length){app.innerHTML=`<div class="wrap app-page"><div class="empty-state"><div class="eyebrow">YOUR THREE FOR TODAY</div><h2>That's your three <span class="serif">glimpses.</span></h2><button class="btn" data-action="reset-vibes">Explore the vibes again ↺</button><button class="btn soft" data-route="messages">Messages</button></div></div>`;return;}
     // Start the untouched discovery deck with Alex, including older saved browser sessions.
     if(!Object.keys(store.likes).length && (store.vibeIndex===0 || String(store.vibeIndex)==='1')) store.vibeIndex='2';
     const chosen=activeVibe();store.vibeIndex=chosen.id;
     const media=(store.mediaIndex||0)%mediaFor(chosen).length,moment=vibeMoment(chosen,media);
-    app.innerHTML=`<section class="discover-stage vibe-discover-refresh page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}"><div class="wrap discover-inner"><div class="discover-head"><div><div class="eyebrow">SWIPE ON THE VIBE · NOT THE PERSON</div><h2>Discover the <span class="serif">feeling.</span></h2></div><button class="btn soft small" data-action="discuss-vibe">Talk it over with My Twin ↗</button></div><div class="vibe-shell"><div class="vibe-media"><button class="vibe-photo-open" data-action="open-vibe-gallery" aria-label="Open vibe collection for ${e(chosen.title)}"><div class="vibe-photo-backdrop">${sceneSurface(moment)}</div><span class="vibe-photo-counter">${media+1} / ${mediaFor(chosen).length} · Explore</span><span class="vibe-photo-expand">⤢</span></button><div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous mood moment">‹</button><div class="scene-dots">${mediaFor(chosen).map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next mood moment">›</button></div></div><div class="vibe-info"><div class="vibe-kicker">THE VIBE · ${VIBES.indexOf(chosen)+1} / 3</div><h3>${e(vibePerson(chosen))}</h3><div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote><small>${e(VIBE_LITERATURE[chosen.id].author)} · ${e(VIBE_LITERATURE[chosen.id].work)}</small><h4 class="vibe-twin-date-label">Twin Date</h4>${twinDateBubbles(chosen.id)}<small>Illustrative conversation from a virtual date</small></div><div class="vibe-audio-row"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}" aria-label="Listen to ${e(VIBE_AUDIO[chosen.id].title)}"><span aria-hidden="true">🔊</span><span>Listen to track ↗</span></button><small>${e(VIBE_AUDIO[chosen.id].title)} · ${e(VIBE_AUDIO[chosen.id].artist)}</small></div><button class="small-link vibe-artist-info" data-action="vibe-artists-info">ⓘ About the artists & music</button><div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">I'm curious ♥</button></div></div></div></div></section>`;
+    app.innerHTML=`<section class="discover-stage vibe-discover-refresh page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}"><div class="wrap discover-inner"><div class="discover-head"><div><div class="eyebrow">SWIPE ON THE VIBE · NOT THE PERSON</div><h2>Discover the <span class="serif">feeling.</span></h2></div><button class="btn soft small" data-action="discuss-vibe">Talk with My Twin</button></div><div class="vibe-shell"><div class="vibe-media"><button class="vibe-photo-open" data-action="open-vibe-gallery" aria-label="Open vibe collection for ${e(chosen.title)}"><div class="vibe-photo-backdrop">${sceneSurface(moment)}</div><span class="vibe-photo-counter">${media+1} / ${mediaFor(chosen).length} · Explore</span><span class="vibe-photo-expand">⤢</span></button><div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous mood moment">‹</button><div class="scene-dots">${mediaFor(chosen).map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next mood moment">›</button></div></div><div class="vibe-info"><div class="vibe-kicker">THE VIBE · ${VIBES.indexOf(chosen)+1} / 3</div><h3>${e(vibePerson(chosen))}</h3><div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote><small>${e(VIBE_LITERATURE[chosen.id].author)} · ${e(VIBE_LITERATURE[chosen.id].work)}</small><h4 class="vibe-twin-date-label">Twin Date</h4>${twinDateBubbles(chosen.id)}<small>Illustrative conversation from a virtual date</small></div><div class="vibe-audio-row"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}" aria-label="Listen to ${e(VIBE_AUDIO[chosen.id].title)}"><span aria-hidden="true">🔊</span><span>Listen to track</span></button><small>${e(VIBE_AUDIO[chosen.id].title)} · ${e(VIBE_AUDIO[chosen.id].artist)}</small></div><button class="small-link vibe-artist-info" data-action="vibe-artists-info">ⓘ About the artists & music</button><div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">I'm curious ♥</button></div></div></div></div></section>`;
     if(PREVIEW_MODE){
       app.insertAdjacentHTML('afterbegin',`<div class="preview-vibes-toolbar"><span>PREVIEW MODE · Fictional connection cards</span><button type="button" data-action="preview-intro">View pre-swipe introduction</button><a href="index.html">Return to Be-You</a></div>`);
     }
@@ -695,7 +701,7 @@
       ${twinDateBubbles(chosen.id)}
       <p class="vibe-gallery-credit">Illustrative conversation from a virtual date</p>
       <div class="vibe-audio-row"><a class="vibe-audio-control" href="${e(VIBE_AUDIO[chosen.id].url)}" rel="noopener noreferrer" target="_blank">♫ Listen: ${e(VIBE_AUDIO[chosen.id].title)} ↗</a><small>${e(VIBE_AUDIO[chosen.id].artist)}</small></div>
-    </div><div class="vibe-gallery-actions"><button class="btn outline small" data-action="vibe-artists-info">ⓘ About the artists</button><button class="btn outline small" data-action="close-vibe-gallery">Back to vibe</button><button class="btn small" data-action="gallery-discuss">Ask My Twin ↗</button></div></section></div>`;
+    </div><div class="vibe-gallery-actions"><button class="btn outline small" data-action="vibe-artists-info">ⓘ About the artists</button><button class="btn outline small" data-action="close-vibe-gallery">Back to vibe</button><button class="btn small" data-action="gallery-discuss">Ask My Twin</button></div></section></div>`;
     galleryOpen=true;
   }
   function shiftGallery(step){store.mediaIndex=((Number(store.mediaIndex)||0)+step+mediaFor(activeVibe()).length)%mediaFor(activeVibe()).length;save();renderDiscover();if(galleryOpen)renderVibeGallery();}
@@ -736,8 +742,8 @@
       <p>${e(copy.intro)}</p><p>But there's something we can't do. <strong>We can't feel what you feel.</strong></p>
       <p>${e(copy.handoff)}</p><p class="vibe-intro-lead">${e(copy.lead)}</p><h3>What is a vibe?</h3><p>${e(copy.definition)}</p><h3>What's a vibe profile?</h3>
       <p>${e(copy.profile)}</p><p>${e(copy.artists)}</p><p>${e(copy.interpretation)}</p><p><strong>${e(copy.signoff)}</strong></p><p class="vibe-no-training"><strong>No art in the Be-You Collection is used in AI models or for AI training.</strong> These works are here to evoke feelings, emotions and deep human experiences, as their creators intended.</p>
-      <div class="vibe-collection-note"><h3>The Be-You Collection</h3><p>Do you create art, drawings, photographs, poetry, music or soundscapes that express something deeply human? Share your work, your artist name, and your own interpretation of what it expresses.</p><button class="small-link" type="button" data-action="artist-submissions-info">Submit your art →</button></div></div>
-      <div class="vibe-intro-footer"><button class="btn" data-action="dismiss-vibe-intro">Explore the vibes →</button></div>
+      <div class="vibe-collection-note"><h3>The Be-You Collection</h3><p>Do you create art, drawings, photographs, poetry, music or soundscapes that express something deeply human? Share your work, your artist name, and your own interpretation of what it expresses.</p><button class="small-link" type="button" data-action="artist-submissions-info">Submit your art</button></div></div>
+      <div class="vibe-intro-footer"><button class="btn" data-action="dismiss-vibe-intro">Explore the vibes</button></div>
     </section></div>`;
     root.querySelector('.modal-x')?.focus();
   }
@@ -795,9 +801,9 @@
         <p class="safe-status ${overdue?'safe-overdue':''}">${pending?(overdue?'Check-in time has passed.':'Check-in planned for '+e(new Date(safeDraft.checkinAt).toLocaleString())):'No active check-in.'}</p>
         <p class="tiny"><strong>No automatic alerts:</strong> Arrange a check-in with someone you trust and set your own alarm. The app cannot monitor you or notify contacts after a missed check-in.</p>
       </div>`:''}
-      </div><form class="safe-compose" id="safe-chat-form"><label for="safe-chat-text" class="sr-only">Ask Be Safe a question</label><textarea id="safe-chat-text" rows="2" maxlength="700" placeholder="Ask a safety question…" required></textarea><button type="submit" class="btn small">Send ↗</button></form><p class="safe-compose-note">Guided information, not live AI or emergency monitoring. If you are in danger in Sweden, call 112.</p><div class="safe-guide-options"><button class="twin-pill" data-action="safe-guide-planning">Plan my date</button><button class="twin-pill" data-action="safe-guide-contacts">Trusted contacts</button><button class="twin-pill" data-action="safe-guide-checkin">Check-in</button><button class="twin-pill" data-action="safe-guide-unsafe">I feel unsafe</button><button class="twin-pill" data-action="safe-guide-code">Ask bar staff for help</button></div><div class="safe-support-footer"><a href="tel:112">112 · Emergency</a> · <a href="tel:11414">114 14 · Police</a> · <a href="tel:116016">116 016 · Kvinnofridslinjen</a><p class="tiny">Numbers shown for Sweden. Advice is informational and this chat is not connected to a crisis responder.</p></div></section>`;
+      </div><form class="safe-compose" id="safe-chat-form"><label for="safe-chat-text" class="sr-only">Ask Be Safe a question</label><textarea id="safe-chat-text" rows="2" maxlength="700" placeholder="Ask a safety question…" required></textarea><button type="submit" class="btn small">Send</button></form><p class="safe-compose-note">Guided information, not live AI or emergency monitoring. If you are in danger in Sweden, call 112.</p><div class="safe-guide-options"><button class="twin-pill" data-action="safe-guide-planning">Plan my date</button><button class="twin-pill" data-action="safe-guide-contacts">Trusted contacts</button><button class="twin-pill" data-action="safe-guide-checkin">Check-in</button><button class="twin-pill" data-action="safe-guide-unsafe">I feel unsafe</button><button class="twin-pill" data-action="safe-guide-code">Ask bar staff for help</button></div><div class="safe-support-footer"><a href="tel:112">112 · Emergency</a> · <a href="tel:11414">114 14 · Police</a> · <a href="tel:116016">116 016 · Kvinnofridslinjen</a><p class="tiny">Numbers shown for Sweden. Advice is informational and this chat is not connected to a crisis responder.</p></div></section>`;
   }
-  function renderBeSafe(){app.innerHTML=`<div class="wrap app-page page-enter"><div class="page-head"><div><h2>Be <span class="serif">Safe.</span></h2></div><button class="btn soft small" data-route="messages">Back to chats →</button></div>${safeChatMarkup()}</div>`;}
+  function renderBeSafe(){app.innerHTML=`<div class="wrap app-page page-enter"><div class="page-head"><div><h2>Be <span class="serif">Safe.</span></h2></div><button class="btn soft small" data-route="messages">Back to messages</button></div>${safeChatMarkup()}</div>`;}
   function safeAnswer(text){
     const q=text.toLowerCase();
     if(/(emergency|attack|assault|danger|threat|following me|stalking|help now|scared|afraid|unsafe|trapped)/.test(q))return {topic:'unsafe',reply:'If you are in immediate danger, call 112 in Sweden, move toward a staffed or public place if possible, and ask someone nearby to help. This chat is not monitored and cannot call for help.'};
@@ -846,19 +852,19 @@
     }else if(selectedInbox==='safe')content=safeChatMarkup();
     else{
       const history=store.demoMessages[selected.id]||[];
-      content=`<div class="surface chat-shell"><div class="chat-head"><div class="twin-avatar">✧</div><div><h3>${e(vibePerson(selected))}</h3><p>Fictional chat example · not delivered</p></div></div><div class="chat-thread" id="chat-thread"><div class="bubble">So apparently our twins have had an imaginary first conversation. Where should we start? 😄</div>${history.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><form id="demo-message-form" class="compose"><textarea id="demo-message" rows="2" maxlength="2000" placeholder="Write a demo message…"></textarea><button class="btn" type="submit">Send ↗</button></form></div>`;
+      content=`<div class="surface chat-shell"><div class="chat-head"><div class="twin-avatar">✧</div><div><h3>${e(vibePerson(selected))}</h3><p>Fictional chat example · not delivered</p></div></div><div class="chat-thread" id="chat-thread"><div class="bubble">So apparently our twins have had an imaginary first conversation. Where should we start? 😄</div>${history.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><form id="demo-message-form" class="compose"><textarea id="demo-message" rows="2" maxlength="2000" placeholder="Write a demo message…"></textarea><button class="btn" type="submit">Send</button></form></div>`;
     }
-    app.innerHTML=`<div class="wrap app-page page-enter chats-page"><div class="page-head"><div><div class="eyebrow">YOUR CONVERSATIONS</div><h2>Chats<span class="serif">.</span></h2><p>Your Twin and Be Safe are always available. Real-user messaging is not yet connected.</p></div></div><div class="inbox-grid"><div class="surface inbox-list"><div class="section-label" style="padding:19px 18px 9px">PINNED</div><button class="inbox-item ${selectedInbox==='twin'?'active':''}" data-action="inbox" data-id="twin"><strong>✦ My Twin</strong><span>Talk about yourself or your dates</span></button><button class="inbox-item ${selectedInbox==='safe'?'active':''}" data-action="inbox" data-id="safe"><strong>♡ Be Safe</strong><span>Safety, contacts & check-ins</span></button>${incoming.length?`<div class="section-label" style="padding:19px 18px 9px">EXAMPLE CONNECTIONS</div>${incoming.map(v=>`<button class="inbox-item ${selectedInbox===v.id?'active':''}" data-action="inbox" data-id="${v.id}"><strong>${e(vibePerson(v))}</strong><span>Fictional connection</span></button>`).join('')}`:`<p class="tiny" style="padding:12px 18px">No connection previews selected yet.</p>`}</div><div class="chat-inbox-panel ${selectedInbox==='twin'?'twin-inbox-panel':''}">${content}</div></div></div>`;
+    app.innerHTML=`<div class="wrap app-page page-enter chats-page"><div class="page-head"><div><div class="eyebrow">YOUR CONVERSATIONS</div><h2>Messages<span class="serif">.</span></h2><p>My Twin, Be Safe, and your connections.</p></div></div><div class="inbox-grid"><div class="surface inbox-list"><div class="section-label pinned-label">PINNED</div><div class="inbox-pinned-row"><button class="inbox-item ${selectedInbox==='twin'?'active':''}" data-action="inbox" data-id="twin"><strong>✦ My Twin</strong><span>Your conversation</span></button><button class="inbox-item ${selectedInbox==='safe'?'active':''}" data-action="inbox" data-id="safe"><strong>♡ Be Safe</strong><span>Safety & check-ins</span></button></div><div class="inbox-matches"><div class="section-label">MATCHES <span class="inbox-demo-label">${incoming.length?'DEMO':''}</span></div><div class="inbox-match-row">${incoming.length?incoming.map(v=>`<button class="inbox-item inbox-match ${selectedInbox===v.id?'active':''}" data-action="inbox" data-id="${v.id}"><strong>${e(vibePerson(v))}</strong><span>Fictional preview</span></button>`).join(''):`<p class="inbox-empty">No matches yet.</p>`}</div></div></div><div class="chat-inbox-panel ${selectedInbox==='twin'?'twin-inbox-panel':''}">${content}</div></div></div>`;
     const thread=document.getElementById('chat-thread');if(thread)thread.scrollTop=thread.scrollHeight;
     if(selectedInbox==='twin'&&LOCAL&&twinConnection==='checking')twinConnect();
   }
   function renderPreferences(){
     app.innerHTML=`<div class="wrap app-page page-enter"><div class="page-head"><div><div class="eyebrow">YOU'RE IN CONTROL</div><h2>Preferences<span class="serif">.</span></h2><p>Get to know yourself with your Twin. This space is for privacy, account controls and how the app works — not another questionnaire.</p></div></div>
       <div class="settings-simple">
-        <section class="pref-block"><div class="section-label">YOUR STORY</div><h3>Talk it through with your Twin.</h3><p>Your name, goals, values, attraction and dating preferences belong in your conversations with your Twin. You can review or correct its understanding there.</p><button class="btn small" data-route="twin">Open My Twin →</button></section>
-        <section class="pref-block"><div class="section-label">ABOUT AI & YOUR DATA</div><h3>Clear information. Real control.</h3><p>This prototype is not a certified GDPR-compliant EU-hosted service. Public GitHub Pages does not run Qwen; the local Twin uses Ollama on your own computer. Browser answers and optional Be Safe data are stored without encryption.</p><button class="btn outline small" data-action="open-privacy">How data is used →</button></section>
+        <section class="pref-block"><div class="section-label">YOUR STORY</div><h3>Talk it through with your Twin.</h3><p>Your name, goals, values, attraction and dating preferences belong in your conversations with your Twin. You can review or correct its understanding there.</p><button class="btn small" data-route="twin">Open My Twin</button></section>
+        <section class="pref-block"><div class="section-label">ABOUT AI & YOUR DATA</div><h3>Clear information. Real control.</h3><p>This prototype is not a certified GDPR-compliant EU-hosted service. Public GitHub Pages does not run Qwen; the local Twin uses Ollama on your own computer. Browser answers and optional Be Safe data are stored without encryption.</p><button class="btn outline small" data-action="open-privacy">How data is used</button></section>
         <section class="pref-block"><div class="section-label">DELETE & PRIVACY</div><h3>Your choice to start fresh.</h3><p>Browser data and local AI data are stored separately. Clearing one does not erase the other.</p><div class="safe-actions"><button class="danger-btn" data-action="clear-browser">Clear browser data</button>${LOCAL?'<button class="danger-btn" data-action="twin-clear-profile">Delete local Twin chat</button><button class="danger-btn" data-action="reset-backend">Delete older local backend data</button>':''}</div></section>
-        <section class="pref-block"><div class="section-label">COMMUNITY & ART</div><h3>Human creativity matters.</h3><p>Be-You's vibe collections feature human artwork, photographs, words and music. Artist submissions aren't available in this prototype yet.</p><button class="btn outline small" data-action="artist-submissions-info">About submitting art →</button></section>
+        <section class="pref-block"><div class="section-label">COMMUNITY & ART</div><h3>Human creativity matters.</h3><p>Be-You's vibe collections feature human artwork, photographs, words and music. Artist submissions aren't available in this prototype yet.</p><button class="btn outline small" data-action="artist-submissions-info">About submitting art</button></section>
       </div></div>`;
   }
 
@@ -886,7 +892,7 @@
   async function refreshPortrait(){if(!LOCAL){notice('A connected local twin is required to build a portrait.');return}if(!backendState?.started){await startTwinBackground();return}if(waiting)return;waiting=true;notice('Updating your local personal model…');try{const r=await api('/api/refresh',{});backendState=r.state;showPortrait=true;renderTwin()}catch(err){notice('Model update error: '+err.message)}finally{waiting=false}}
   async function loadBackend(){if(!LOCAL)return;try{backendState=await api('/api/state');backendError='';if(route==='twin')renderTwin();else if(route==='messages'&&selectedInbox==='twin')renderMessages();else if(route==='home')renderHome()}catch(err){backendError=err.message;}}
   document.addEventListener('click',async ev=>{
-    const dismiss=ev.target.closest('[data-dismiss]');if(dismiss&&ev.target===dismiss){galleryOpen=false;document.getElementById('modal-root').innerHTML='';return}
+    const dismiss=ev.target.closest('[data-dismiss]');if(dismiss&&ev.target===dismiss){if(dismiss.dataset.dismiss==='studio'){studioReviewOpen=false;studioEditing=false;renderStudio();return;}galleryOpen=false;document.getElementById('modal-root').innerHTML='';return}
     const btn=ev.target.closest('[data-action],[data-route]');if(!btn||btn.disabled)return;
     const action=btn.dataset.action;const target=btn.dataset.route;
     if(target){setRoute(target);return}
@@ -960,6 +966,7 @@
     if(action==='dismiss-vibe-intro'){store.vibeIntroSeen=true;store.vibeIntroVersion='human-art-short-definition-v6';save();document.getElementById('modal-root').innerHTML='';return}
     if(action==='artist-submissions-info'){notice('Artist submissions are planned, but not open in this prototype. A submission form and rights agreement will be added later.');return}
     if(action==='close-modal'){document.getElementById('modal-root').innerHTML='';return}
+    if(action==='intro-go'){const target=Number(btn.dataset.index);if(Number.isInteger(target)&&target>=0&&target<originalSlides.length){introIndex=target;renderIntro();}return}
     if(action==='intro-next'){if(introIndex<originalSlides.length-1){introIndex++;renderIntro()}else goMeetTwin();return}
     if(action==='intro-meet'){goMeetTwin();return}
     if(action==='intro-back'){introIndex=Math.max(0,introIndex-1);renderIntro();return}
@@ -995,12 +1002,14 @@
     }
     if(action==='toggle-photo-tag'){const photo=activeVisualCandidate();if(!photo)return;const tag=btn.dataset.tag;if(!PHOTO_FEEDBACK_TAGS.some(([id])=>id===tag))return;const draft=store.photoDrafts[photo.id]||{tags:[],note:''};const tags=new Set(draft.tags||[]);tags.has(tag)?tags.delete(tag):tags.add(tag);draft.tags=[...tags];draft.optOut=false;store.photoDrafts[photo.id]=draft;save();btn.classList.toggle('selected',tags.has(tag));btn.setAttribute('aria-pressed',String(tags.has(tag)));updatePhotoGuard();return}if(action==='skip-photo-feedback'){const photo=activeVisualCandidate();if(!photo)return;const draft=store.photoDrafts[photo.id]||{tags:[],note:''};draft.optOut=!draft.optOut;if(draft.optOut){draft.tags=[];draft.note='';document.querySelector('[data-photo-note]')?.setAttribute('value','');document.querySelectorAll('.photo-tag.selected').forEach(x=>{x.classList.remove('selected');x.setAttribute('aria-pressed','false')});}store.photoDrafts[photo.id]=draft;save();if(route==='twin')redrawTwin();else if(route==='messages'&&selectedInbox==='twin')renderMessages();else renderOnboard();return}
 
-    if(action==='studio-no'){store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='no';save();studioIndex=(studioIndex+1)%3;studioEditing=false;renderStudio();notice('Thanks! Your twin did not represent you in that response.');return}
+    if(action==='studio-open'){studioIndex=Math.max(0,Math.min(2,Number(btn.dataset.index)||0));studioReviewOpen=true;studioEditing=false;renderStudio();document.querySelector('[data-action="studio-close"]')?.focus();return}
+    if(action==='studio-close'){studioReviewOpen=false;studioEditing=false;renderStudio();return}
+    if(action==='studio-no'){store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='no';save();studioReviewOpen=false;studioEditing=false;renderStudio();notice('Noted. You can always revise your Twin’s reply.');return}
     if(action==='studio-next'||action==='studio-prev'||action==='studio-jump'){studioIndex=action==='studio-jump'?Math.min(2,Math.max(0,Number(btn.dataset.index)||0)):(studioIndex+(action==='studio-next'?1:2))%3;studioEditing=false;renderStudio();return}
     if(action==='studio-edit'){studioEditing=true;renderStudio();document.getElementById('studio-editor-text')?.focus();return}
     if(action==='studio-cancel'){studioEditing=false;renderStudio();return}
-    if(action==='studio-yes'){store.previewJudgments[studioIndex]='yes';save();await savePreview(studioIndex,true);studioEditing=false;studioIndex=(studioIndex+1)%3;renderStudio();return}
-    if(action==='studio-save'){if(!normalize(store.previewNotes[studioIndex])){notice('Write your response first, or choose Sounds like me.');document.getElementById('studio-editor-text')?.focus();return}store.previewJudgments[studioIndex]='edit';save();await savePreview(studioIndex,false);studioEditing=false;studioIndex=(studioIndex+1)%3;renderStudio();return}
+    if(action==='studio-yes'){store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='yes';save();await savePreview(studioIndex,true);studioReviewOpen=false;studioEditing=false;renderStudio();return}
+    if(action==='studio-save'){if(!normalize(store.previewNotes[studioIndex])){notice('Write your reply first, or choose Yes.');document.getElementById('studio-editor-text')?.focus();return}store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='edit';save();await savePreview(studioIndex,false);studioReviewOpen=false;studioEditing=false;renderStudio();return}
     if(action==='preview-approve'){savePreview(Number(btn.dataset.previewId),true);return}
     if(action==='preview-save'){await savePreview(Number(btn.dataset.previewId),false);return}
     if(action==='open-released-vibes'){if(!releaseIsOpen()){studioDemoTick();return;}setRoute('vibes');return;}
@@ -1052,7 +1061,7 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
     if(ev.target.id==='twin-form'){ev.preventDefault();const input=document.getElementById('twin-text');const msg=input?.value||'';if(input)input.value='';if(input)delete input.dataset.helpMode;await sendGuidedMessage(msg,'chat')}if(ev.target.id==='demo-message-form'){ev.preventDefault();const input=document.getElementById('demo-message');const text=normalize(input?.value);if(!text)return;if(selectedInbox==='twin'){setRoute('twin');return}const arr=store.demoMessages[selectedInbox]||[];arr.push({mine:true,text:first(text,2000)});arr.push({mine:false,text:'Thanks for your message. This conversation is only an interaction preview.'});store.demoMessages[selectedInbox]=arr;save();renderMessages()}});
   document.addEventListener('keydown',ev=>{
     if(document.querySelector('.heritage-intro') && ['ArrowLeft','ArrowRight'].includes(ev.key) && !ev.target.closest('input,textarea,button')){ev.preventDefault();const next=introIndex+(ev.key==='ArrowRight'?1:-1);if(next>=0&&next<originalSlides.length){introIndex=next;renderIntro();}return;}
-    if(galleryOpen){if(ev.key==='Escape'){ev.preventDefault();galleryOpen=false;document.getElementById('modal-root').innerHTML='';return;}if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();shiftGallery(ev.key==='ArrowRight'?1:-1);return;}}if(ev.key==='Escape'&&document.querySelector('.modal-scrim')){if(document.querySelector('.vibe-intro-scrim')){store.vibeIntroSeen=true;store.vibeIntroVersion='human-art-short-definition-v6';save()}document.getElementById('modal-root').innerHTML='';return}if(ev.key==='Enter'&&!ev.shiftKey&&ev.target.id==='twin-text'){ev.preventDefault();ev.target.closest('form')?.requestSubmit()}});
+    if(studioReviewOpen&&ev.key==='Escape'){ev.preventDefault();studioReviewOpen=false;studioEditing=false;renderStudio();return;}if(galleryOpen){if(ev.key==='Escape'){ev.preventDefault();galleryOpen=false;document.getElementById('modal-root').innerHTML='';return;}if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();shiftGallery(ev.key==='ArrowRight'?1:-1);return;}}if(ev.key==='Escape'&&document.querySelector('.modal-scrim')){if(document.querySelector('.vibe-intro-scrim')){store.vibeIntroSeen=true;store.vibeIntroVersion='human-art-short-definition-v6';save()}document.getElementById('modal-root').innerHTML='';return}if(ev.key==='Enter'&&!ev.shiftKey&&ev.target.id==='twin-text'){ev.preventDefault();ev.target.closest('form')?.requestSubmit()}});
   // Image failures are visible instead of appearing as a blank swipe card.
   document.addEventListener('error',ev=>{
     const img=ev.target;if(!img.matches?.('.visual-swipe-card img'))return;
@@ -1074,11 +1083,34 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
     if(next>=0&&next<originalSlides.length){introIndex=next;renderIntro();}
   });
   document.addEventListener('pointercancel',()=>{introGesture=null});
+  // Navigate the three main areas by horizontal gestures outside existing swipeable cards.
+  // Left: Messages -> Discover -> Preferences. Right: reverse. Do not hijack
+  // the existing Discover cards, gallery, intro or horizontal match previews.
+  const MAIN_AREAS=['messages','studio','preferences'];
+  const swipeArea=()=>route==='discover'?'studio':route;
+  let mainAreaGesture=null;
+  document.addEventListener('pointerdown',ev=>{
+    const area=swipeArea();
+    const inside=ev.target.closest('main#app');
+    if(!inside||!MAIN_AREAS.includes(area)||document.querySelector('.modal-scrim')||ev.target.closest('button,a,input,textarea,select,summary,[contenteditable],.vibe-shell,.studio-log-card,.visual-swipe-card,.vibe-gallery-stage,.vibe-photo-open,.inbox-list,.vibe-gallery-thumbs,.twin-composer,.twin-chat-quick,.twin-chat-more,.twin-card-actions,.plan-chip'))return;
+    mainAreaGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,from:area};
+  });
+  document.addEventListener('pointerup',ev=>{
+    if(!mainAreaGesture||mainAreaGesture.id!==ev.pointerId)return;
+    const {x,y,from}=mainAreaGesture;mainAreaGesture=null;
+    const dx=ev.clientX-x,dy=ev.clientY-y;
+    if(document.querySelector('.modal-scrim')||Math.abs(dx)<88||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    if(!MAIN_AREAS.includes(from)||swipeArea()!==from)return;
+    const index=MAIN_AREAS.indexOf(from),next=MAIN_AREAS[index+(dx<0?1:-1)];
+    if(!next)return;
+    setRoute(next);
+  });
+  document.addEventListener('pointercancel',()=>{mainAreaGesture=null;});
   // Review the fictional chat log with swipe gestures; no AI guesses become source evidence.
   let studioGesture=null;
-  document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.studio-log-card');if(!card||route!=='studio'||ev.target.closest('button,textarea,input'))return;studioGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};});
-  document.addEventListener('pointerup',ev=>{if(!studioGesture||studioGesture.id!==ev.pointerId)return;const dx=ev.clientX-studioGesture.x,dy=ev.clientY-studioGesture.y;studioGesture=null;if(Math.abs(dx)<95||Math.abs(dy)>Math.abs(dx))return;if(dx<0){store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='no';save();studioIndex=(studioIndex+1)%3;studioEditing=false;renderStudio();}
-    else{store.previewJudgments[studioIndex]='yes';save();savePreview(studioIndex,true).then(()=>{if(route==='studio'){studioIndex=(studioIndex+1)%3;studioEditing=false;renderStudio();}});}});
+  document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.studio-review-dialog');if(!card||route!=='studio'||!studioReviewOpen||ev.target.closest('button,textarea,input'))return;studioGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};});
+  document.addEventListener('pointerup',ev=>{if(!studioGesture||studioGesture.id!==ev.pointerId)return;const dx=ev.clientX-studioGesture.x,dy=ev.clientY-studioGesture.y;studioGesture=null;if(Math.abs(dx)<95||Math.abs(dy)>Math.abs(dx))return;if(dx<0){store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='no';save();studioReviewOpen=false;studioEditing=false;renderStudio();}
+    else{store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='yes';save();savePreview(studioIndex,true).then(()=>{if(route==='studio'){studioReviewOpen=false;studioEditing=false;renderStudio();}});}});
   document.addEventListener('pointercancel',()=>{studioGesture=null;});
   // Horizontal touch/mouse gestures only on the calibration portrait; vertical page scroll still works.
   let gesture=null;
@@ -1116,7 +1148,7 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
   document.addEventListener('pointerdown',ev=>{const el=ev.target.closest('.vibe-photo-open');if(route==='discover'&&!galleryOpen&&el)photoMomentGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};});
   document.addEventListener('pointerup',ev=>{if(!photoMomentGesture||photoMomentGesture.id!==ev.pointerId)return;const dx=ev.clientX-photoMomentGesture.x,dy=ev.clientY-photoMomentGesture.y;photoMomentGesture=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){shiftGallery(dx<0?1:-1);}});
   document.addEventListener('pointercancel',()=>{photoMomentGesture=null;});
-  document.getElementById('privacy-button').addEventListener('click',showPrivacyModal);
-  document.getElementById('clear-data-button').addEventListener('click',clearBrowser);
+  document.getElementById('privacy-button')?.addEventListener('click',showPrivacyModal);
+  document.getElementById('clear-data-button')?.addEventListener('click',clearBrowser);
   render();if(PREVIEW_MODE){showVibeIntro();}else loadBackend();
 })();

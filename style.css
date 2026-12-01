@@ -1496,3 +1496,173 @@ body:has(.twin-full-page) .env-pill{display:none}
   transform:none!important;
   box-shadow:none!important;
 }
+
+
+/* DEC 01 · v6: simpler navigation, compact conversation list, direct swipe intro */
+.topbar .header-art{display:flex;align-items:center;justify-content:center;flex:0 0 auto;overflow:hidden;width:90px;height:53px;padding:3px 4px;pointer-events:none}
+.topbar .header-art img{width:100%;height:100%;object-fit:contain;filter:saturate(1.13) contrast(1.03)}
+@media (min-width:701px){.topbar .header-art{width:88px;height:56px}}
+@media (max-width:700px){
+ .topbar .header-art{display:flex!important;grid-column:2;grid-row:1;width:63px;height:48px;justify-self:end;padding:0 2px}
+ .topbar .main-nav{grid-row:2;grid-column:1/-1}
+ .topbar .nav-btn{min-width:0;font-size:.81rem;padding:8px 14px}
+}
+.heritage-intro .intro-minimal-footer{display:flex!important;justify-content:center!important;align-items:center!important;flex-wrap:wrap!important;gap:12px!important;min-height:54px;padding:10px 24px!important}
+.heritage-intro .intro-minimal-footer .intro-progress{min-width:0!important;flex:1 1 100%;align-items:center;display:flex;justify-content:center}
+.heritage-intro .intro-minimal-footer:has(.intro-end-actions) .intro-progress{flex:1 1 100%}
+.heritage-intro .intro-minimal-footer .intro-end-actions{width:100%;justify-content:center;margin:3px 0 2px;order:2}
+.heritage-intro .intro-minimal-footer .intro-end-actions .btn{flex:0 1 auto;padding:10px 15px!important;min-height:40px!important;font-size:.79rem;line-height:1.2}
+.heritage-intro .intro-clickable-dots{gap:12px;display:flex;justify-content:center;align-items:center}
+.heritage-intro .intro-clickable-dots .intro-step-dot{box-sizing:border-box;display:block;width:11px;height:11px;min-width:11px;min-height:11px;border:0;border-radius:50%;background:#decfc2;cursor:pointer;padding:0;outline-offset:3px;box-shadow:none;transition:background .15s,transform .15s}
+.heritage-intro .intro-clickable-dots .intro-step-dot.active{background:#af503b;transform:scale(1.15)}
+.heritage-intro .intro-clickable-dots .intro-step-dot:focus-visible{outline:2px solid #9a4836}
+@media(max-width:600px){
+ .heritage-intro .intro-minimal-footer{padding:10px 17px!important;gap:9px!important}
+ .heritage-intro .intro-clickable-dots{gap:13px!important}
+ .heritage-intro .intro-minimal-footer .intro-end-actions{justify-content:space-between!important}
+ .heritage-intro .intro-minimal-footer .intro-end-actions .btn{flex:1 1 0!important;min-width:0!important}
+}
+/* Pinned conversations above connections, both on desktop and phones */
+.chats-page .inbox-list{min-width:0;overflow:hidden}
+.chats-page .inbox-list .pinned-label,.chats-page .inbox-matches .section-label{display:block;font-size:.65rem;letter-spacing:.13em;color:#9a7668;font-weight:800;padding:16px 18px 8px}
+.chats-page .inbox-pinned-row{display:flex;flex-direction:column}
+.chats-page .inbox-matches{border-top:1px solid #eee4db}
+.chats-page .inbox-matches .inbox-demo-label{font-size:.6rem;letter-spacing:.06em;font-weight:600;opacity:.7}
+.chats-page .inbox-match-row{display:flex;flex-direction:column;min-width:0}
+.chats-page .inbox-empty{padding:8px 18px 14px;color:#8f8076;font-size:.84rem;margin:0}
+.chats-page .inbox-item.active{background:#f5e9dd;color:#7e3b2b}
+@media(max-width:700px){
+ .chats-page .inbox-grid{gap:9px}
+ .chats-page .inbox-list{display:block!important;overflow:visible!important;padding:0!important}
+ .chats-page .inbox-list .section-label{display:block!important;padding:11px 12px 5px!important}
+ .chats-page .inbox-pinned-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 8px 8px}
+ .chats-page .inbox-list .inbox-item{width:100%!important;max-width:none!important;min-width:0!important;white-space:normal!important;text-align:left;padding:10px 11px!important;min-height:54px;border:1px solid #ece1d7!important;border-radius:11px!important}
+ .chats-page .inbox-list .inbox-item strong{font-size:.92rem}
+ .chats-page .inbox-list .inbox-item span{font-size:.68rem}
+ .chats-page .inbox-matches .section-label{margin:0}
+ .chats-page .inbox-match-row{display:flex;flex-direction:row;gap:8px;padding:0 8px 8px;overflow-x:auto;scrollbar-width:thin}
+ .chats-page .inbox-match-row .inbox-match{flex:0 0 135px!important;min-height:42px!important}
+ .chats-page .inbox-empty{padding:2px 6px 6px!important;font-size:.8rem}
+}
+
+/* ===== Be-You v7 · connection-first Discovery =====
+   Only affects the pre-release Discover screen, not vibe cards or Home. */
+.studio-v7.processing-shell{width:min(1110px,calc(100% - 40px));max-width:1110px;padding-top:30px;padding-bottom:42px}
+.studio-vibe-stage{position:relative;isolation:isolate;min-height:590px;margin:auto;background:transparent}
+.studio-vibe-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100%,520px);display:flex;flex-direction:column;align-items:center;text-align:center;z-index:1;pointer-events:none}
+.studio-v7 .studio-vibe-title{font-size:clamp(2rem,4vw,3rem);font-weight:750;line-height:1.04;letter-spacing:-.06em;color:#302b25;margin:0 auto 15px}
+.studio-v7 .studio-vibe-title em{font-family:Georgia,serif;font-weight:400;color:#ad4837;letter-spacing:-.045em}
+.studio-v7 .chemistry-art{width:min(270px,72%);max-width:270px;margin:0 auto 9px}
+.studio-v7 .chemistry-art img{width:100%;height:auto;object-fit:contain;filter:saturate(1.13) contrast(1.04);border:0;box-shadow:none}
+.studio-v7 .studio-vibe-center #studio-brand-message{font-size:clamp(1.7rem,3vw,2.4rem);line-height:1.15;letter-spacing:-.045em;min-height:2.6em;margin:4px auto 10px;width:100%;max-width:475px}
+.studio-v7 .studio-vibe-subtitle{color:#8f8276;font-size:.81rem;letter-spacing:.015em}
+.studio-v7 .studio-float{position:absolute;display:flex;flex-direction:column;gap:7px;align-items:stretch;width:220px;max-width:32%;border:none;background:none;box-shadow:none;padding:0;z-index:2;cursor:pointer;animation:studioFloat 7s ease-in-out infinite alternate;text-align:left;transform-origin:center;touch-action:manipulation}
+.studio-v7 .studio-float:hover{filter:saturate(1.1);z-index:3}
+.studio-v7 .studio-float:focus-visible{outline:2px solid #b54835;outline-offset:7px;border-radius:12px}
+.studio-v7 .studio-float-1{top:68px;left:0;animation-delay:-.8s}
+.studio-v7 .studio-float-2{top:100px;right:0;animation-delay:-2.1s}
+.studio-v7 .studio-float-3{bottom:38px;left:34px;animation-delay:-3.2s}
+.studio-v7 .studio-float-label{font-size:.64rem;letter-spacing:.13em;color:#a57562;font-weight:750;padding:0 10px}
+.studio-v7 .studio-float-label b{font-weight:750;color:#c04c36}
+.studio-v7 .studio-float-bubble{display:block;width:fit-content;max-width:100%;font-size:.83rem;line-height:1.35;border:1px solid #e5ddd3;box-shadow:0 7px 19px #3d2c200a;border-radius:16px 16px 16px 5px;padding:12px 13px;color:#433d36;background:#f6efe5}
+.studio-v7 .studio-float-bubble.mine{align-self:flex-end;background:#e6eeed;color:#3d5a5a;border-radius:16px 16px 5px 16px;border-color:#d6e5e3;margin-left:12px}
+.studio-v7 .studio-float-visited .studio-float-label::after{content:'  ✓';color:#6b8c76}
+.studio-v7 .studio-float:hover .studio-float-bubble{box-shadow:0 13px 28px #5d433521;border-color:#cbb49f}
+@keyframes studioFloat{from{transform:translateY(-3px)}to{transform:translateY(7px)}}
+.studio-v7 .studio-v7-cta{margin:0 auto 4px;display:flex;flex-direction:column;gap:7px}
+.studio-v7 .studio-v7-cta .btn{min-width:216px;border-radius:13px;font-size:.94rem}
+.studio-v7 .studio-v7-cta .small-link{font-size:.83rem;color:#965641}
+.studio-v7 .studio-v7-privacy{margin:12px auto 0;color:#a09184;text-align:center;font-size:.75rem;max-width:540px;line-height:1.5}
+/* The review now opens only when a virtual-date bubble is selected. */
+.studio-v7 .studio-overlay{position:fixed;inset:0;z-index:400;background:#2c2424a6;backdrop-filter:blur(7px);padding:16px;display:flex;justify-content:center;align-items:center}
+.studio-v7 .studio-review-dialog{width:min(580px,100%);max-height:min(88dvh,820px);background:#fffcf8;border:1px solid #ebded2;box-shadow:0 30px 100px #1c151548;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;color:#302923}
+.studio-v7 .studio-review-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 12px;border-bottom:1px solid #f1e7de}
+.studio-v7 .studio-review-dialog-head .eyebrow{font-size:.62rem;margin:0 0 7px;display:block}
+.studio-v7 .studio-review-dialog-head h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.13;margin:0;color:#2e2822}
+.studio-v7 .studio-review-dialog-head .modal-x{font-size:1.8rem;flex:none;margin-top:-3px}
+.studio-v7 .studio-review-scroll{overflow:auto;min-height:0;padding:19px 24px 14px;overscroll-behavior:contain}
+.studio-v7 .studio-review-scroll .studio-thread{gap:11px}
+.studio-v7 .studio-review-scroll .studio-turn{max-width:86%}
+.studio-v7 .studio-review-scroll .studio-message{font-size:.88rem;line-height:1.5;padding:11px 14px}
+.studio-v7 .studio-check{padding-top:18px;margin-top:18px;border-top:1px solid #e9ded4;display:flex;flex-direction:column;gap:4px}
+.studio-v7 .studio-check strong{font-size:1.04rem;color:#302923}
+.studio-v7 .studio-check span{font-size:.76rem;color:#87796c}
+.studio-v7 .studio-response-actions{justify-content:flex-start;gap:8px;margin-top:14px}
+.studio-v7 .studio-response-actions button{font-size:.84rem;font-weight:650;padding:10px 16px;min-height:42px;border-radius:13px}
+.studio-v7 .studio-review-dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #eee6de;padding:11px 24px}
+.studio-v7 .studio-review-dialog-foot span{font-size:.7rem;color:#a2968c}
+.studio-v7 .studio-review-dialog-foot button{color:#9e4c3b}
+@media (max-width:780px){
+ .studio-v7.processing-shell{padding-top:13px}
+ .studio-v7 .studio-vibe-stage{min-height:640px}
+ .studio-v7 .studio-float{width:188px;max-width:31%}
+ .studio-v7 .studio-float-bubble{font-size:.77rem;padding:10px}
+ .studio-v7 .studio-float-1{top:45px;left:0}
+ .studio-v7 .studio-float-2{top:76px;right:0}
+ .studio-v7 .studio-float-3{bottom:33px;left:10px}
+ .studio-v7 .studio-vibe-center{top:51%;width:390px;max-width:100%}
+ .studio-v7 .studio-vibe-title{font-size:clamp(2rem,6vw,2.7rem)}
+ .studio-v7 .chemistry-art{width:min(240px,59vw)}
+ .studio-v7 .studio-vibe-center #studio-brand-message{font-size:clamp(1.65rem,5vw,2.3rem)}
+}
+@media (max-width:540px){
+ .studio-v7.processing-shell{width:calc(100% - 28px);padding-top:9px;padding-bottom:30px}
+ .studio-v7 .studio-vibe-stage{min-height:640px;width:100%}
+ .studio-v7 .studio-float{width:46%;max-width:46%;animation-duration:8.5s}
+ .studio-v7 .studio-float-1{top:7px;left:0}
+ .studio-v7 .studio-float-2{top:28px;right:0}
+ .studio-v7 .studio-float-3{bottom:19px;left:4%}
+ .studio-v7 .studio-float-label{font-size:.59rem;letter-spacing:.08em;padding-left:4px}
+ .studio-v7 .studio-float-bubble{font-size:.69rem;line-height:1.32;padding:8px 9px;border-radius:12px 12px 12px 4px}
+ .studio-v7 .studio-float-bubble.mine{border-radius:12px 12px 4px 12px;margin-left:7px}
+ .studio-v7 .studio-vibe-center{top:51%;width:100%;max-width:100%}
+ .studio-v7 .studio-vibe-title{font-size:clamp(2rem,8vw,2.45rem);margin-bottom:5px}
+ .studio-v7 .chemistry-art{width:min(204px,56vw);margin:0 auto 6px}
+ .studio-v7 .studio-vibe-center #studio-brand-message{font-size:clamp(1.55rem,6.6vw,1.9rem);line-height:1.08;min-height:2.25em;margin:0 auto 7px;max-width:310px}
+ .studio-v7 .studio-vibe-subtitle{font-size:.74rem;max-width:240px}
+ .studio-v7 .studio-v7-cta{margin-top:-1px}
+ .studio-v7 .studio-v7-cta .btn{min-width:210px}
+ .studio-v7 .studio-review-dialog{max-height:calc(100dvh - 28px);border-radius:17px}
+ .studio-v7 .studio-review-dialog-head{padding:18px 17px 11px}
+ .studio-v7 .studio-review-scroll{padding:14px 17px}
+ .studio-v7 .studio-review-dialog-foot{padding:11px 17px}
+ .studio-v7 .studio-review-scroll .studio-message{font-size:.81rem;padding:9px 11px}
+ .studio-v7 .studio-response-actions button{font-size:.77rem;padding:9px 10px}
+}
+@media (prefers-reduced-motion: reduce){.studio-v7 .studio-float{animation:none}}
+/* Keep interactive hit-targets stationary; animate only the inner message bubbles. */
+.studio-v7 .studio-float{animation:none}
+.studio-v7 .studio-float-bubble{animation:studioFloat 7s ease-in-out infinite alternate}
+.studio-v7 .studio-float-2 .studio-float-bubble{animation-delay:-2.1s}
+.studio-v7 .studio-float-3 .studio-float-bubble{animation-delay:-3.2s}
+.studio-v7 .studio-float:hover .studio-float-bubble,.studio-v7 .studio-float:focus-visible .studio-float-bubble{animation-play-state:paused}
+@media (prefers-reduced-motion: reduce){.studio-v7 .studio-float-bubble{animation:none}}
+
+/* The review dialog lives in the global modal root, above header and main. */
+#modal-root .studio-overlay{position:fixed;inset:0;z-index:500;display:flex;justify-content:center;align-items:center;padding:16px;background:#2c2424a6;backdrop-filter:blur(7px)}
+#modal-root .studio-review-dialog{width:min(580px,100%);max-height:min(88dvh,820px);background:#fffcf8;border:1px solid #ebded2;box-shadow:0 30px 100px #1c151548;border-radius:22px;display:flex;flex-direction:column;overflow:hidden;color:#302923}
+#modal-root .studio-review-dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:22px 24px 12px;border-bottom:1px solid #f1e7de}
+#modal-root .studio-review-dialog-head .eyebrow{font-size:.62rem;margin:0 0 7px;display:block}
+#modal-root .studio-review-dialog-head h2{font-size:clamp(1.45rem,4vw,2rem);line-height:1.13;margin:0;color:#2e2822}
+#modal-root .studio-review-dialog-head .modal-x{font-size:1.8rem;flex:none;margin-top:-3px}
+#modal-root .studio-review-scroll{overflow:auto;min-height:0;padding:19px 24px 14px;overscroll-behavior:contain}
+#modal-root .studio-review-scroll .studio-thread{gap:11px}
+#modal-root .studio-review-scroll .studio-turn{max-width:86%}
+#modal-root .studio-review-scroll .studio-message{font-size:.88rem;line-height:1.5;padding:11px 14px}
+#modal-root .studio-check{padding-top:18px;margin-top:18px;border-top:1px solid #e9ded4;display:flex;flex-direction:column;gap:4px}
+#modal-root .studio-check strong{font-size:1.04rem;color:#302923}
+#modal-root .studio-check span{font-size:.76rem;color:#87796c}
+#modal-root .studio-response-actions{justify-content:flex-start;gap:8px;margin-top:14px}
+#modal-root .studio-response-actions button{font-size:.84rem;font-weight:650;padding:10px 16px;min-height:42px;border-radius:13px}
+#modal-root .studio-review-dialog-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #eee6de;padding:11px 24px}
+#modal-root .studio-review-dialog-foot span{font-size:.7rem;color:#a2968c}
+#modal-root .studio-review-dialog-foot button{color:#9e4c3b}
+@media (max-width:540px){
+ #modal-root .studio-review-dialog{max-height:calc(100dvh - 28px);border-radius:17px}
+ #modal-root .studio-review-dialog-head{padding:18px 17px 11px}
+ #modal-root .studio-review-scroll{padding:14px 17px}
+ #modal-root .studio-review-dialog-foot{padding:11px 17px}
+ #modal-root .studio-review-scroll .studio-message{font-size:.81rem;padding:9px 11px}
+ #modal-root .studio-response-actions button{font-size:.77rem;padding:9px 10px}
+}
+.vibe-discover-refresh .discover-head .eyebrow{font-size:.83rem;letter-spacing:.115em}
