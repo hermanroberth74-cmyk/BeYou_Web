@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="412" height="710" viewBox="0 0 412 710" role="img" aria-label="Yellow upper-right shape meeting a blue-grey lower-right shape">
-  <!-- EDITABLE MOBILE BLOBS: edit each named path in Inkscape or Figma.
-       This is a background, not the artwork: the original Be-You shapes are a separate HTML image.
-       412x710 is the design canvas; website CSS stretches it to the mobile hero dimensions. -->
-  <path id="yellow-blob" fill="#F4DD93" d="M 294,-60 C 256,28 264,106 297,165 C 331,226 326,266 306,312 C 299,328 303,347 331,359 C 378,380 443,341 484,264 L 484,-60 Z"/>
-  <path id="grey-blue-blob" fill="#DCE2E6" d="M 483,321 C 411,309 359,321 325,347 C 288,376 270,410 247,457 C 210,534 194,625 204,760 L 483,760 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="412" height="710" viewBox="0 0 412 710" preserveAspectRatio="none" role="img" aria-label="Warm upper-right shape and cool lower-right shape, separated by the Be-You artwork">
+  <!-- Mobile composition in 412 x 710 reference coordinates.
+       YELLOW extends down the right side to y=266; GREY begins at y=314.
+       There is a transparent ivory gap of at least 48 px in between.
+       The original artwork itself is positioned independently by mobile CSS.
+       Edit either path or colors in Inkscape, Figma, or a text editor. -->
+  <path id="yellow-blob" fill="#F8E8CB"
+        d="M 294,-36
+           C 262,28 261,92 274,144
+           C 288,205 329,246 370,262
+           C 395,271 422,253 456,228
+           L 456,-40 Z"/>
+  <path id="grey-blue-blob" fill="#E4E6E5"
+        d="M 457,323
+           C 425,308 392,305 368,314
+           C 330,329 309,367 288,417
+           C 251,512 240,617 248,754
+           L 456,754 Z"/>
 </svg>

@@ -1325,3 +1325,47 @@ body:has(.twin-full-page) .env-pill{display:none}
   .restored-home .heritage-hero .hero-copy{padding-top:clamp(122px, 16svh, 151px)!important}
   .restored-home .heritage-hero .catchphrase{max-width:61%!important}
 }
+
+
+/* =======================================================
+   MOBILE HERO · DESKTOP PROPORTIONS · v4
+   The background shapes are two separated parts of the
+   SAME desktop visual composition, not overlapping ovals.
+   Source: assets/brand/mobile-hero-blobs.svg
+   Art position: right-hand gap BESIDE the main heading,
+   not beside the call-to-action.
+   Edit the custom properties to reposition artwork:
+      --mobile-art-top: percentage of the hero height
+      --mobile-art-right: artwork distance from right edge
+      --mobile-art-width: artwork width relative to hero
+   ======================================================= */
+@media (max-width:760px){
+  .restored-home .heritage-hero{
+    --mobile-art-top:35%;
+    --mobile-art-right:-0.8%;
+    --mobile-art-width:40%;
+    /* preserve aspect ratio and original desktop shapes' separation */
+    background-image:url('assets/brand/mobile-hero-blobs.svg')!important;
+    background-repeat:no-repeat!important;
+    background-size:100% 100%!important;
+    background-position:center!important;
+  }
+  .restored-home .heritage-hero .heritage-abstract{
+    top:var(--mobile-art-top)!important;
+    right:var(--mobile-art-right)!important;
+    width:var(--mobile-art-width)!important;
+    bottom:auto!important;
+    transform:none!important;
+  }
+  .restored-home .heritage-hero .heritage-abstract img{
+    filter:none!important;
+  }
+  .restored-home .heritage-hero .hero-copy::after{display:none!important;content:none!important}
+}
+@media (max-width:390px){
+  .restored-home .heritage-hero{
+    --mobile-art-top:35%;
+    --mobile-art-right:-0.8%;
+    --mobile-art-width:40%;
+  }
+}
