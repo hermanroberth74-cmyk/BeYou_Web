@@ -94,12 +94,12 @@
   ];
   // Four-step introduction, preceded by a compact 00 overview.
   const originalSlides=[
-    {label:'',title:'Dating like no other app.',copy:'No traditional profiles. No five pictures and a bio. Tell your Twin who you are, what you want and who you hope to meet. Your Twin explores potential chemistry and compatibility before you decide which connection feels right.',note:'A different kind of matchmaking, before the usual swiping begins.',visual:''},
+    {label:'',title:'Dating app like no other.',copy:'No traditional profiles. No five pictures and a bio. Tell your Twin who you are, what you want and who you hope to meet. Your Twin explores potential chemistry and compatibility before you decide which connection feels right.',note:'A different kind of matchmaking, before the usual swiping begins.',visual:''},
     {label:'01 · Talk to your twin',title:'Tell your twin about you.',copy:'Tell your twin who you are, what you are looking for, and what kind of person you are drawn to. Give it enough nuance, values, humour, style, and attraction cues so it can represent you more faithfully than a normal profile ever could.',note:'You stay in control of what you share and update.',visual:`<div class="twin-visual"><div class="twin-orb">YOU</div><span class="twin-link"></span><div class="twin-orb accent">TWIN</div><small>Your twin learns your voice, style, and intentions</small></div>`},
     {label:'02 · Explore virtual dates',title:'The twin explores virtual dates.',copy:'Your twin explores hypothetical conversations and date dynamics with other twins. It looks for chemistry, values, humour, attraction, and the subtle things that can make two people click before you ever have to judge a conventional profile.',note:'It handles the early compatibility work for you.',visual:`<div class="network-visual"><span class="node you">YOU</span><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><i class="orbit o1"></i><i class="orbit o2"></i><small>Fictional connection exploration</small></div>`},
     {label:'03 · Swipe the potential',title:'Swipe the potential connection.',copy:'You explore the potential connection, not a gallery of traditional profiles. The point is to feel the fit first: the vibe, the chemistry, and the sense that this could be someone worth meeting.',note:'No endless swiping on faces.',visual:`<div class="experience-visual"><div class="experience-image"><span class="sun"></span><span class="trail"></span></div><span class="visual-kicker">A POSSIBLE CONNECTION</span><h3>Music. Art. A long walk.</h3><p>Swipe on the vibe</p></div>`},
     {label:'04 · Chat and meet',title:'Chat and meet.',copy:'If something feels promising, you take over. Start chatting as yourselves and decide if you want to meet in real life. The twin opens the door; the connection is still yours.',note:'The real story starts when the two of you choose it.',visual:`<div class="chat-visual"><div class="mini-bubble left">Our twins talked about jazz.</div><div class="mini-bubble right">So, what should we listen to? 🎶</div><div class="plan-chip"><span>YOUR CHOICE</span><b>Chat · Reveal · Meet →</b></div></div>`},
-    {label:'',title:'A glimpse of a connection, not a profile.',copy:'A sunset walk, an easy coffee, dinner that turns into hours of conversation. No five-photo profile, just a feeling of what the two of you could share.',note:'Illustrative example only · not a real match.',visual:''}
+    {label:'',title:'A glimpse of a connection, not a profile.',copy:'',note:'Illustrative example only · not a real match.',visual:''}
   ];
   function originalSlideVisual(i){return originalSlides[i].visual;}
   const italics = text => text.replace(/\bYou\b/g, '<i>You</i>');
@@ -392,7 +392,7 @@
       } else {
         actions.className='top-actions header-art';
         actions.setAttribute('aria-hidden','true');
-        actions.innerHTML='<img src="assets/art/chemistry-corner-alt-v9.svg" width="124" height="88" alt="">';
+        actions.innerHTML='<img src="assets/art/be-you-corner-v10.svg" width="124" height="88" alt="">';
       }
     }
     const env=document.getElementById('environment-label');if(env)env.textContent='Be-You';
@@ -430,7 +430,7 @@
       <li><span class="step00-number">3.</span><span>Swipe the potential connection, not a conventional profile.</span></li>
       <li><span class="step00-number">4.</span><span>Chat and meet if it feels right.</span></li>
     </ol>`:'';
-    const footerActions=isFourth?`<div class="intro-end-actions"><button class="btn outline intro-secondary" data-action="intro-next">See an example</button><button class="btn" data-action="intro-meet">Meet your twin</button></div>`:
+    const footerActions=isFourth?'':
       isExample?`<div class="intro-end-actions"><button class="btn" data-action="intro-meet">Meet your twin</button></div>`:'';
     const introDots=`<div class="dots intro-clickable-dots" role="group" aria-label="Introduction pages">${originalSlides.map((_,i)=>`<button type="button" class="intro-step-dot ${i===introIndex?'active':''}" data-action="intro-go" data-index="${i}" aria-label="Go to introduction page ${i+1} of ${originalSlides.length}" ${i===introIndex?'aria-current="step"':''}></button>`).join('')}</div>`;
     document.getElementById('modal-root').innerHTML=`<div class="modal-scrim heritage-modal-scrim" data-dismiss="intro">
@@ -483,7 +483,7 @@
     const cta=document.getElementById('studio-demo-cta');
     const countdown=document.getElementById('studio-release-status');
     const open=releaseIsOpen();
-    if(cta){cta.disabled=!canExploreVibes();cta.textContent='Explore connections';}
+    if(cta){cta.disabled=!canExploreVibes();cta.textContent='Explore matches';}
     if(countdown){
       countdown.textContent=open?'Today’s connection release · 18:00':`Next release · Today 18:00 · ${timeUntilRelease()}`;
     }
@@ -520,7 +520,7 @@
           <div class="studio-review-dialog-head"><div><span class="eyebrow">A FICTIONAL VIRTUAL DATE</span><h2 id="studio-review-title">${e(scene.label)}</h2></div><button type="button" class="modal-x" data-action="studio-close" aria-label="Close this conversation">×</button></div>
           <div class="studio-review-scroll"><div class="studio-thread">${STUDIO_CONTEXTS[studioIndex].map(m=>`<div class="studio-turn ${m.side}"><span>${m.side==='mine'?'Your Twin':'Other Twin'} · example</span><div class="studio-message">${e(m.text)}</div></div>`).join('')}<div class="studio-turn other"><span>Other Twin · example</span><div class="studio-message">${e(scene.other)}</div></div><div class="studio-turn mine latest"><span>Your Twin · example</span><div class="studio-message">${e(store.previewNotes[studioIndex]&&previewStatus==='edit'?store.previewNotes[studioIndex]:scene.you)}</div></div></div>
           <div class="studio-check"><strong>Would your Twin say this?</strong><span>Review your Twin’s reply, not the other person’s private details.</span></div>
-          <div class="studio-response-actions"><button class="studio-yes" data-action="studio-yes">♥ Yes</button><button class="studio-edit" data-action="studio-no">× No</button><button class="studio-skip" data-action="studio-edit">✎ Edit my reply</button></div>
+          <div class="studio-response-actions"><button class="studio-edit" data-action="studio-no" aria-label="No, swipe left">× No</button><button class="studio-skip" data-action="studio-edit">✎ Edit</button><button class="studio-yes" data-action="studio-yes" aria-label="Yes, swipe right">♥ Yes</button></div>
           <div class="studio-editor" ${studioEditing?'':'hidden'}><label for="studio-editor-text">How would you actually reply?</label><textarea id="studio-editor-text" data-preview="${studioIndex}" placeholder="I'd probably say…">${e(store.previewNotes[studioIndex]||'')}</textarea><div class="studio-editor-buttons"><button class="btn small" data-action="studio-save">Save reply</button><button class="btn outline small" data-action="studio-cancel">Cancel</button></div></div>
           ${previewStatus?`<p class="studio-review-status">${previewStatus==='edit'?'Your version was saved in this browser.':previewStatus==='yes'?'Previously marked as representing you.':'Previously marked as not representing you.'}</p>`:''}
           </div>
@@ -533,12 +533,12 @@
         ${floating}
         <div class="studio-vibe-center">
           <h1 class="studio-vibe-title">Swipe the Vibe.</h1>
-          <div class="chemistry-art"><img src="assets/art/chemistry-corner-v8.svg" width="600" height="420" alt="Abstract Be-You artwork"></div>
+          <div class="chemistry-art"><img src="assets/art/be-you-discovery-v10.svg" width="600" height="420" alt="Abstract Be-You artwork"></div>
           <h2 id="studio-brand-message" data-headline="0" class="chemistry-main-headline studio-quote-in">${e(STUDIO_MESSAGES[0][0])}<span class="serif">${e(STUDIO_MESSAGES[0][1])}</span></h2>
-          <span class="studio-vibe-subtitle">Tap a virtual date!</span>
+          <span class="studio-vibe-subtitle">Psst! Tap a virtual date!</span>
         </div>
       </section>
-      <div class="chemistry-cta studio-v7-cta"><p id="studio-release-status" class="studio-release-status" role="status" aria-live="off"></p><button class="btn" data-action="open-released-vibes" id="studio-demo-cta">Explore connections</button></div>
+      <div class="chemistry-cta studio-v7-cta"><p id="studio-release-status" class="studio-release-status" role="status" aria-live="off"></p><button class="btn" data-action="open-released-vibes" id="studio-demo-cta">Explore matches</button></div>
     </div>`;
     const modalRoot=document.getElementById('modal-root');
     if(modalRoot)modalRoot.innerHTML=review;
@@ -659,23 +659,20 @@
     app.innerHTML=`<div class="twin-full-page"><div class="twin-main-shell">
       <header class="twin-main-header"><div class="twin-symbol">✦</div><div><h2>My Twin</h2><p>${LOCAL?(twinConnection==='ready'?'Qwen · private local conversation':twinConnection==='offline'?'Local AI not connected':'Connecting to Qwen…'):'Use the local app for live AI'}</p></div><button class="twin-icon-button" data-action="twin-profile-toggle" title="Your profile" aria-label="View your profile">☷</button></header>
       <div class="twin-main-thread" id="chat-thread" aria-live="polite">${messages}${twinBusy?'<div class="twin-turn other"><div class="twin-bubble thinking">Thinking…</div></div>':''}
-      ${suggestions&&!showCards?`<div class="twin-chat-card"><span class="twin-card-eyebrow">WHENEVER YOU FEEL LIKE IT</span><strong>Want to explore attraction?</strong><p>We can look at some illustrated faces together. You can also just tell me your type.</p><div class="twin-card-actions"><button data-action="attraction-conversation" class="twin-pill primary" type="button">Talk about attraction</button><button data-action="twin-dismiss-attraction" class="twin-pill" type="button">Not now</button></div></div>`:''}
-      ${store.twinAttractionConversation&&!showCards?`<div class="twin-chat-card twin-attraction-transition">
-        ${store.twinAttractionStage==='offer'?`<strong>Would you like to swipe through 10 fictional appearance examples?</strong><p>They can help your Twin understand the kinds of looks you enjoy. You can also stick with your description instead.</p><div class="twin-card-actions"><button type="button" class="twin-pill primary" data-action="attraction-cards-ready">Yes, show me 10 examples</button><button type="button" class="twin-pill" data-action="attraction-decline-cards">Not now</button></div>`:
-        `<strong>What do you find physically attractive?</strong><p>Describe features, expressions, style, or the way someone carries themselves. Start in your own words, without judging pictures.</p><form id="twin-attraction-description-form" class="twin-attraction-form"><textarea id="twin-attraction-description" rows="3" maxlength="1200" placeholder="I tend to be drawn to…">${e(store.physical.appearance||'')}</textarea><div class="twin-card-actions"><button type="submit" class="twin-pill primary">Continue</button><button type="button" class="twin-pill" data-action="attraction-skip-description">Skip for now</button></div></form>`}
-      </div>`:''}
-      ${showCards?`<div class="twin-chat-card twin-inline-attraction"><div class="row spread"><strong>A little about attraction</strong><button class="twin-icon-button" data-action="inline-attraction" aria-label="Close attraction cards">×</button></div><p>These are fictional appearance examples. Go with your instinct; no need to overthink it.</p>${calibrationForm()}<button type="button" class="twin-pill" data-action="share-photo-summary">Talk about my choices</button></div>`:''}
+
+      ${store.twinAttractionConversation&&store.twinAttractionStage==='offer'&&!showCards?`<div class="twin-chat-choice" role="group" aria-label="Would you like to review ten fictional appearance examples?"><button class="twin-pill primary" data-action="attraction-cards-ready">Yes, show me 10 examples</button><button class="twin-pill" data-action="attraction-decline-cards">Not now</button></div>`:''}
+      ${showCards?`<div class="twin-chat-card twin-inline-attraction"><div class="row spread"><strong>Appearance examples · optional</strong><button class="twin-icon-button" data-action="inline-attraction" aria-label="Close appearance examples">×</button></div>${calibrationForm()}<button type="button" class="twin-pill" data-action="share-photo-summary">Talk about my choices</button></div>`:''}
       </div>
       ${store.twinProfileOpen?`<section class="twin-profile-drawer"><div class="row spread"><strong>What I've learned so far</strong><button class="twin-icon-button" data-action="twin-profile-toggle">×</button></div><p class="tiny">Draft notes, not a psychological assessment. Tell your twin to correct anything inaccurate.</p>${profileHtml}<div class="twin-card-actions"><button class="twin-pill" data-action="twin-clear-profile">Start fresh</button></div></section>`:''}
       ${store.twinAnswersOpen?`<section class="twin-profile-drawer twin-form-drawer"><div class="row spread"><strong>Manual questionnaire</strong><button class="twin-icon-button" data-action="twin-show-answers" aria-label="Close manual questionnaire">×</button></div>${twinProfileSheet()}</section>`:''}
       <footer class="twin-main-footer"><div class="twin-chat-quick">
-        <button type="button" class="twin-pill" data-action="twin-show-answers">${store.twinAnswersOpen?'Hide questionnaire':'Manual questionnaire'}</button>
+        <button type="button" class="twin-pill" data-action="twin-profile-toggle">Complete profile</button>
         <button type="button" class="twin-pill" data-action="twin-ask-question">Ask me a question</button>
         <button type="button" class="twin-pill" data-action="attraction-conversation">♡ Attraction</button>
         <button type="button" class="twin-pill explore-pill" data-action="open-studio">Explore Discovery</button>
         <button type="button" class="twin-pill" data-action="open-privacy">AI &amp; data</button>
         <button type="button" class="twin-pill" data-route="preferences">Preferences</button>
-        <button type="button" class="twin-pill" data-action="twin-profile-toggle">My story${complete?' · '+complete:''}</button>
+        <button type="button" class="twin-pill" data-action="twin-show-answers">Manual questionnaire</button>
       </div>
       <form id="twin-form" class="twin-composer"><textarea id="twin-text" rows="1" placeholder="Say whatever's on your mind…" aria-label="Message your Twin" maxlength="6500"></textarea><button class="twin-mic" type="button" data-action="dictate" data-target="twin-text" aria-label="Speak to type a message" title="Browser speech recognition may process audio externally. Review before sending.">🎙</button><button class="twin-voice-toggle ${store.twinVoiceReplies?'on':''}" type="button" data-action="twin-voice-toggle" aria-pressed="${!!store.twinVoiceReplies}" aria-label="${store.twinVoiceReplies?'Disable':'Enable'} spoken Twin replies" title="${store.twinVoiceReplies?'Disable':'Enable'} spoken Twin replies">${store.twinVoiceReplies?'🔊':'🔈'}</button><button type="submit" ${twinBusy?'disabled':''} aria-label="Send message">➜</button></form>${twinMessageError?`<div class="twin-connection-error" role="alert">${e(twinMessageError)}</div>`:''}</footer>
       </div></div>`;
@@ -698,12 +695,28 @@
   function sceneSurface(moment,large=false){
     if(moment.kind==='sound'||moment.kind==='poem'||moment.kind==='activity'||moment.kind==='exchange'||moment.kind==='quote'){
       const header={sound:'THE SOUNDSCAPE',poem:'WORDS',activity:'SOMETHING YOU COULD DO',exchange:'A MOMENT FROM YOUR TWINS’ CONVERSATION',quote:'WORDS BY A HUMAN'}[moment.kind];
-      return `<div class="vibe-text-slide vibe-text-${moment.kind}"><span class="eyebrow">${header}</span><div class="vibe-text-content">${e(moment.text).replace(/\n/g,'<br>')}</div>${moment.kind==='quote'?`<small>${e(moment.author)} · ${e(moment.work)}</small>`:''}${moment.kind==='sound'&&moment.audio?`<small>${e(moment.audio.title)} · ${e(moment.audio.artist)} · ${e(moment.audio.license)}</small>${large?`<button class="vibe-audio-control" type="button" data-action="play-vibe-audio" data-vibe="${e(activeVibe().id)}" aria-label="Listen to ${e(moment.audio.title)}"><span aria-hidden="true">🔊</span> <span>Listen to track</span></button>`:`<small>🔊 Open the collection to listen</small>`}`:''}${moment.kind==='exchange'?'<small>Illustrative twin exchange</small>':''}</div>`;
+      return `<div class="vibe-text-slide vibe-text-${moment.kind}"><span class="eyebrow">${header}</span><div class="vibe-text-content">${e(moment.text).replace(/\n/g,'<br>')}</div>${moment.kind==='quote'?`<small>${e(moment.author)} · ${e(moment.work)}</small>`:''}${moment.kind==='sound'&&moment.audio?`<small>${e(moment.audio.title)} · ${e(moment.audio.artist)} · ${e(moment.audio.license)}</small>${large?`<button class="vibe-audio-control" type="button" data-action="play-vibe-audio" data-vibe="${e(activeVibe().id)}" aria-label="Listen to ${e(moment.audio.title)}"><span aria-hidden="true">🔊</span> <span>Listen to track</span></button>`:`<button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(activeVibe().id)}">♫ Listen here</button>`}`:''}${moment.kind==='exchange'?'<small>Illustrative twin exchange</small>':''}</div>`;
     }
     const img=`<img src="${e(moment.src)}" alt="${e(moment.caption)}" loading="${large?'eager':'lazy'}" onerror="this.style.opacity='0'">`;
     const caption=`<span class="vibe-photo-caption">${moment.title?`<strong>${e(moment.title)}</strong>`:''}<small>${e(moment.caption)}</small></span>`;
     if(moment.kind==='meme')return `<div class="vibe-meme-slide">${img}<div class="vibe-meme-overlay"><span>THE SHARED HUMOUR</span><strong>${e(moment.meme||'A little laugh')}</strong></div>${caption}</div>`;
     return `<div class="vibe-photo-slide ${moment.kind==='motion'?'vibe-motion':''}">${img}${moment.kind==='motion'?'<span class="vibe-motion-label">Animated photo preview · not video</span>':''}${caption}</div>`;
+  }
+  function openVibeAudioPanel(id){
+    const track=VIBE_AUDIO[id];if(!track)return;
+    // Free Music Archive is third-party. Its official track page is framed only if
+    // the provider permits it. Do not silently substitute synthetic music.
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim vibe-audio-scrim" data-dismiss="audio"><section class="vibe-audio-panel" role="dialog" aria-modal="true" aria-label="Listen to ${e(track.title)}"><div class="row spread"><strong>Soundtrack · ${e(track.title)}</strong><button type="button" class="modal-x" data-action="close-modal" aria-label="Close player">×</button></div><p>${e(track.artist)} · ${e(track.license)}</p><div class="audio-embed-wrap" id="vibe-audio-player"><iframe src="${e(track.url)}" title="${e(track.title)} — artist's player" loading="lazy" allow="autoplay" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div><p class="tiny">If the provider blocks its embedded player, use the official track link below. Local audio files, when supplied, play with native controls here.</p><a class="vibe-audio-control" href="${e(track.url)}" target="_blank" rel="noopener noreferrer">Open official track</a></section></div>`;
+    // Prefer a same-origin MP3 explicitly licensed and added by the site owner.
+    // The distributed prototype does not bundle somebody else's recording.
+    const audioName={'1':'sanctuary-pamela-yuen.mp3','2':'distances-jmhbm.mp3','3':'the-spaces-between-pamela-yuen.mp3'}[id];
+    const audioSrc=audioName&&'assets/audio/'+audioName;
+    if(audioSrc){fetch(audioSrc,{method:'HEAD'}).then(r=>{
+      if(!r.ok||!document.getElementById('vibe-audio-player'))return;
+      const container=document.getElementById('vibe-audio-player');
+      container.innerHTML=`<audio controls preload="none" style="width:100%" aria-label="Play ${e(track.title)}"><source src="${e(audioSrc)}" type="audio/mpeg">Audio playback is not supported in this browser.</audio>`;
+      container.classList.add('vibe-native-audio');
+    }).catch(()=>{});}
   }
   function renderDiscover(){
     if(!canExploreVibes()){setRoute('studio');return;}
@@ -714,7 +727,7 @@
     if(!Object.keys(store.likes).length && (store.vibeIndex===0 || String(store.vibeIndex)==='1')) store.vibeIndex='2';
     const chosen=activeVibe();store.vibeIndex=chosen.id;
     const media=(store.mediaIndex||0)%mediaFor(chosen).length,moment=vibeMoment(chosen,media);
-    app.innerHTML=`<section class="discover-stage vibe-discover-refresh page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}"><div class="wrap discover-inner"><div class="discover-head"><div><div class="eyebrow">SWIPE ON THE VIBE · NOT THE PERSON</div><h2>Discover the <span class="serif">feeling.</span></h2></div><button class="btn soft small" data-action="discuss-vibe">Talk with My Twin</button></div><div class="vibe-shell"><div class="vibe-media"><button class="vibe-photo-open" data-action="open-vibe-gallery" aria-label="Open vibe collection for ${e(chosen.title)}"><div class="vibe-photo-backdrop">${sceneSurface(moment)}</div><span class="vibe-photo-counter">${media+1} / ${mediaFor(chosen).length} · Explore</span><span class="vibe-photo-expand">⤢</span></button><div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous mood moment">‹</button><div class="scene-dots">${mediaFor(chosen).map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next mood moment">›</button></div></div><div class="vibe-info"><div class="vibe-kicker">THE VIBE · ${VIBES.indexOf(chosen)+1} / 3</div><h3>${e(vibePerson(chosen))}</h3><div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote><small>${e(VIBE_LITERATURE[chosen.id].author)} · ${e(VIBE_LITERATURE[chosen.id].work)}</small><h4 class="vibe-twin-date-label">Twin Date</h4>${twinDateBubbles(chosen.id)}<small>Illustrative conversation from a virtual date</small></div><div class="vibe-audio-row"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}" aria-label="Listen to ${e(VIBE_AUDIO[chosen.id].title)}"><span aria-hidden="true">🔊</span><span>Listen to track</span></button><small>${e(VIBE_AUDIO[chosen.id].title)} · ${e(VIBE_AUDIO[chosen.id].artist)}</small></div><button class="small-link vibe-artist-info" data-action="vibe-artists-info">ⓘ About the artists & music</button><div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">I'm curious ♥</button></div></div></div></div></section>`;
+    app.innerHTML=`<section class="discover-stage vibe-discover-refresh page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}"><div class="wrap discover-inner"><div class="discover-head"><div><div class="eyebrow">THE CONNECTION COLLECTION</div></div><button class="btn soft small" data-action="discuss-vibe">Talk it over with My Twin</button></div><div class="vibe-shell"><div class="vibe-media"><button class="vibe-photo-open" data-action="open-vibe-gallery" aria-label="Open vibe collection for ${e(chosen.title)}"><div class="vibe-photo-backdrop">${sceneSurface(moment)}</div><span class="vibe-photo-counter">${media+1} / ${mediaFor(chosen).length} · Explore</span><span class="vibe-photo-expand">⤢</span></button><div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous mood moment">‹</button><div class="scene-dots">${mediaFor(chosen).map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next mood moment">›</button></div></div><div class="vibe-info"><div class="vibe-kicker">THE VIBE · ${VIBES.indexOf(chosen)+1} / 3</div><h3>${e(vibePerson(chosen))}</h3><div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote><small>${e(VIBE_LITERATURE[chosen.id].author)} · ${e(VIBE_LITERATURE[chosen.id].work)}</small><h4 class="vibe-twin-date-label">Twin Date</h4>${twinDateBubbles(chosen.id)}<small>Illustrative conversation from a virtual date</small></div><div class="vibe-audio-row"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}" aria-label="Listen to ${e(VIBE_AUDIO[chosen.id].title)}"><span aria-hidden="true">🔊</span><span>Listen to track</span></button><small>${e(VIBE_AUDIO[chosen.id].title)} · ${e(VIBE_AUDIO[chosen.id].artist)}</small></div><button class="small-link vibe-artist-info" data-action="vibe-artists-info">ⓘ About the artists & music</button><div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">I'm curious ♥</button></div></div></div></div></section>`;
     if(PREVIEW_MODE){
       app.insertAdjacentHTML('afterbegin',`<div class="preview-vibes-toolbar"><span>PREVIEW MODE · Fictional connection cards</span><button type="button" data-action="preview-intro">View pre-swipe introduction</button><a href="index.html">Return to Be-You</a></div>`);
     }
@@ -729,7 +742,7 @@
       <h3>Twin Date</h3>
       ${twinDateBubbles(chosen.id)}
       <p class="vibe-gallery-credit">Illustrative conversation from a virtual date</p>
-      <div class="vibe-audio-row"><a class="vibe-audio-control" href="${e(VIBE_AUDIO[chosen.id].url)}" rel="noopener noreferrer" target="_blank">♫ Listen: ${e(VIBE_AUDIO[chosen.id].title)} ↗</a><small>${e(VIBE_AUDIO[chosen.id].artist)}</small></div>
+      <div class="vibe-audio-row"><button class="vibe-audio-control" type="button" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ Listen: ${e(VIBE_AUDIO[chosen.id].title)}</button><small>${e(VIBE_AUDIO[chosen.id].artist)}</small></div>
     </div><div class="vibe-gallery-actions"><button class="btn outline small" data-action="vibe-artists-info">ⓘ About the artists</button><button class="btn outline small" data-action="close-vibe-gallery">Back to vibe</button><button class="btn small" data-action="gallery-discuss">Ask My Twin</button></div></section></div>`;
     galleryOpen=true;
   }
@@ -898,13 +911,15 @@
     if(selectedInbox==='twin'&&LOCAL&&twinConnection==='checking')twinConnect();
   }
   function renderPreferences(){
-    app.innerHTML=`<div class="wrap app-page page-enter"><div class="page-head"><div><div class="eyebrow">YOU'RE IN CONTROL</div><h2>Preferences<span class="serif">.</span></h2><p>Get to know yourself with your Twin. This space is for privacy, account controls and how the app works — not another questionnaire.</p></div></div>
+    app.innerHTML=`<div class="wrap app-page page-enter preferences-v10">
+      <div class="page-head"><h2>Preferences<span class="serif">.</span></h2></div>
       <div class="settings-simple">
-        <section class="pref-block"><div class="section-label">YOUR STORY</div><h3>Talk it through with your Twin.</h3><p>Your name, goals, values, attraction and dating preferences belong in your conversations with your Twin. You can review or correct its understanding there.</p><button class="btn small" data-route="twin">Open My Twin</button></section>
-        <section class="pref-block"><div class="section-label">ABOUT AI & YOUR DATA</div><h3>Clear information. Real control.</h3><p>This prototype is not a certified GDPR-compliant EU-hosted service. Public GitHub Pages does not run Qwen; the local Twin uses Ollama on your own computer. Browser answers and optional Be Safe data are stored without encryption.</p><button class="btn outline small" data-action="open-privacy">How data is used</button></section>
-        <section class="pref-block"><div class="section-label">DELETE & PRIVACY</div><h3>Your choice to start fresh.</h3><p>Browser data and local AI data are stored separately. Clearing one does not erase the other.</p><div class="safe-actions"><button class="danger-btn" data-action="clear-browser">Clear browser data</button>${LOCAL?'<button class="danger-btn" data-action="twin-clear-profile">Delete local Twin chat</button><button class="danger-btn" data-action="reset-backend">Delete older local backend data</button>':''}</div></section>
-        <section class="pref-block"><div class="section-label">COMMUNITY & ART</div><h3>Human creativity matters.</h3><p>Be-You's vibe collections feature human artwork, photographs, words and music. Artist submissions aren't available in this prototype yet.</p><button class="btn outline small" data-action="artist-submissions-info">About submitting art</button></section>
-      </div></div>`;
+        <section class="pref-block"><h3>My Twin</h3><button class="btn small" data-route="twin">Open My Twin</button></section>
+        <section class="pref-block"><h3>About AI and your data</h3><button class="btn outline small" data-action="open-privacy">Privacy and data details</button></section>
+        <section class="pref-block"><h3>Start fresh</h3><div class="safe-actions"><button class="danger-btn" data-action="clear-browser">Clear browser data</button>${LOCAL?'<button class="danger-btn" data-action="twin-clear-profile">Delete local Twin chat</button><button class="danger-btn" data-action="reset-backend">Delete older local backend data</button>':''}</div></section>
+        <section class="pref-block"><h3>Be-You art collection</h3><button class="btn outline small" data-action="artist-submissions-info">About the artists</button></section>
+      </div>
+    </div>`;
   }
 
   function rateCalibration(rating){
@@ -917,6 +932,38 @@
     save();if(route==='twin')renderTwin();else if(route==='messages'&&selectedInbox==='twin')renderMessages();else renderOnboard();
   }
   function flagVibe(status){const chosen=VIBES.find(v=>v.id===String(store.vibeIndex))||activeVibes()[0];if(!chosen)return;store.likes[chosen.id]=status;if(status==='like')selectedInbox=chosen.id;const next=activeVibes()[0];store.vibeIndex=next?.id||chosen.id;store.mediaIndex=0;save();renderDiscover();notice(status==='like'?'Saved as interesting.':'Passed on this vibe.')}
+  // Feedback animations: a visible drag/slide before changing the next screen.
+  let swipeAnimating=false;
+  let shiftAnimating=false;
+  function animateOnShift(element,direction,done){
+    if(shiftAnimating)return;
+    shiftAnimating=true;
+    if(element&&element.isConnected){
+      element.style.transition='transform 150ms ease-in, opacity 150ms ease-in';
+      element.style.transform=`translateX(${direction==='left'?'-24px':'24px'})`;
+      element.style.opacity='.32';
+    }
+    window.setTimeout(()=>{shiftAnimating=false;done();},160);
+  }
+  function animateThen(element,direction,done){
+    if(swipeAnimating)return;
+    swipeAnimating=true;
+    const offset=direction==='right'?'115%':direction==='left'?'-115%':'0';
+    if(element&&element.isConnected){
+      element.style.transition='transform 220ms cubic-bezier(.22,.7,.25,1), opacity 220ms ease';
+      element.style.transform=direction==='center'?'scale(.97)':`translateX(${offset}) rotate(${direction==='right'?9:-9}deg)`;
+      element.style.opacity=direction==='center'?'.65':'0.28';
+    }
+    window.setTimeout(()=>{swipeAnimating=false;done();},225);
+  }
+  function judgeStudio(choice){
+    const card=document.querySelector('#modal-root .studio-review-dialog');
+    animateThen(card,choice==='yes'?'right':'left',async()=>{
+      store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]=choice;save();
+      if(choice==='yes')await savePreview(studioIndex,true);
+      studioReviewOpen=false;studioEditing=false;if(route==='studio')renderStudio();
+    });
+  }
   async function savePreview(i,approve=false){const s=SCENARIOS[i];if(!s)return;const correction=normalize(store.previewNotes[i]);if(!approve&&!correction){notice('Write what you would say, or choose Close enough.');return}store.previewDone[i]=true;save();renderStudio();if(LOCAL&&backendState?.started&&!approve){if(!confirm('Send this correction to your private local My Twin, so it can learn from it?'))return;try{const context=`In a fictional virtual-date scenario, another person says ${s.other}. I would actually respond: ${correction}. This is my own preferred response to that situation, not an AI-generated suggestion.`;await api('/api/chat',{mode:'twin',message:context});backendState=await api('/api/state');notice('Your correction was sent to the local twin.')}catch(err){notice('Saved in browser; local AI update failed: '+err.message)}}else notice('Feedback saved in this browser. No real matching was performed.')}
   function showPrivacyModal(){document.getElementById('modal-root').innerHTML=`<div class="modal-scrim" data-dismiss="privacy"><section class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title"><div class="row spread"><span class="eyebrow">YOUR DATA</span><button class="modal-x" data-action="close-modal" aria-label="Close">×</button></div><h2 id="privacy-title">Private by design starts with honesty.</h2><p>You can inspect and erase your saved information.</p><ul><li>On this website, drafts and selections are stored in <strong>your browser's localStorage</strong>.</li><li>The conversational Twin service stores messages and draft profile information in an <strong>unencrypted JSON file</strong> under private_data. The older v3 service may keep separate data in its own local database.</li><li>Optional intimate answers require consent before browser storage. Uploaded photos stay in this browser and are not used by a matching service in this version.</li><li>Optional Be Safe date plans and emergency-contact numbers are also saved in unencrypted browser storage. No automatic check-in alerts are sent.</li><li>These data are <strong>not anonymous</strong>. Do not use a shared browser for sensitive data.</li><li>Do not upload private images on a shared device. Clear data erases the photos and answers stored by this website, but does not erase a separately connected local database.</li></ul><button class="btn" data-action="close-modal">Understood</button></section></div>`}
   async function deleteBackend(){if(!LOCAL)return;if(!confirm('Permanently delete your local twin database and its portrait? This cannot be undone.'))return;try{const r=await api('/api/reset',{confirm:'DELETE'});backendState=r.state;notice('Local twin data deleted.');render()}catch(err){notice('Could not reset: '+err.message)}}
@@ -982,12 +1029,14 @@
     if(action==='twin-toggle-tools'){store.twinToolsOpen=!store.twinToolsOpen;save();redrawTwin();return;}
     if(action==='attraction-conversation'){
       store.twinAttractionConversation=true;store.twinAttractionStage='describe';store.twinAttractionDismissed=true;store.twinInlineAttraction=false;
-      save();redrawTwin();return;
+      if(!store.guidedMessages)store.guidedMessages=[];
+      store.guidedMessages.push({mine:false,text:'What do you find physically attractive? Describe the features, expressions, or style you tend to notice first. There are no right answers.'});
+      save();redrawTwin();document.getElementById('twin-text')?.focus();return;
     }
-    if(action==='attraction-skip-description'){store.twinAttractionStage='offer';save();redrawTwin();return;}
-    if(action==='attraction-decline-cards'){store.twinAttractionConversation=false;store.twinAttractionStage='';save();redrawTwin();return;}
+    if(action==='attraction-skip-description'){store.twinAttractionStage='offer';store.guidedMessages.push({mine:false,text:'Would you like to review 10 fictional appearance examples to help me understand your type?'});save();redrawTwin();return;}
+    if(action==='attraction-decline-cards'){store.twinAttractionConversation=false;store.twinAttractionStage='';store.guidedMessages.push({mine:true,text:'Not now, thanks.'},{mine:false,text:'No problem. We can come back to this whenever you want.'});save();redrawTwin();return;}
     if(action==='attraction-cards-ready'){
-      store.twinAttractionTalked=true;store.twinAttractionStage='cards';store.twinAttractionConversation=false;store.twinInlineAttraction=true;save();redrawTwin();return;
+      store.twinAttractionTalked=true;store.twinAttractionStage='cards';store.twinAttractionConversation=false;store.twinInlineAttraction=true;store.guidedMessages.push({mine:true,text:'Yes, show me 10 examples.'},{mine:false,text:'Okay. These are fictional appearance examples. Swipe right if you are drawn to one, left if not. You can stop whenever you like.'});save();redrawTwin();return;
     }
     if(action==='twin-ask-question'){
       if(LOCAL){await sendGuidedMessage('Could you ask me one interesting, friendly question about myself? Ask only one question and keep it conversational.');}
@@ -999,14 +1048,14 @@
       return;
     }
     if(action==='inline-attraction'){
-      if(!store.twinAttractionTalked){store.twinAttractionConversation=true;save();redrawTwin();return;}
+      if(!store.twinAttractionTalked){store.twinAttractionConversation=true;store.twinAttractionStage='describe';save();redrawTwin();return;}
       store.twinInlineAttraction=!store.twinInlineAttraction;save();redrawTwin();return;
     }
     if(action==='preview-intro'){showVibeIntro();return;}
     if(action==='open-privacy'){showPrivacyModal();return;}
     if(action==='intro'){showIntro();return}if(action==='resume-twin'){setRoute('twin');return}if(action==='preview-discover'){store.onboardComplete=true;save();setRoute('discover');return}
     if(action==='accept-consent'){if(!document.getElementById('consent-gate-check')?.checked)return;store.consentAcknowledged=true;save();const intended=consentTarget||'twin';consentTarget=null;document.getElementById('modal-root').innerHTML='';setRoute(intended);return;}
-    if(action==='play-vibe-audio'){const track=VIBE_AUDIO[activeVibe().id];if(track)window.open(track.url,'_blank','noopener,noreferrer');return;}
+    if(action==='play-vibe-audio'){openVibeAudioPanel(btn.dataset.vibe||activeVibe().id);return;}
     if(action==='vibe-artists-info'){showVibeArtistInfo();return;}
     if(action==='close-artist-info'){galleryOpen=false;document.getElementById('modal-root').innerHTML='';return;}
     if(action==='close-vibe-gallery'){galleryOpen=false;document.getElementById('modal-root').innerHTML='';return;}
@@ -1055,11 +1104,11 @@
 
     if(action==='studio-open'){studioIndex=Math.max(0,Math.min(2,Number(btn.dataset.index)||0));studioReviewOpen=true;studioEditing=false;renderStudio();document.querySelector('[data-action="studio-close"]')?.focus();return}
     if(action==='studio-close'){studioReviewOpen=false;studioEditing=false;renderStudio();return}
-    if(action==='studio-no'){store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='no';save();studioReviewOpen=false;studioEditing=false;renderStudio();notice('Noted. You can always revise your Twin’s reply.');return}
+    if(action==='studio-no'){judgeStudio('no');return}
     if(action==='studio-next'||action==='studio-prev'||action==='studio-jump'){studioIndex=action==='studio-jump'?Math.min(2,Math.max(0,Number(btn.dataset.index)||0)):(studioIndex+(action==='studio-next'?1:2))%3;studioEditing=false;renderStudio();return}
     if(action==='studio-edit'){studioEditing=true;renderStudio();document.getElementById('studio-editor-text')?.focus();return}
     if(action==='studio-cancel'){studioEditing=false;renderStudio();return}
-    if(action==='studio-yes'){store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='yes';save();await savePreview(studioIndex,true);studioReviewOpen=false;studioEditing=false;renderStudio();return}
+    if(action==='studio-yes'){judgeStudio('yes');return}
     if(action==='studio-save'){if(!normalize(store.previewNotes[studioIndex])){notice('Write your reply first, or choose Yes.');document.getElementById('studio-editor-text')?.focus();return}store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='edit';save();await savePreview(studioIndex,false);studioReviewOpen=false;studioEditing=false;renderStudio();return}
     if(action==='preview-approve'){savePreview(Number(btn.dataset.previewId),true);return}
     if(action==='preview-save'){await savePreview(Number(btn.dataset.previewId),false);return}
@@ -1072,7 +1121,7 @@
     if(action==='toggle-portrait'){showPortrait=!showPortrait;redrawTwin();return}
     if(action==='refresh-portrait'){await refreshPortrait();return}
     if(action==='media-prev'||action==='media-next'){shiftGallery(action==='media-next'?1:-1);return}
-    if(action==='vibe-pass'||action==='vibe-like'){galleryOpen=false;flagVibe(action==='vibe-like'?'like':'pass');return}
+    if(action==='vibe-pass'||action==='vibe-like'){galleryOpen=false;const choice=action==='vibe-like'?'like':'pass';animateThen(document.querySelector('.vibe-shell'),choice==='like'?'right':'left',()=>flagVibe(choice));return}
     if(action==='reset-vibes'){store.likes={};store.mediaIndex=0;store.vibeIndex='2';save();renderDiscover();return}
     if(action==='inbox'){selectedInbox=btn.dataset.id;inboxOpen=true;if(selectedInbox==='twin'&&!store.twinPrivacyAcknowledged){showTwinPrivacyGate();return;}renderMessages();return}
     if(action==='save-preferences'){save();notice('Your answers are saved in this browser. To update the local twin, share changes in chat.');return}
@@ -1118,9 +1167,19 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
       for(const [key] of TWIN_FIELDS){edits[key]=String(fd.get(key)||'').trim().slice(0,240);}
       store.twinProfileEdits=edits;save();notice('Saved to your browser draft. Not yet sent to Qwen.');return;
     }
-    if(ev.target.id==='twin-form'){ev.preventDefault();const input=document.getElementById('twin-text');const msg=input?.value||'';if(input)input.value='';if(input)delete input.dataset.helpMode;await sendGuidedMessage(msg,'chat')}if(ev.target.id==='demo-message-form'){ev.preventDefault();const input=document.getElementById('demo-message');const text=normalize(input?.value);if(!text)return;if(selectedInbox==='twin'){setRoute('twin');return}const arr=store.demoMessages[selectedInbox]||[];arr.push({mine:true,text:first(text,2000)});arr.push({mine:false,text:'Thanks for your message. This conversation is only an interaction preview.'});store.demoMessages[selectedInbox]=arr;save();renderMessages()}});
+    if(ev.target.id==='twin-form'){
+      ev.preventDefault();const input=document.getElementById('twin-text');const msg=String(input?.value||'').trim();if(!msg)return;
+      if(input)input.value='';if(input)delete input.dataset.helpMode;
+      if(store.twinAttractionConversation&&store.twinAttractionStage==='describe'){
+        store.physical.appearance=msg.slice(0,1200);
+        store.guidedMessages.push({mine:true,text:msg.slice(0,1200)}, {mine:false,text:'Thank you. Would you like to look at 10 fictional appearance examples to help me understand your type? You can also skip them.'});
+        store.twinAttractionStage='offer';save();redrawTwin();return;
+      }
+      await sendGuidedMessage(msg,'chat');
+    }if(ev.target.id==='demo-message-form'){ev.preventDefault();const input=document.getElementById('demo-message');const text=normalize(input?.value);if(!text)return;if(selectedInbox==='twin'){setRoute('twin');return}const arr=store.demoMessages[selectedInbox]||[];arr.push({mine:true,text:first(text,2000)});arr.push({mine:false,text:'Thanks for your message. This conversation is only an interaction preview.'});store.demoMessages[selectedInbox]=arr;save();renderMessages()}});
   document.addEventListener('keydown',ev=>{
     if(document.querySelector('.heritage-intro') && ['ArrowLeft','ArrowRight'].includes(ev.key) && !ev.target.closest('input,textarea,button')){ev.preventDefault();const next=introIndex+(ev.key==='ArrowRight'?1:-1);if(next>=0&&next<originalSlides.length){introIndex=next;renderIntro();}return;}
+    if(studioReviewOpen&&['ArrowLeft','ArrowRight'].includes(ev.key)&&!ev.target.closest('textarea,input,button')){ev.preventDefault();judgeStudio(ev.key==='ArrowRight'?'yes':'no');return;}
     if(studioReviewOpen&&ev.key==='Escape'){ev.preventDefault();studioReviewOpen=false;studioEditing=false;renderStudio();return;}if(galleryOpen){if(ev.key==='Escape'){ev.preventDefault();galleryOpen=false;document.getElementById('modal-root').innerHTML='';return;}if(ev.key==='ArrowRight'||ev.key==='ArrowLeft'){ev.preventDefault();shiftGallery(ev.key==='ArrowRight'?1:-1);return;}}if(ev.key==='Escape'&&document.querySelector('.modal-scrim')){if(document.querySelector('.vibe-intro-scrim')){store.vibeIntroSeen=true;store.vibeIntroVersion='human-art-short-definition-v6';save()}document.getElementById('modal-root').innerHTML='';return}if(ev.key==='Enter'&&!ev.shiftKey&&ev.target.id==='twin-text'){ev.preventDefault();ev.target.closest('form')?.requestSubmit()}});
   // Image failures are visible instead of appearing as a blank swipe card.
   document.addEventListener('error',ev=>{
@@ -1133,7 +1192,10 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
   function advanceIntroSwipe(dx,dy){
     if(!document.querySelector('.heritage-intro')||Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.25)return;
     const next=introIndex+(dx<0?1:-1);
-    if(next>=0&&next<originalSlides.length){introIndex=next;renderIntro();}
+    if(next>=0&&next<originalSlides.length){
+      const slide=document.querySelector('[data-intro-swipe]');
+      animateOnShift(slide,dx<0?'left':'right',()=>{introIndex=next;renderIntro()});
+    }
   }
   document.addEventListener('pointerdown',ev=>{
     const slide=ev.target.closest('[data-intro-swipe]');
@@ -1196,15 +1258,21 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
   });
   document.addEventListener('pointercancel',()=>{mainMouse=null;});
   // Review the fictional chat log with swipe gestures; no AI guesses become source evidence.
-  let studioGesture=null;
-  document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.studio-review-dialog');if(!card||route!=='studio'||!studioReviewOpen||ev.target.closest('button,textarea,input'))return;studioGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};});
-  document.addEventListener('pointerup',ev=>{if(!studioGesture||studioGesture.id!==ev.pointerId)return;const dx=ev.clientX-studioGesture.x,dy=ev.clientY-studioGesture.y;studioGesture=null;if(Math.abs(dx)<95||Math.abs(dy)>Math.abs(dx))return;if(dx<0){store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='no';save();studioReviewOpen=false;studioEditing=false;renderStudio();}
-    else{store.previewDone[studioIndex]=true;store.previewJudgments[studioIndex]='yes';save();savePreview(studioIndex,true).then(()=>{if(route==='studio'){studioReviewOpen=false;studioEditing=false;renderStudio();}});}});
+  let studioGesture=null,studioTouch=null;
+  function moveStudioReview(dx){const card=document.querySelector('#modal-root .studio-review-dialog');if(!card||swipeAnimating)return;let x=Math.max(-140,Math.min(140,dx));card.style.transition='none';card.style.transform=`translateX(${x}px) rotate(${x/26}deg)`;card.style.opacity=String(1-Math.abs(x)/550);}
+  function finishStudioReview(dx,dy){if(!studioReviewOpen||swipeAnimating)return;const card=document.querySelector('#modal-root .studio-review-dialog');if(Math.abs(dx)>76&&Math.abs(dx)>Math.abs(dy)*1.25){judgeStudio(dx>0?'yes':'no');return;}if(card){card.style.transition='transform 220ms ease, opacity 220ms ease';card.style.transform='';card.style.opacity='';}}
+  document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.studio-review-dialog');if(ev.pointerType!=='mouse'||!card||route!=='studio'||!studioReviewOpen||ev.target.closest('button,textarea,input'))return;studioGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};});
+  document.addEventListener('pointermove',ev=>{if(studioGesture?.id===ev.pointerId)moveStudioReview(ev.clientX-studioGesture.x);});
+  document.addEventListener('pointerup',ev=>{if(studioGesture?.id!==ev.pointerId)return;const g=studioGesture;studioGesture=null;finishStudioReview(ev.clientX-g.x,ev.clientY-g.y);});
   document.addEventListener('pointercancel',()=>{studioGesture=null;});
+  document.addEventListener('touchstart',ev=>{if(ev.touches.length!==1||!ev.target.closest('.studio-review-dialog')||ev.target.closest('button,textarea,input'))return;const t=ev.touches[0];studioTouch={id:t.identifier,x:t.clientX,y:t.clientY};},{passive:true,capture:true});
+  document.addEventListener('touchmove',ev=>{if(!studioTouch)return;const t=[...ev.changedTouches].find(t=>t.identifier===studioTouch.id);if(!t)return;const dx=t.clientX-studioTouch.x,dy=t.clientY-studioTouch.y;if(Math.abs(dx)>15&&Math.abs(dx)>Math.abs(dy)*1.2)moveStudioReview(dx);},{passive:true,capture:true});
+  document.addEventListener('touchend',ev=>{if(!studioTouch)return;const t=[...ev.changedTouches].find(t=>t.identifier===studioTouch.id);if(!t)return;const g=studioTouch;studioTouch=null;finishStudioReview(t.clientX-g.x,t.clientY-g.y);},{passive:true,capture:true});
+  document.addEventListener('touchcancel',()=>{studioTouch=null;},{passive:true,capture:true});
   // Horizontal touch/mouse gestures only on the calibration portrait; vertical page scroll still works.
   let gesture=null;
   document.addEventListener('pointerdown',ev=>{
-    const card=ev.target.closest('.visual-swipe-card');if(!card||route!=='onboard'||store.stage!==3)return;
+    const card=ev.target.closest('.visual-swipe-card');if(ev.pointerType!=='mouse'||!card||route!=='onboard'||store.stage!==3)return;
     gesture={id:ev.pointerId,startX:ev.clientX,startY:ev.clientY,card};
   });
   document.addEventListener('pointermove',ev=>{
@@ -1215,20 +1283,56 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
   document.addEventListener('pointerup',ev=>{
     if(!gesture||gesture.id!==ev.pointerId)return;
     const dx=ev.clientX-gesture.startX,dy=ev.clientY-gesture.startY;
-    if(gesture.card.isConnected)gesture.card.style.transform='';gesture=null;
-    if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.3)rateCalibration(dx>0?'like':'pass');
+    const portrait=gesture.card;gesture=null;
+    if(Math.abs(dx)>75&&Math.abs(dx)>Math.abs(dy)*1.3){animateThen(portrait,dx>0?'right':'left',()=>rateCalibration(dx>0?'like':'pass'));}else if(portrait.isConnected){portrait.style.transition='transform 180ms ease';portrait.style.transform='';}
   });
   document.addEventListener('pointercancel',()=>{if(gesture?.card?.isConnected)gesture.card.style.transform='';gesture=null;});
   document.addEventListener('keydown',ev=>{
     if(!ev.target.matches('.visual-swipe-card'))return;
-    if(ev.key==='ArrowLeft'){ev.preventDefault();rateCalibration('pass')}
-    if(ev.key==='ArrowRight'){ev.preventDefault();rateCalibration('like')}
+    if(ev.key==='ArrowLeft'){ev.preventDefault();animateThen(ev.target,'left',()=>rateCalibration('pass'))}
+    if(ev.key==='ArrowRight'){ev.preventDefault();animateThen(ev.target,'right',()=>rateCalibration('like'))}
   });
   // Swipe the Discover card itself left/right to pass or save a fictional vibe.
   let discoverGesture=null;
-  document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.vibe-shell');if(route!=='discover'||galleryOpen||!card||ev.target.closest('button,input,textarea,a'))return;discoverGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,card};});
-  document.addEventListener('pointerup',ev=>{if(!discoverGesture||discoverGesture.id!==ev.pointerId)return;const dx=ev.clientX-discoverGesture.x,dy=ev.clientY-discoverGesture.y;discoverGesture=null;if(route==='discover'&&!galleryOpen&&Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.25)flagVibe(dx>0?'like':'pass');});
+  document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.vibe-shell');if(ev.pointerType!=='mouse'||route!=='discover'||galleryOpen||!card||ev.target.closest('button,input,textarea,a'))return;discoverGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,card};});
+  document.addEventListener('pointerup',ev=>{if(!discoverGesture||discoverGesture.id!==ev.pointerId)return;const dx=ev.clientX-discoverGesture.x,dy=ev.clientY-discoverGesture.y;discoverGesture=null;if(route==='discover'&&!galleryOpen&&Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.25){const choice=dx>0?'like':'pass';animateThen(document.querySelector('.vibe-shell'),choice==='like'?'right':'left',()=>flagVibe(choice));}});
   document.addEventListener('pointercancel',()=>{discoverGesture=null;});
+  // Native mobile touch support for swiping actual vibe cards and appearance examples.
+  // Pointer events are often cancelled when a phone takes over vertical scrolling.
+  let vibeTouch=null,portraitTouch=null;
+  document.addEventListener('touchstart',ev=>{
+    const t=ev.touches[0];if(!t||ev.touches.length!==1)return;
+    const portrait=ev.target.closest('.visual-swipe-card');
+    if(portrait&&route==='onboard'&&store.stage===3){portraitTouch={id:t.identifier,x:t.clientX,y:t.clientY,element:portrait};return;}
+    const vibe=ev.target.closest('.vibe-shell');
+    if(route==='discover'&&vibe&&!galleryOpen&&!ev.target.closest('button,a,input,textarea')){vibeTouch={id:t.identifier,x:t.clientX,y:t.clientY,element:vibe};}
+  },{passive:true,capture:true});
+  document.addEventListener('touchmove',ev=>{
+    const t=ev.touches[0];if(!t)return;
+    for(const g of [portraitTouch,vibeTouch]){
+      if(!g||g.id!==t.identifier||!g.element?.isConnected)continue;
+      const dx=t.clientX-g.x,dy=t.clientY-g.y;
+      if(Math.abs(dx)>12&&Math.abs(dx)>Math.abs(dy)*1.3){
+        const x=Math.max(-120,Math.min(120,dx));
+        g.element.style.transition='none';
+        g.element.style.transform=`translateX(${x}px) rotate(${x/24}deg)`;
+        g.element.style.opacity=String(1-Math.abs(x)/550);
+      }
+    }
+  },{passive:true,capture:true});
+  document.addEventListener('touchend',ev=>{
+    for(const prop of ['portraitTouch','vibeTouch']){
+      const g=prop==='portraitTouch'?portraitTouch:vibeTouch;if(!g)continue;
+      const t=[...ev.changedTouches].find(x=>x.identifier===g.id);if(!t)continue;
+      if(prop==='portraitTouch')portraitTouch=null;else vibeTouch=null;
+      const dx=t.clientX-g.x,dy=t.clientY-g.y,passed=Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.3;
+      if(passed){
+        if(prop==='portraitTouch')animateThen(g.element,dx>0?'right':'left',()=>rateCalibration(dx>0?'like':'pass'));
+        else{const choice=dx>0?'like':'pass';animateThen(g.element,dx>0?'right':'left',()=>flagVibe(choice));}
+      }else if(g.element.isConnected){g.element.style.transition='transform 190ms ease, opacity 190ms ease';g.element.style.transform='';g.element.style.opacity='';}
+    }
+  },{passive:true,capture:true});
+  document.addEventListener('touchcancel',()=>{portraitTouch=null;vibeTouch=null;},{passive:true,capture:true});
   let galleryGesture=null;
   document.addEventListener('pointerdown',ev=>{const surface=ev.target.closest('[data-gallery-swipe]');if(!surface)return;galleryGesture={x:ev.clientX,y:ev.clientY,at:Date.now()};});
   document.addEventListener('pointerup',ev=>{if(!galleryGesture||!galleryOpen)return;const dx=ev.clientX-galleryGesture.x,dy=ev.clientY-galleryGesture.y;galleryGesture=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){shiftGallery(dx<0?1:-1);}});

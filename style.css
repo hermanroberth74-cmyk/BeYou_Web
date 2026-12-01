@@ -1968,3 +1968,57 @@ body:has(.studio-v9) .site-footer {display:none!important;}
  .studio-v9 .studio-float-bubble{font-size:clamp(.62rem,2.7vw,.7rem)!important;line-height:1.21!important;}
 }
 @media (max-width:390px){.studio-v9 .studio-float{width:112px!important}.studio-v9 .studio-float-bubble{font-size:.62rem!important}}
+
+/* Be-You v10 | focus: conversations, clean settings, swipes and artwork. */
+/* Explicitly keep active Discover typography plain and the invitation distinct. */
+.studio-v9 .studio-vibe-subtitle{
+  display:inline-block!important;
+  margin-top:clamp(23px,4.2svh,38px)!important;
+  padding:7px 12px!important;
+  color:#a34631!important;
+  background:#faeee1!important;
+  border:1px solid #edddca!important;
+  border-radius:999px!important;
+  font-weight:740!important;
+  font-size:clamp(.83rem,2.4vw,.99rem)!important;
+  letter-spacing:0!important;
+}
+.studio-v9 .studio-vibe-title{font-style:normal!important;color:#272620!important}
+.studio-v9 .chemistry-art img{filter:saturate(1.02)!important}
+@media (max-width:760px){
+ .studio-v9 .studio-vibe-subtitle{margin-top:clamp(19px,3svh,27px)!important;}
+}
+/* The intro remains one continuous swipe sequence; action exists only on example. */
+.heritage-intro .intro-end-actions{width:100%;display:flex;justify-content:center;align-items:center}
+.heritage-intro .intro-end-actions .btn{min-width:min(100%,230px)}
+.heritage-intro .intro-example-layout .heritage-slide-copy:empty{display:none}
+/* The prompt is a Twin chat message, not a separate embedded questionnaire. */
+.twin-chat-choice{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:2px 6px 12px 12px;}
+.twin-chat-choice .twin-pill{padding:10px 15px;}
+.twin-main-thread .twin-inline-attraction{margin:4px 0 18px;}
+.twin-chat-quick{align-content:center;}
+/* Settings: headings instead of duplicated subtitles. Keep actions reachable. */
+.preferences-v10 .page-head{margin-bottom:18px!important;}
+.preferences-v10 .pref-block{min-height:130px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:16px;}
+.preferences-v10 .pref-block h3{margin:0;color:#29241f;font-size:clamp(1.16rem,2vw,1.35rem)}
+.preferences-v10 .pref-block .safe-actions{display:flex;gap:10px;flex-wrap:wrap;}
+@media(max-width:720px){.preferences-v10 .settings-simple{display:grid;grid-template-columns:1fr;gap:12px}.preferences-v10 .pref-block{min-height:94px;padding:19px;}}
+/* Correct traditional swipe controls: reject left, edit center, like right. */
+#modal-root .studio-response-actions{display:grid!important;grid-template-columns:1fr 1fr 1fr!important;gap:9px!important;justify-content:space-between!important;align-items:center!important;}
+#modal-root .studio-response-actions button{width:100%;text-align:center;min-height:50px;border-radius:16px!important;}
+#modal-root .studio-response-actions .studio-edit{order:1;background:#fbe8e3!important;color:#b34837!important;border:1px solid #e8c1b6!important;}
+#modal-root .studio-response-actions .studio-skip{order:2;background:#fffcf8!important;color:#675849!important;border:1px solid #d6c6b8!important;}
+#modal-root .studio-response-actions .studio-yes{order:3;background:#b84b38!important;color:#fff!important;border:1px solid #b84b38!important;}
+#modal-root .studio-review-dialog{touch-action:pan-y;will-change:transform,opacity;}
+.vibe-shell,.visual-swipe-card{will-change:transform,opacity;touch-action:pan-y;}
+.vibe-shell:active{cursor:grabbing}
+/* In-page music player uses the artist's original provider, not a fabricated audio source. */
+.vibe-audio-scrim{z-index:10005!important;}
+.vibe-audio-panel{box-sizing:border-box;width:min(92vw,570px);max-height:86dvh;overflow:auto;background:#fffaf4;border:1px solid #e8d8ca;border-radius:22px;box-shadow:0 25px 70px #17100f55;padding:22px;}
+.vibe-audio-panel p{font-size:.87rem;color:#75665d;line-height:1.55;}
+.vibe-audio-panel .audio-embed-wrap{height:240px;background:#f2eadd;border-radius:13px;border:1px solid #e7d8c8;overflow:hidden;margin:17px 0 12px;}
+.vibe-audio-panel iframe{display:block;width:100%;height:100%;border:0;}
+.vibe-audio-panel a.vibe-audio-control{display:inline-flex;margin-top:8px;text-decoration:none;}
+
+/* Pause endlessly moving droplets when contacted: touch and mouse target remains tappable. */
+.studio-v9 .studio-float:active,.studio-v9 .studio-float:focus{animation-play-state:paused!important;}
