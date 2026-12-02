@@ -95,12 +95,11 @@
   // Introduction follows fictional Maja (28) through the product concept.
   // Everything in her story is illustrative, not a live reservation or alert.
   const originalSlides=[
-    {label:'',title:'Dating app like no other.',copy:'No five pictures and a bio to judge. Tell your Twin who you are, who you are drawn to, and what you hope to find. It explores the first possibilities. You decide what feels right.',visual:''},
-    {label:'1 · Meet your Twin',title:'Meet your Twin.',copy:'It begins as a conversation. Your Twin learns what makes you you, including the kind of person you find attractive.',visual:''},
-    {label:'2 · Virtual dates',title:'The Twins meet first.',copy:'Your Twin explores different possible interactions with other Twins. Not a love prediction; a more thoughtful place to start.',visual:''},
-    {label:'3 · Swipe the Vibe',title:'Feel the potential.',copy:'A glimpse of the connection: its mood, music, art and a conversation. Not a conventional dating profile.',visual:''},
-    {label:'4 · Chat and meet',title:'Then it is up to you.',copy:'Start a real conversation, share more when you choose, and meet on your terms.',visual:''},
-    {label:'',title:'Meet Maja, 28.',copy:'',visual:''}
+    {label:'',title:'Dating app like no other.',copy:'Move beyond five photos and a bio. Talk to your Twin, let it explore the first possibilities, then decide for yourself what feels real.',visual:''},
+    {label:'1 · Talk to your Twin',title:'Talk to your Twin.',copy:'Maja, 28, starts with a conversation. She shares who she is, what she is looking for, and what kind of attraction tends to catch her eye.',visual:''},
+    {label:'2 · Virtual twin dates',title:'Virtual twin dates.',copy:'Before Maja meets anyone, her Twin explores a few possible dynamics. Not a promise. Just a more thoughtful starting point than blind swiping.',visual:''},
+    {label:'3 · Swipe the vibe',title:'Swipe the vibe.',copy:'Instead of a static profile, Maja sees the feeling of a possible connection. Three distinct vibe profiles give her something more nuanced to respond to.',visual:''},
+    {label:'4 · Chat and meet',title:'Chat and meet.',copy:'Once there is mutual interest, the real people take over. Photos can unlock, plans can be made, and Be Safe stays close at hand.',visual:''}
   ];
   function majaStoryVisual(i){
     const turn=(who,words)=>`<div class="maja-turn ${who==='Maja'?'maja-mine':''}"><b>${who}</b><p>${words}</p></div>`;
@@ -143,10 +142,69 @@
     return '';
   }
   function originalSlideVisual(i){
-    if(i===1)return `<div class="twin-visual"><div class="twin-orb">YOU</div><span class="twin-link"></span><div class="twin-orb accent">TWIN</div><small>A conversation, not a profile</small></div>`;
-    if(i===2)return `<div class="network-visual"><span class="node you">YOU</span><span class="node n1"></span><span class="node n2"></span><span class="node n3"></span><span class="node n4"></span><i class="orbit o1"></i><i class="orbit o2"></i><small>Possible conversations, not promises</small></div>`;
-    if(i===3)return `<div class="experience-visual"><div class="experience-image"><span class="sun"></span><span class="trail"></span></div><span class="visual-kicker">A POSSIBLE CONNECTION</span><h3>Music. Art. A long walk.</h3><p>Swipe the vibe</p></div>`;
-    if(i===4)return `<div class="chat-visual"><div class="mini-bubble left">We both like Italian food, apparently.</div><div class="mini-bubble right">Then we should test that theory together.</div><div class="plan-chip"><span>YOUR CHOICE</span><b>Chat · Reveal · Meet</b></div></div>`;
+    if(i===1)return `<div class="intro-flow-card intro-step-one">
+      <div class="intro-flow-topline">MAJA, 28 · TALK TO YOUR TWIN</div>
+      <div class="intro-chat-snippet">
+        <div class="mini-bubble left"><b>Maja</b><span>I teach art, love dim jazz bars, and I am drawn to curious people with warmth, wit, and a little edge.</span></div>
+        <div class="mini-bubble right twin-private"><b>My Twin · only you can see this</b><span>What are you drawn to? You can tell me in your own words, then swipe through a few fictional examples.</span></div>
+      </div>
+      <div class="intro-attraction-preview">
+        <img src="assets/people/portrait-12.webp" alt="Fictional appearance example">
+        <div class="intro-attraction-copy">
+          <strong>What are you drawn to?</strong>
+          <div class="intro-chip-row"><span>eyes</span><span>tattoos</span><span>smile</span><span>style</span></div>
+          <small>Swipe right if drawn to it, left if not.</small>
+        </div>
+      </div>
+    </div>`;
+    if(i===2)return `<div class="intro-flow-card intro-step-two">
+      <div class="intro-flow-topline">VIRTUAL TWIN DATES</div>
+      <div class="intro-date-fall">
+        <button type="button" class="intro-float-bubble bubble-a">Alex’s Twin · “Italian food and live jazz?”</button>
+        <button type="button" class="intro-float-bubble bubble-b">Robin’s Twin · thoughtful, but less spark</button>
+        <button type="button" class="intro-float-bubble bubble-c">Noa’s Twin · playful, outdoorsy, spontaneous</button>
+        <button type="button" class="intro-float-bubble bubble-d">Maja’s Twin · “Only if we do not miss the last train.”</button>
+      </div>
+      <div class="intro-date-summary">
+        <div class="intro-date-row"><span>Robin</span><small>good conversation · different intentions</small></div>
+        <div class="intro-date-row active"><span>Alex</span><small>shared humour · late-dinner energy · strongest pull</small></div>
+        <div class="intro-date-row"><span>Noa</span><small>fun chemistry · more adventure than depth</small></div>
+      </div>
+    </div>`;
+    if(i===3)return `<div class="intro-flow-card intro-step-three">
+      <div class="intro-flow-topline">THREE POSSIBLE VIBES</div>
+      <div class="intro-vibe-trio">
+        <article class="intro-vibe-mini">
+          <img src="assets/vibes/human/wonder-library.webp" alt="Quiet and mysterious vibe">
+          <strong>Between the words</strong>
+          <small>deep · mysterious · intimate</small>
+        </article>
+        <article class="intro-vibe-mini">
+          <img src="assets/vibes/human/warm-twilight-walk.webp" alt="Passionate evening vibe">
+          <strong>The night that never ended</strong>
+          <small>passionate · magnetic · late-night</small>
+        </article>
+        <article class="intro-vibe-mini">
+          <img src="assets/vibes/human/wonder-mountain-hike.webp" alt="Spontaneous adventure vibe">
+          <strong>Take the wrong turn</strong>
+          <small>spontaneous · playful · active</small>
+        </article>
+      </div>
+    </div>`;
+    if(i===4)return `<div class="intro-flow-card intro-step-four split">
+      <div class="intro-chat-panel bordered">
+        <div class="intro-panel-title">CHAT WITH ALEX</div>
+        <div class="mini-bubble left"><b>Alex</b><span>You really took a train just for one jazz set?</span></div>
+        <div class="mini-bubble right"><b>Maja</b><span>Yes. I missed the last one home. Worth it.</span></div>
+        <div class="mini-bubble right twin-private"><b>My Twin · only you can see this</b><span>You both mentioned Italian food. There’s Italia and a table at 19:00 on Monday. I can help you book it here.</span></div>
+        <div class="mini-bubble left"><b>Alex</b><span>That sounds dangerously perfect.</span></div>
+      </div>
+      <div class="intro-chat-panel bordered safe-side">
+        <div class="intro-panel-title">BE SAFE</div>
+        <div class="mini-bubble right"><b>Maja</b><span>Hi, I have dinner with Alex at 19:00 at Italia. Can you notify my trusted contact and ask for a check-in at 23:00?</span></div>
+        <div class="mini-bubble left"><b>Be Safe</b><span>Yes — save the plan, choose your trusted contact, and prepare the check-in message.</span></div>
+      </div>
+    </div>`;
     return '';
   }
   function majaExamplePanel(){
@@ -494,13 +552,12 @@
     const s=originalSlides[introIndex];
     const isOverview=introIndex===0;
     const isFinal=introIndex===originalSlides.length-1;
-    const isExample=isFinal;
-    const heading=(isOverview||isExample)?'':`<span class="heritage-slide-number">${introIndex}.</span><span class="heritage-slide-label">${e(s.label.replace(/^0?\d+\s*[·.:-]\s*/,''))}</span>`;
+    const heading=isOverview?'':`<span class="heritage-slide-number">${introIndex}.</span><span class="heritage-slide-label">${e(s.label.replace(/^0?\d+\s*[·.:-]\s*/,''))}</span>`;
     const body=isOverview?`<ol class="be-you-step00-text">
-      <li><span class="step00-number">1.</span><span>Tell your twin about you, what you're looking for, and your type.</span></li>
-      <li><span class="step00-number">2.</span><span>Your twin explores virtual dates and early compatibility.</span></li>
-      <li><span class="step00-number">3.</span><span>Swipe the potential connection, not a conventional profile.</span></li>
-      <li><span class="step00-number">4.</span><span>Chat and meet if it feels right.</span></li>
+      <li><span class="step00-number">1.</span><span>Talk to your Twin about who you are, what you want, and what you are drawn to.</span></li>
+      <li><span class="step00-number">2.</span><span>Your Twin explores a few virtual twin dates and looks for early conversational chemistry.</span></li>
+      <li><span class="step00-number">3.</span><span>Swipe the vibe of a possible connection, not just a profile.</span></li>
+      <li><span class="step00-number">4.</span><span>If it feels right, you chat, share more, and meet on your own terms.</span></li>
     </ol>`:'';
     const footerActions=isFinal?`<div class="intro-end-actions"><button class="btn" data-action="intro-meet">Meet your twin</button></div>`:'';
     const arrowControls=`<div class="intro-arrows" aria-label="Introduction navigation">
@@ -511,12 +568,12 @@
     document.getElementById('modal-root').innerHTML=`<div class="modal-scrim heritage-modal-scrim" data-dismiss="intro">
       <section class="intro-modal heritage-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-roledescription="carousel">
         <div class="modal-header intro-v9-header"><button class="modal-x" data-action="close-modal" aria-label="Close introduction">×</button></div>
-        <div class="heritage-slide-layout ${isOverview?'step00-text-only':''} ${isExample?'intro-example-layout':''}" data-intro-swipe tabindex="0" aria-label="Introduction, page ${introIndex+1} of ${originalSlides.length}. Swipe left or right to navigate.">
+        <div class="heritage-slide-layout ${isOverview?'step00-text-only':''}" data-intro-swipe tabindex="0" aria-label="Introduction, page ${introIndex+1} of ${originalSlides.length}. Swipe left or right to navigate.">
           <div class="heritage-slide-content"><div class="heritage-slide-heading">${heading}</div>
-            ${(isOverview||isExample)?`<h2 id="intro-title" class="heritage-slide-title">${italics(e(s.title))}</h2>`:`<h2 id="intro-title" class="sr-only">${e(s.label)}</h2>`}
+            <h2 id="intro-title" class="heritage-slide-title">${italics(e(s.title))}</h2>
             <p class="heritage-slide-copy">${italics(e(s.copy))}</p>${body}
           </div>
-          ${isExample?majaExamplePanel():isOverview?'':`<div class="slide-visual" aria-hidden="true">${originalSlideVisual(introIndex)}</div>`}
+          ${isOverview?'':`<div class="slide-visual example-step-visual" aria-hidden="true">${originalSlideVisual(introIndex)}</div>`}
         </div>
         <div class="modal-footer intro-minimal-footer"><div class="intro-progress">${arrowControls}${introDots}</div>${footerActions}</div>
       </section></div>`;
@@ -548,14 +605,14 @@
     const candidate=activeVisualCandidate();if(!candidate)return `<p>Could not load your image set.</p>`;
     const draft=store.photoDrafts[candidate.id]||{tags:[],note:'',optOut:false};
     return `<div class="visual-swiper visual-feedback-first simple-attraction">
-      <div class="calibration-compact-head"><span>${done+1} / ${plan.length}</span><span>Swipe left × / right ♥</span></div>
+      <div class="calibration-compact-head"><strong>What are you drawn to?</strong><span>Swipe right if it appeals to you, left if not.</span></div>
       <div class="small-progress"><i style="width:${done/plan.length*100}%"></i></div>
       <div class="visual-swipe-card" data-swipe-photo="${e(candidate.id)}" tabindex="0" aria-label="Illustrative appearance photo. Swipe right if appealing, left if not.">
         <img src="${e(candidate.src)}" alt="Appearance example ${done+1}" draggable="false"><div class="photo-asset-error" role="alert" hidden>Photo unavailable.</div>
-        <div class="synthetic-label">Appearance example</div></div>
-      <div class="photo-feedback simple-tags"><div class="photo-feedback-head"><strong>Anything you like?</strong><span>Optional · tap a feature or write your own</span></div>
+        <div class="synthetic-label">Appearance example ${done+1} / ${plan.length}</div></div>
+      <div class="photo-feedback simple-tags"><div class="photo-feedback-head"><strong>Anything you like?</strong><span>Choose a feature or write a short note.</span></div>
         <div class="photo-feedback-tags">${PHOTO_FEEDBACK_TAGS.map(([key,label])=>`<button type="button" class="photo-tag ${draft.tags?.includes(key)?'selected':''}" data-action="toggle-photo-tag" data-tag="${key}" aria-pressed="${draft.tags?.includes(key)?'true':'false'}">${e(label)}</button>`).join('')}</div>
-        <input type="text" maxlength="240" data-photo-note="${e(candidate.id)}" aria-label="Optional note about what attracts you" placeholder="Something else? (optional)" value="${e(draft.note||'')}">
+        <input type="text" maxlength="240" data-photo-note="${e(candidate.id)}" aria-label="Optional note about what attracts you" placeholder="Write a short note (optional)" value="${e(draft.note||'')}">
       </div>
       <div class="visual-swipe-actions"><button type="button" class="swipe-circle swipe-no" data-action="rate" data-rating="pass" aria-label="No, swipe left">×</button><button type="button" class="swipe-circle swipe-maybe" data-action="rate" data-rating="unsure" aria-label="Not sure">?</button><button type="button" class="swipe-circle swipe-yes" data-action="rate" data-rating="like" aria-label="Yes, swipe right">♥</button></div>
     </div>`;
@@ -763,7 +820,7 @@
       <div class="twin-main-thread" id="chat-thread" aria-live="polite">${messages}${twinBusy?'<div class="twin-turn other"><div class="twin-bubble thinking">Thinking…</div></div>':''}
 
       ${store.twinAttractionConversation&&store.twinAttractionStage==='offer'&&!showCards?`<div class="twin-chat-choice" role="group" aria-label="Would you like to review ten fictional appearance examples?"><button class="twin-pill primary" data-action="attraction-cards-ready">Yes, show me 10 examples</button><button class="twin-pill" data-action="attraction-decline-cards">Not now</button></div>`:''}
-      ${showCards?`<section class="twin-attraction-inline" aria-label="Appearance examples"><div class="v11-attraction-top"><span>Optional appearance exploration</span><button type="button" data-action="inline-attraction" aria-label="Close appearance examples">×</button></div>${calibrationForm()}<button type="button" class="v11-text-action" data-action="share-photo-summary">Talk over my choices</button></section>`:''}
+      ${showCards?`<section class="twin-attraction-inline" aria-label="Appearance examples"><div class="v11-attraction-top"><span>Appearance exploration</span><button type="button" data-action="inline-attraction" aria-label="Close appearance examples">×</button></div>${calibrationForm()}</section>`:''}
       </div>
       ${store.twinProfileOpen?`<section class="twin-profile-drawer"><div class="row spread"><strong>What I've learned so far</strong><button class="twin-icon-button" data-action="twin-profile-toggle">×</button></div><p class="tiny">Draft notes, not a psychological assessment. Tell your twin to correct anything inaccurate.</p>${profileHtml}<div class="twin-card-actions"><button class="twin-pill" data-action="twin-clear-profile">Start fresh</button></div></section>`:''}
 
@@ -1167,13 +1224,13 @@
       if(store.twinAttractionStage==='describe'||store.twinAttractionStage==='offer'){document.getElementById('twin-text')?.focus();return;}
       store.twinAttractionConversation=true;store.twinAttractionStage='describe';store.twinAttractionDismissed=true;store.twinInlineAttraction=false;
       if(!store.guidedMessages)store.guidedMessages=[];
-      store.guidedMessages.push({mine:false,text:'What do you find physically attractive? Describe the features, expressions, or style you tend to notice first. There are no right answers.'});
+      store.guidedMessages.push({mine:false,text:'What are you drawn to? Tell me what tends to catch your eye first — features, expressions, style, or the overall feeling.'});
       save();redrawTwin();document.getElementById('twin-text')?.focus();return;
     }
-    if(action==='attraction-skip-description'){store.twinAttractionStage='offer';store.guidedMessages.push({mine:false,text:'Would you like to review 10 fictional appearance examples to help me understand your type?'});save();redrawTwin();return;}
+    if(action==='attraction-skip-description'){store.twinAttractionStage='offer';store.guidedMessages.push({mine:false,text:'Want to swipe through 10 fictional appearance examples next?'});save();redrawTwin();return;}
     if(action==='attraction-decline-cards'){store.twinAttractionConversation=false;store.twinAttractionStage='';store.guidedMessages.push({mine:true,text:'Not now, thanks.'},{mine:false,text:'No problem. We can come back to this whenever you want.'});save();redrawTwin();return;}
     if(action==='attraction-cards-ready'){
-      store.twinAttractionTalked=true;store.twinAttractionStage='cards';store.twinAttractionConversation=false;store.twinInlineAttraction=true;store.guidedMessages.push({mine:true,text:'Yes, let’s try it.'},{mine:false,text:'Great. Swipe left or right. Tap a feature if you want to tell me what caught your eye.'});save();redrawTwin();return;
+      store.twinAttractionTalked=true;store.twinAttractionStage='cards';store.twinAttractionConversation=false;store.twinInlineAttraction=true;store.guidedMessages.push({mine:true,text:'Yes, let’s try it.'},{mine:false,text:'Great. Swipe left or right. If you want, choose a feature or add a few words.'});save();redrawTwin();return;
     }
     if(action==='twin-ask-question'){
       if(LOCAL){await sendGuidedMessage('Could you ask me one interesting, friendly question about myself? Ask only one question and keep it conversational.');}
@@ -1309,7 +1366,7 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
       if(input)input.value='';if(input)delete input.dataset.helpMode;
       if(store.twinAttractionConversation&&store.twinAttractionStage==='describe'){
         store.physical.appearance=msg.slice(0,1200);
-        store.guidedMessages.push({mine:true,text:msg.slice(0,1200)}, {mine:false,text:'Thank you. Would you like to look at 10 fictional appearance examples to help me understand your type? You can also skip them.'});
+        store.guidedMessages.push({mine:true,text:msg.slice(0,1200)}, {mine:false,text:'Thank you. Want to look at 10 fictional appearance examples next? You can skip them if you prefer.'});
         store.twinAttractionStage='offer';save();redrawTwin();return;
       }
       await sendGuidedMessage(msg,'chat');
