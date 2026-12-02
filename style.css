@@ -2022,3 +2022,15 @@ body:has(.studio-v9) .site-footer {display:none!important;}
 
 /* Pause endlessly moving droplets when contacted: touch and mouse target remains tappable. */
 .studio-v9 .studio-float:active,.studio-v9 .studio-float:focus{animation-play-state:paused!important;}
+
+/* v10.1: Desktop Discovery layout regression fix.
+   The animated stage has absolutely-positioned children, which provide no intrinsic
+   width to a flex item. Desktop flex shrink-to-fit collapsed the stage to 0px.
+   Mobile already supplied an explicit width; use a definite stage width at all sizes. */
+.studio-v9.processing-shell > .studio-vibe-stage {
+  width: 100%;
+  min-width: 0;
+  flex: 1 1 auto;
+  margin-left: auto;
+  margin-right: auto;
+}
