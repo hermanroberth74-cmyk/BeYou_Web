@@ -167,19 +167,12 @@
         </section>
       </div>
     </div>`;
-    if(i===2)return `<div class="intro-board board-dates board-dates-v19">
-      <div class="board-caption">A FEW VIRTUAL DATES</div>
-      <div class="board-drop-field" aria-label="Three different Twin-to-Twin conversations">
-        <div class="board-date-unit date-one">
-          <div class="studio-float-dialogue"><span class="studio-float-bubble other">I know a gallery that's open late.</span><span class="studio-float-bubble mine">Perfect. Then we can argue about the art.</span></div>
-        </div>
-        <div class="board-date-unit date-two">
-          <div class="studio-float-dialogue"><span class="studio-float-bubble other">I only date early-morning hikers.</span><span class="studio-float-bubble mine">Sorry, you're not my type.</span></div>
-        </div>
-        <div class="board-date-unit date-three">
-          <div class="studio-float-dialogue"><span class="studio-float-bubble other">I took a train just to see a jazz set.</span><span class="studio-float-bubble mine">I'd do that. We might miss the last train.</span></div>
-          <span class="drop-match">Attraction checked · promising</span>
-        </div>
+    if(i===2)return `<div class="intro-board board-dates board-dates-v21">
+      <div class="board-caption">THREE DIFFERENT CONVERSATIONS</div>
+      <div class="board-drop-field" aria-label="Three different Twin-to-Twin virtual dates">
+        <div class="intro-date-pair pair-one"><div class="studio-float-dialogue"><span class="studio-float-bubble other">I know a gallery that's open late.</span><span class="studio-float-bubble mine">Perfect. Then we can argue about the art.</span></div></div>
+        <div class="intro-date-pair pair-two"><div class="studio-float-dialogue"><span class="studio-float-bubble other">I only date early-morning hikers.</span><span class="studio-float-bubble mine">Sorry, you're not my type.</span></div></div>
+        <div class="intro-date-pair pair-three"><div class="studio-float-dialogue"><span class="studio-float-bubble other">I took a train just to see a jazz set.</span><span class="studio-float-bubble mine">I'd do that. We might miss the last train.</span></div><span class="drop-match">Attraction checked ✓</span></div>
       </div>
     </div>`;
     if(i===3)return `<div class="intro-board board-vibes">
@@ -226,7 +219,7 @@
           <div class="board-phone-messages">
             <div class="board-phone-msg sent"><b>Maja</b>Dinner with Alex on Monday at 19:00. Can my trusted contact check on me at 23:00?</div>
             <div class="board-phone-msg"><b>Be Safe</b>Okay. I can prepare a message for trusted contact 1 with your plans and check-in time.</div>
-            <div class="board-phone-msg sent"><b>Maja</b>Perfect. I’ll send it.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Thanks, I’ll send it. And if I’m late?</div><div class="board-phone-msg"><b>Be Safe</b>Let your contact know directly. You can update your plan anytime.</div>
           </div>
         </div>
       </div>
@@ -641,6 +634,22 @@
       <div class="visual-swipe-actions"><button type="button" class="swipe-circle swipe-no" data-action="rate" data-rating="pass" aria-label="No, swipe left">×</button><button type="button" class="swipe-circle swipe-maybe" data-action="rate" data-rating="unsure" aria-label="Not sure">?</button><button type="button" class="swipe-circle swipe-yes" data-action="rate" data-rating="like" aria-label="Yes, swipe right">♥</button></div>
     </div>`;
   }
+  function inlineAttractionCard(){
+    const plan=dailyVisualPlan().slice(0,10),done=calibrationToday().length;
+    if(done>=plan.length)return `<div class="chat-attraction-finish">Thanks, that gives me a little more to go on. <button data-action="twin-close-calibration">Back to our conversation</button></div>`;
+    const candidate=activeVisualCandidate();if(!candidate)return '<div class="twin-turn other"><div class="twin-bubble">I couldn’t load the next photo. We can keep talking.</div></div>';
+    const draft=store.photoDrafts[candidate.id]||{tags:[],note:''};
+    return `<section class="chat-attraction" aria-label="Attraction preferences, inside the conversation">
+      <div class="chat-attraction-top"><strong>What catches your eye?</strong><span>${done+1} / ${plan.length}</span></div>
+      <div class="chat-attraction-progress"><span style="width:${100*done/plan.length}%"></span></div>
+      <div class="visual-swipe-card chat-attraction-photo" data-swipe-photo="${e(candidate.id)}" tabindex="0" aria-label="Swipe right if attracted, left if not">
+        <img src="${e(candidate.src)}" alt="Person shown to explore attraction" draggable="false"><div class="photo-asset-error" role="alert" hidden>Photo unavailable</div>
+      </div>
+      <div class="chat-attraction-feedback"><span>Anything you like?</span><div class="chat-attraction-features">${PHOTO_FEEDBACK_TAGS.map(([key,label])=>`<button type="button" class="photo-tag ${draft.tags?.includes(key)?'selected':''}" data-action="toggle-photo-tag" data-tag="${key}" aria-pressed="${draft.tags?.includes(key)?'true':'false'}">${e(label)}</button>`).join('')}</div></div>
+      <div class="chat-attraction-actions"><button class="swipe-circle swipe-no" data-action="rate" data-rating="pass" aria-label="No">×</button><button class="swipe-circle swipe-maybe" data-action="rate" data-rating="unsure" aria-label="Not sure">?</button><button class="swipe-circle swipe-yes" data-action="rate" data-rating="like" aria-label="Yes">♥</button></div>
+      <button type="button" class="chat-attraction-stop" data-action="twin-close-calibration">Stop here and keep chatting</button>
+    </section>`;
+  }
   function validateStep(){if(store.stage===0){const age=Number(store.basic.age);if(!normalize(store.basic.name)){notice('Please enter a name or nickname.');return false}if(!Number.isFinite(age)||age<18||age>100){notice('This 18+ prototype requires a valid age.');return false}}if(store.stage===1&&!Object.values(store.deep).some(v=>normalize(v))){notice('Please share at least one answer so your twin has somewhere to begin.');return false}if(store.stage===2&&!store.consentAcknowledged){notice('Please acknowledge the consent principles to continue.');document.getElementById('consent-ack')?.focus();return false}return true}
   function advanceStep(){if(!validateStep())return;store.stage=Math.min(5,(store.stage||0)+1);save();render();window.scrollTo(0,0)}
   function completeOnboard(){store.onboardComplete=true;store.stage=5;save();if(editingPhotosFromTwin){editingPhotosFromTwin=false;setRoute('twin');return}setRoute('studio');if(LOCAL)startTwinBackground()}
@@ -867,19 +876,19 @@
     const suggestions=(complete>=5||store.twinAttractionOffer) && !store.ratings.length && !store.twinAttractionDismissed;
     const inMessenger = route==='messages' && selectedInbox==='twin' && inboxOpen;
     const messages=msgs.map(m=>`<div class="twin-turn ${m.mine?'mine':'other'}"><div class="twin-bubble">${e(m.text)}</div></div>`).join('');
-    const focusMarkup=showCards?`<section class="twin-calibration-focus" aria-label="Attraction photo examples">${calibrationForm()}</section>`:'';
+    const focusMarkup=showCards?inlineAttractionCard():'';
     const profileHtml=TWIN_FIELDS.filter(([key])=>normalize(profile[key])).map(([key,title])=>`<div class="twin-profile-item"><span>${e(title)}</span><strong>${e(profile[key])}</strong><div class="twin-profile-actions"><button type="button" class="twin-profile-small" data-action="twin-confirm-field" data-field="${e(key)}">${store.twinConfirmedFields?.[key]===String(profile[key])?'✓ Confirmed':'✓ That’s right'}</button><button type="button" class="twin-profile-small" data-action="twin-correct-field" data-field="${e(key)}">✎ Correct</button></div></div>`).join('') || '<p class="tiny">Your twin will build a draft from what you choose to share.</p>';
     const twinStatus = LOCAL ? (twinConnection==='ready'?'Private local conversation':twinConnection==='offline'?'Local AI not connected':'Connecting…') : '';
     app.innerHTML=`<div class="twin-full-page ${inMessenger?'twin-popup-view':''}"><div class="twin-main-shell">
       ${inMessenger?'':`<header class="twin-main-header"><div class="twin-symbol">✦</div><div><h2>My Twin</h2>${twinStatus?`<p>${e(twinStatus)}</p>`:''}</div><button class="twin-icon-button" data-action="twin-profile-toggle" title="Your profile" aria-label="View your profile">☷</button></header>`}
-      <div class="twin-main-thread ${showCards?'twin-focus-thread':''}" id="chat-thread" aria-live="polite">${showCards?focusMarkup:`${messages}${twinBusy?'<div class="twin-turn other"><div class="twin-bubble thinking">Thinking…</div></div>':''}
+      <div class="twin-main-thread twin-conversation-thread ${showCards?'has-inline-attraction':''}" id="chat-thread" aria-live="polite">${messages}${twinBusy?'<div class="twin-turn other"><div class="twin-bubble thinking">Thinking…</div></div>':''}
       ${store.twinAttractionConversation&&store.twinAttractionStage==='offer'?`<div class="twin-chat-choice" role="group" aria-label="Would you like to review ten fictional appearance examples?"><button class="twin-pill primary" data-action="attraction-cards-ready">Yes, show me 10 examples</button><button class="twin-pill" data-action="attraction-decline-cards">Not now</button></div>`:''}
       ${store.twinIntimacyStage==='offer'?`<div class="twin-chat-choice" role="group" aria-label="Optional intimacy questions"><button class="twin-pill primary" data-action="intimacy-start">Yes, privately</button><button class="twin-pill" data-action="intimacy-decline">Not now</button></div>`:''}
-      ${store.twinIntimacyStage==='asking'?`<div class="twin-chat-choice"><button class="twin-pill" data-action="intimacy-skip">Skip this question</button><button class="twin-pill" data-action="intimacy-stop">Stop</button></div>`:''}`}
+      ${store.twinIntimacyStage==='asking'?`<div class="twin-chat-choice"><button class="twin-pill" data-action="intimacy-skip">Skip this question</button><button class="twin-pill" data-action="intimacy-stop">Stop</button></div>`:''}${focusMarkup}
       </div>
       ${store.twinProfileOpen?`<section class="twin-profile-drawer"><div class="row spread"><strong>What I've learned so far</strong><button class="twin-icon-button" data-action="twin-profile-toggle">×</button></div><p class="tiny">Draft notes, not a psychological assessment. Tell your twin to correct anything inaccurate.</p>${profileHtml}<div class="twin-card-actions"><button class="twin-pill" data-action="twin-clear-profile">Start fresh</button></div></section>`:''}
 
-      <footer class="twin-main-footer ${showCards?'focus-hidden-footer':''}"><div class="twin-chat-quick v11-chat-actions">
+      <footer class="twin-main-footer ${showCards?'inline-attraction-footer':''}"><div class="twin-chat-quick v11-chat-actions">
         <button type="button" class="twin-pill" data-action="twin-ask-question">Ask me a question</button>
         <button type="button" class="twin-pill" data-action="attraction-conversation">♡ Attraction & intimacy</button>
         <button type="button" class="twin-pill explore-pill" data-action="open-studio">Explore Discovery</button>
@@ -1031,6 +1040,53 @@
     const date=when&&!isNaN(when.getTime())?when.toLocaleString():safeDraft.when||'Not specified';
     return 'My date safety plan (shared by me):\nFor: '+(safeDraft.contacts[safeDraft.checkinContact||0]?.name||'My trusted contact')+'\nWhere: '+(safeDraft.place||'Not specified')+'\nWhen: '+date+'\nPlanned check-in: '+(safeDraft.checkinAt?new Date(safeDraft.checkinAt).toLocaleString():'Not set')+'\nNotes: '+(safeDraft.notes||'None')+'\nPlease contact me if you have concerns. This message does not register you for automatic alerts.';
   }
+  let safeFlow={kind:'',step:'',contactIndex:-1,name:'',phone:'',place:'',when:''};
+  function safeAsk(text){safeConversation.push({mine:false,text});}
+  function safeHuman(text){safeConversation.push({mine:true,text});}
+  function safeStartTopic(topic){
+    safeFlow={kind:'',step:'',contactIndex:-1,name:'',phone:'',place:'',when:''};
+    if(topic==='contacts'){
+      safeFlow.kind='contacts';safeFlow.step='name';
+      safeFlow.contactIndex=Math.max(0,safeDraft.contacts.findIndex(c=>!c.name));
+      safeAsk('Let’s add a trusted contact. What’s their name?');
+    }else if(topic==='checkin'||topic==='planning'){
+      const available=safeDraft.contacts.findIndex(c=>c.name&&c.phone);
+      if(available<0){safeFlow.kind='contacts';safeFlow.step='name';safeFlow.contactIndex=0;safeFlow.then='checkin';safeAsk('First, let’s save a trusted contact. What’s their name?');}
+      else{safeFlow.kind='checkin';safeFlow.step='place';safeFlow.contactIndex=available;safeAsk(`Let’s plan a check-in with ${safeDraft.contacts[available].name}. Where are you meeting?`);}
+    }else if(topic==='unsafe')safeAsk('If you are in danger, call 112 now and move toward other people or staff if you can. Police (non-emergency): 114 14. For health advice: 1177. This chat is not monitored, and I cannot send help.');
+    else if(topic==='code')safeAsk('You can quietly ask venue staff: I feel unsafe, can you help me get home or call someone? Some venues know “Ask for Angela”, but that is not universal. Asking directly is more reliable.');
+    else if(topic==='report'){safeFlow.kind='report';safeFlow.step='text';safeAsk('What happened? Tell me in your own words. I can help organize a report you can copy, but cannot file it for you.');}
+  }
+  function safeAdvance(text){
+    const msg=normalize(text);if(!msg)return;
+    safeHuman(msg);
+    if(safeFlow.kind==='contacts'){
+      if(safeFlow.step==='name'){safeFlow.name=msg.slice(0,80);safeFlow.step='phone';safeAsk(`What number should I save for ${safeFlow.name}?`);}
+      else if(safeFlow.step==='phone'){
+        const digits=msg.replace(/[^0-9+]/g,'');if(digits.replace(/\D/g,'').length<6){safeAsk('That number looks short. Could you enter the full phone number, including the country code if needed?');return;}
+        const i=safeFlow.contactIndex;safeDraft.contacts[i]={...safeDraft.contacts[i],name:safeFlow.name,phone:digits};safeSave();
+        const next=safeFlow.then;
+        safeAsk(`Saved trusted contact ${i+1}: ${safeFlow.name}. This is stored on your device. They have not been notified.`);
+        if(next){safeFlow={kind:'checkin',step:'place',contactIndex:i};safeAsk('Where are you meeting?');}else safeFlow={kind:'',step:''};
+      }
+    }else if(safeFlow.kind==='checkin'){
+      if(safeFlow.step==='place'){safeFlow.place=msg.slice(0,150);safeFlow.step='when';safeAsk('What date and time is the date? For example: 2026-12-07 19:00.');}
+      else if(safeFlow.step==='when'){
+        const date=new Date(msg.replace(' ','T'));if(!Number.isFinite(date.getTime())){safeAsk('I couldn’t read that time. Please enter it as YYYY-MM-DD HH:MM.');return;}
+        safeFlow.when=date.toISOString();safeFlow.step='checkTime';safeAsk('And when should your contact check in? For example: 2026-12-07 23:00.');
+      }else if(safeFlow.step==='checkTime'){
+        const date=new Date(msg.replace(' ','T'));if(!Number.isFinite(date.getTime())||date.getTime()<=new Date(safeFlow.when).getTime()){safeAsk('Please enter a check-in time after the date starts, as YYYY-MM-DD HH:MM.');return;}
+        safeDraft.place=safeFlow.place;safeDraft.when=safeFlow.when;safeDraft.checkinAt=date.getTime();safeDraft.checkinContact=safeFlow.contactIndex;safeDraft.checkedIn=false;safeSave();
+        const contact=safeDraft.contacts[safeFlow.contactIndex];safeAsk(`Saved your plan: ${safeDraft.place}, ${new Date(safeDraft.when).toLocaleString()}. Check-in: ${date.toLocaleString()} with ${contact.name}. To keep you safe, please message ${contact.name} directly and set a phone reminder. I cannot automatically notify them.`);
+        safeFlow={kind:'',step:''};
+      }
+    }else if(safeFlow.kind==='report'){
+      safeAsk('I’m sorry that happened. You can copy what you wrote and contact the appropriate service. If anyone is in danger, call 112. Nothing has been filed or sent from here.');safeFlow={kind:'',step:''};
+    }else{
+      const answer=safeAnswer(msg);safeAsk(answer.reply);
+    }
+    if(safeConversation.length>38)safeConversation=safeConversation.slice(-38);
+  }
   let safeGuideTopic='welcome';
   let safeConversation=[]; // Session only, never sent to matching or Qwen.
 
@@ -1045,33 +1101,10 @@
   };
   let safeMoreOpen=false;
   function safeChatMarkup(){
-    const pending=Number(safeDraft.checkinAt)>0&&!safeDraft.checkedIn;
-    const overdue=pending&&Date.now()>safeDraft.checkinAt;
-    const topic=safeGuideTopic;
-    const conversation=[`<div class="bubble">Hi, I’m Be Safe. I can help you prepare a trusted contact, a check-in, or a simple safety plan. I’m not a monitored emergency service. <br><br><strong>Emergency:</strong> 112<br><strong>Police:</strong> 114 14<br><strong>Health advice:</strong> 1177</div>`];
-    for(const entry of safeConversation)conversation.push(`<div class="bubble ${entry.mine?'mine':''}">${e(entry.text)}</div>`);
-    if(topic!=='welcome')conversation.push(`<div class="bubble">${e(safeGuideAnswers[topic]||'How can I help you feel safer?')}</div>`);
-    const contacts=()=>safeDraft.contacts.map((c,i)=>`<div class="safe-contact"><label class="form-field"><span>Name ${i+1}</span><input id="safe-name-${i}" maxlength="100" value="${e(c.name)}" placeholder="Name"></label><label class="form-field"><span>Phone</span><input type="tel" id="safe-phone-${i}" maxlength="40" value="${e(c.phone)}" placeholder="Phone number"></label></div>`).join('');
-    let panel='';
-    if(topic==='contacts')panel=`<div class="v11-safe-focus"><h4>Trusted contacts</h4><p>Save up to three contacts on this device. Nothing is sent to them automatically.</p>${contacts()}<button class="btn small" data-action="safe-save">Save contacts</button></div>`;
-    if(topic==='checkin'||topic==='planning')panel=`<div class="v11-safe-focus"><h4>Plan a check-in</h4>
-      <label class="form-field"><span>Which trusted contact?</span><select id="safe-contact-choice"><option value="">Select a contact</option>${safeDraft.contacts.map((c,i)=>c.name&&c.phone?`<option value="${i}" ${safeDraft.checkinContact!==null&&Number(safeDraft.checkinContact)===i?'selected':''}>${e(c.name)}</option>`:'').join('')}</select></label>
-      <label class="form-field"><span>Where is the date?</span><input id="safe-place" maxlength="200" placeholder="Restaurant or area" value="${e(safeDraft.place)}"></label>
-      <label class="form-field"><span>Date and time</span><input type="datetime-local" id="safe-when" value="${e(safeDraft.when)}"></label>
-      <label class="form-field"><span>Check-in date and time</span><input type="datetime-local" id="safe-check-time" value="${safeDraft.checkinAt?new Date(safeDraft.checkinAt-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):''}"></label>
-      <p class="safe-status ${overdue?'safe-overdue':''}">${pending?(overdue?'Check-in time passed (no alert was sent).':'Planned locally for '+e(new Date(safeDraft.checkinAt).toLocaleString())):'No active check-in.'}</p>
-      <div class="safe-actions"><button class="btn small" data-action="safe-start">Save plan</button><button class="btn soft small" data-action="safe-share">Copy message</button><button class="btn soft small" data-action="safe-sms">Prepare SMS</button><button class="btn outline small" data-action="safe-done">I’m safe</button></div>
-      <p class="tiny">Not automatic: send the message yourself, ask the contact to check in, and set a phone reminder. The prototype cannot detect a missed check-in or send an alert.</p></div>`;
-    if(topic==='unsafe')panel=`<div class="v11-safe-focus"><h4>Get help now</h4><p>If you can, move to a staffed place or a public area. Tell someone directly you need help. Call emergency services if you are in danger.</p><div class="safe-actions"><a class="btn" href="tel:112">Call 112 (Sweden)</a><a class="btn outline" href="tel:11414">Police non-emergency: 114 14</a></div></div>`;
-    if(topic==='code')panel=`<div class="v11-safe-focus"><h4>Ask the venue staff</h4><p>You can quietly say “I feel unsafe. Please help me leave, call a friend or contact security.” Some venues recognise “Ask for Angela” or “Angel Shot”, but these are <strong>not universal codes</strong>. Ask staff directly if possible.</p></div>`;
-    if(topic==='report')panel=`<div class="v11-safe-focus"><h4>Report abuse</h4><p>I cannot file a report or contact anyone for you. You can draft a short account and copy it to a trusted person or an appropriate reporting service.</p><label class="form-field"><span>Notes for your own report</span><textarea rows="4" id="safe-report-text" maxlength="2500" placeholder="What happened? When, where, and who was involved?"></textarea></label><div class="safe-actions"><button class="btn small" data-action="safe-copy-report">Copy report draft</button><a class="btn outline small" href="tel:11414">Police: 114 14</a></div><p class="tiny">Nothing is automatically submitted. The draft is not stored unless you copy it.</p></div>`;
-    const primary=`<div class="safe-guide-options v11-safe-actions"><button class="twin-pill" data-action="safe-guide-contacts">Trusted contacts</button><button class="twin-pill" data-action="safe-guide-checkin">Check-in</button><button class="twin-pill" data-action="safe-guide-unsafe">I feel unsafe</button><button class="twin-pill v11-more-trigger" data-action="safe-more" aria-label="More safety choices" aria-expanded="${safeMoreOpen}">⋮</button></div>`;
-    const more=safeMoreOpen?`<div class="v11-more-menu safe-more-menu"><button data-action="safe-guide-code">Ask bar staff for help</button><button data-action="safe-guide-report">Report abuse</button><button data-action="safe-attach">Attach file</button><button data-action="safe-guide-planning">Date planning</button><button data-action="safe-guide-contacts">Edit trusted contacts</button></div>`:'';
-    const compact = route==='messages' && selectedInbox==='safe' && inboxOpen;
-    return `<section class="safe-conversation ${compact?'safe-popup-view':''}">${compact?'':`<div class="chat-head"><div class="twin-avatar">♡</div><div><h3>Be Safe</h3></div></div>`}
-      <div class="safe-chat-thread" aria-live="polite">${conversation.join('')}${panel}</div>
-      <div class="safe-chat-tools">${primary}${more}</div>
-      <form class="safe-compose" id="safe-chat-form"><label for="safe-chat-text" class="sr-only">Ask Be Safe a question</label><textarea id="safe-chat-text" rows="2" maxlength="700" placeholder="Ask a safety question…" required></textarea><button type="submit" class="btn small">Send</button></form></section>`;
+    const messages=[{mine:false,text:'Hi, I’m Be Safe. I can help you with trusted contacts, check-ins and safety planning. This chat is not monitored.\n\nEmergency: 112\nPolice: 114 14\nHealth advice: 1177'},...safeConversation];
+    const primary=`<div class="safe-guide-options v11-safe-actions"><button class="twin-pill" data-action="safe-guide-contacts">Trusted contacts</button><button class="twin-pill" data-action="safe-guide-checkin">Check-in</button><button class="twin-pill" data-action="safe-guide-unsafe">I feel unsafe</button><button class="twin-pill v11-more-trigger" data-action="safe-more" aria-label="More safety choices">⋮</button></div>`;
+    const more=safeMoreOpen?`<div class="v11-more-menu safe-more-menu"><button data-action="safe-guide-code">Ask bar staff for help</button><button data-action="safe-guide-report">Report abuse</button><button data-action="safe-attach">Attach file</button><button data-action="safe-share">Copy my check-in plan</button></div>`:'';
+    return `<section class="safe-conversation safe-popup-view"><div class="safe-chat-thread" id="safe-chat-thread" aria-live="polite">${messages.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><div class="safe-chat-tools">${primary}${more}</div><form class="safe-compose" id="safe-chat-form"><label for="safe-chat-text" class="sr-only">Ask Be Safe</label><textarea id="safe-chat-text" rows="1" maxlength="700" placeholder="Message Be Safe…" required></textarea><button type="submit" class="btn small">Send</button></form></section>`;
   }
   function renderBeSafe(){app.innerHTML=`<div class="wrap app-page page-enter safe-standalone">${safeChatMarkup()}</div>`;}
   function safeAnswer(text){
@@ -1099,7 +1132,7 @@
     if(action==='safe-more'){safeMoreOpen=!safeMoreOpen;if(route==='messages')renderMessages();else renderBeSafe();return;}
     if(action==='safe-attach'){chooseLocalAttachment('safe');return;}
     if(action==='safe-copy-report'){const note=document.getElementById('safe-report-text')?.value.trim();if(!note){notice('Write a few notes first.');return;}if(navigator.clipboard?.writeText){navigator.clipboard.writeText(note).then(()=>notice('Copied. Nothing was submitted.')).catch(()=>window.prompt('Copy your report draft:',note));}else window.prompt('Copy your report draft:',note);return;}
-    if(action.startsWith('safe-guide-')){safeGuideTopic=action.slice('safe-guide-'.length);safeSave();if(route==='messages')renderMessages();else renderBeSafe();return;}
+    if(action.startsWith('safe-guide-')){safeStartTopic(action.slice('safe-guide-'.length));safeMoreOpen=false;if(route==='messages')renderMessages();else renderBeSafe();return;}
     if(action==='safe-start'){
       const choice=document.getElementById('safe-contact-choice')?.value;
       if(choice===undefined||choice===''){notice('Choose a trusted contact first.');return;}
@@ -1147,8 +1180,8 @@
       const history=store.demoMessages[selected.id]||[];
       content=`<div class="surface chat-shell"><div class="chat-head"><div class="twin-avatar">✧</div><div><h3>${e(vibePerson(selected))}</h3><p>Example conversation</p></div></div><div class="chat-thread" id="chat-thread"><div class="bubble">Our twins had an imaginary first conversation. Where should we start? 😄</div>${history.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><form id="demo-message-form" class="compose"><textarea id="demo-message" rows="2" maxlength="2000" placeholder="Write a message…"></textarea><button class="btn" type="submit">Send</button></form></div>`;
     }
-    const switcher=['twin','safe'].includes(selectedInbox)?`<div class="chat-switch" role="group" aria-label="Switch pinned conversations"><button data-action="chat-switch" data-id="twin" class="${selectedInbox==='twin'?'active':''}" aria-pressed="${selectedInbox==='twin'}">My Twin</button><button data-action="chat-switch" data-id="safe" class="${selectedInbox==='safe'?'active':''}" aria-pressed="${selectedInbox==='safe'}">Be Safe</button></div>`:'';
-    app.innerHTML=`<div class="wrap page-enter chats-page chats-conversation immersive-messenger chat-open-${["twin","safe"].includes(selectedInbox)?selectedInbox:"match"}"><div class="chat-screen-header"><button class="chat-back" data-action="chat-close" aria-label="Back to Messages">‹ <span>Messages</span></button>${switcher}</div>${content}</div>`;
+    const chatTitle=selectedInbox==='twin'?'My Twin':selectedInbox==='safe'?'Be Safe':vibePerson(selected);const switcher=`<strong class="chat-title">${e(chatTitle)}</strong>`;
+    app.innerHTML=`<div class="wrap page-enter chats-page chats-conversation immersive-messenger chat-open-${["twin","safe"].includes(selectedInbox)?selectedInbox:"match"}"><div class="chat-screen-header"><button class="chat-back" data-action="chat-close" aria-label="Back to Messages"><span aria-hidden="true">‹</span> <span>Messages</span></button>${switcher}</div>${content}</div>`;
     const thread=document.getElementById('chat-thread');if(thread)thread.scrollTop=thread.scrollHeight;
     if(selectedInbox==='twin'&&LOCAL&&twinConnection==='checking')twinConnect();
   }
@@ -1170,14 +1203,17 @@
     if(!['like','pass','unsure'].includes(rating))return;
     const candidate=activeVisualCandidate();if(!candidate)return;
     const draft=store.photoDrafts[candidate.id]||{tags:[],note:'',optOut:false};
-    // Optional tags give better feedback, but never block the swipe.
     store.ratings.push({source:'synthetic-photo',date:today(),candidate:candidate.id,rating,feedbackSkipped:!!draft.optOut,tags:(draft.tags||[]).slice(0,10),note:first(normalize(draft.note),240),attributes:{hair:candidate.hair,face:candidate.face,style:candidate.style,presentation:candidate.presentation}});
     delete store.photoDrafts[candidate.id];
-    if((route==='messages'&&selectedInbox==='twin')&&calibrationToday().length>=10){
-      store.twinInlineAttraction=false;store.twinAttractionStage='';store.twinIntimacyStage='offer';
-      store.guidedMessages.push({mine:false,text:'That helps. Intimacy is about more than appearance. Want to explore a few optional questions about closeness, pace and boundaries? Your answers would be saved only in this browser, without encryption, so please skip anything private.'});
+    const isChat=(route==='messages'||route==='twin'||store.twinInlineAttraction);
+    if(isChat){
+      if(calibrationToday().length>=10){
+        store.twinInlineAttraction=false;store.twinAttractionStage='';store.twinIntimacyStage='offer';
+        store.guidedMessages.push({mine:false,text:'That helps me understand your taste a little better. Attraction is personal, and pictures are only hints. Want to talk about what makes intimacy feel comfortable, or would you rather tell me about something else?'});
+      }
+      save();if(route==='messages')renderMessages();else renderTwin();return;
     }
-    save();if(route==='twin')renderTwin();else if(route==='messages'&&selectedInbox==='twin')renderMessages();else renderOnboard();
+    save();renderOnboard();
   }
   function flagVibe(status){const chosen=VIBES.find(v=>v.id===String(store.vibeIndex))||activeVibes()[0];if(!chosen)return;store.likes[chosen.id]=status;if(status==='like')selectedInbox=chosen.id;const next=activeVibes()[0];store.vibeIndex=next?.id||chosen.id;store.mediaIndex=0;save();renderDiscover();notice(status==='like'?'Saved as interesting.':'Passed on this vibe.')}
   // Feedback animations: a visible drag/slide before changing the next screen.
@@ -1288,6 +1324,7 @@
     }
     if(action==='attraction-skip-description'){store.twinAttractionStage='offer';store.guidedMessages.push({mine:false,text:'Want to swipe through 10 fictional appearance examples next?'});save();redrawTwin();return;}
     if(action==='attraction-decline-cards'){store.twinAttractionConversation=false;store.twinAttractionStage='';store.guidedMessages.push({mine:true,text:'Not now, thanks.'},{mine:false,text:'No problem. We can come back to this whenever you want.'});save();redrawTwin();return;}
+    if(action==='twin-close-calibration'){store.twinInlineAttraction=false;store.twinAttractionStage='';store.guidedMessages.push({mine:false,text:'Of course. We can come back to this whenever you want. What else would you like to tell me?'});save();redrawTwin();return;}
     if(action==='attraction-cards-ready'){
       store.twinAttractionTalked=true;store.twinAttractionStage='cards';store.twinAttractionConversation=false;store.twinInlineAttraction=true;store.guidedMessages.push({mine:true,text:'Yes, let’s try it.'},{mine:false,text:'Great. Swipe left or right. If you want, choose a feature or add a few words. After that we can also talk about intimacy, pace, boundaries and what helps you feel safe.'});save();redrawTwin();return;
     }
@@ -1340,7 +1377,7 @@
     if(action==='intro-back'){introIndex=Math.max(0,introIndex-1);renderIntro();return}
     if(action==='edit-private-photos'){editingPhotosFromTwin=true;store.stage=5;save();setRoute('onboard');return}
     if(action==='step-next'){advanceStep();return}if(action==='step-back'){store.stage=Math.max(0,store.stage-1);save();renderOnboard();return}
-    if(action==='rate'){rateCalibration(btn.dataset.rating);return}if(action==='skip-calib'||action==='calibration-continue'){if(route==='twin'){store.twinInlineAttraction=false;save();redrawTwin();return;}if(calibrationFromTwin){calibrationFromTwin=false;setRoute('twin');return;}store.stage=4;save();renderOnboard();window.scrollTo(0,0);return}if(action==='complete-onboard'){completeOnboard();return}
+    if(action==='rate'){rateCalibration(btn.dataset.rating);return}if(action==='skip-calib'||action==='calibration-continue'){if(route!=='onboard'||calibrationFromTwin||store.twinInlineAttraction){store.twinInlineAttraction=false;calibrationFromTwin=false;save();selectedInbox='twin';inboxOpen=true;setRoute('twin');return;}store.stage=4;save();renderOnboard();window.scrollTo(0,0);return}if(action==='complete-onboard'){completeOnboard();return}
     if(action==='daily-calibration'){store.twinInlineAttraction=true;save();setRoute('twin');return}
     if(action==='clear-adult'){store.adult={};store.adultConsent=false;save();renderOnboard();notice('Optional intimate answers cleared.');return}
     if(action==='dictate'){
@@ -1416,7 +1453,7 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
   document.addEventListener('submit',async ev=>{
     if(ev.target.id==='safe-chat-form'){
       ev.preventDefault();const field=ev.target.querySelector('#safe-chat-text');const msg=normalize(field?.value).slice(0,700);if(!msg)return;
-      const answer=safeAnswer(msg);safeConversation.push({mine:true,text:msg},{mine:false,text:answer.reply});safeGuideTopic=answer.topic;
+      safeAdvance(msg);
       if(safeConversation.length>24)safeConversation=safeConversation.slice(-24);
       if(route==='messages')renderMessages();else renderBeSafe();
       const thread=document.querySelector('.safe-chat-thread');if(thread)thread.scrollTop=thread.scrollHeight;return;
@@ -1438,6 +1475,16 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
     if(ev.target.id==='twin-form'){
       ev.preventDefault();const input=document.getElementById('twin-text');const msg=String(input?.value||'').trim();if(!msg)return;
       if(input)input.value='';if(input)delete input.dataset.helpMode;
+      if(store.twinInlineAttraction && store.twinAttractionStage==='cards'){
+        const candidate=activeVisualCandidate();
+        if(candidate){
+          const draft=store.photoDrafts[candidate.id]||{tags:[],note:''};
+          draft.note=[draft.note,msg].filter(Boolean).join(' · ').slice(0,240);
+          store.photoDrafts[candidate.id]=draft;
+        }
+        store.guidedMessages.push({mine:true,text:msg.slice(0,700)},{mine:false,text:'Got it. Does this look appeal to you overall? You can swipe left, right, or choose not sure.'});
+        save();redrawTwin();return;
+      }
       if(store.twinIntimacyStage==='asking'&&store.adultConsent){
         const [key]=INTIMACY_QUESTIONS[Math.min(INTIMACY_QUESTIONS.length-1,Number(store.twinIntimacyIndex||0))];
         store.adult[key]=msg.slice(0,800);

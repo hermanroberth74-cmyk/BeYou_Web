@@ -2867,3 +2867,89 @@ body:has(.immersive-messenger) .site-footer {display:none!important}
 .safe-conversation .v11-safe-focus{margin:0!important}
 .safe-conversation .bubble br + strong{display:inline-block;margin-top:2px}
 .safe-standalone{max-width:980px}
+
+
+/* v21: a conversation with an inline attraction card, never a questionnaire replacement */
+body:has(.immersive-messenger){overflow:hidden!important}
+.immersive-messenger .chat-screen-header{height:56px!important;min-height:56px!important;display:flex!important;justify-content:space-between!important}
+.immersive-messenger .chat-screen-header .chat-title{font-size:1.04rem;font-weight:780;color:#493b34;letter-spacing:-.02em}
+.immersive-messenger .chat-back{font-size:.92rem!important;display:flex!important;gap:6px;align-items:center;color:#aa4c3b}
+.immersive-messenger .chat-back span:first-child{font-size:1.8rem;line-height:1}
+.immersive-messenger .twin-main-thread.has-inline-attraction{padding:14px clamp(12px,4vw,36px) 25px!important;background:#fffcf8!important}
+.immersive-messenger .twin-main-thread.has-inline-attraction .twin-turn{max-width:min(86%,680px)!important}
+.immersive-messenger .twin-main-footer.inline-attraction-footer{display:block!important;background:#fff!important;padding:8px 12px!important}
+.immersive-messenger .twin-main-footer.inline-attraction-footer .twin-chat-quick{display:none!important}
+.immersive-messenger .twin-main-footer.inline-attraction-footer #twin-form{min-height:44px!important}
+.chat-attraction{display:flex;flex-direction:column;align-items:stretch;gap:7px;margin:12px auto 5px;padding:12px 14px 8px;width:min(100%,390px);max-width:100%;border:1px solid #e8dfd3;border-radius:20px;background:#fffaf4;box-sizing:border-box;box-shadow:0 10px 24px #634a3411}
+.chat-attraction-top{display:flex;align-items:center;justify-content:space-between;gap:9px;color:#332c27}
+.chat-attraction-top strong{font-size:.94rem}
+.chat-attraction-top span{font-size:.76rem;color:#7a7169}
+.chat-attraction-progress{height:4px;background:#e6e9e4;border-radius:99px;overflow:hidden}
+.chat-attraction-progress span{display:block;height:100%;background:#60876c;transition:width .25s}
+.chat-attraction .chat-attraction-photo{height:clamp(170px,30dvh,248px)!important;max-height:248px!important;width:100%!important;max-width:255px!important;min-height:0!important;aspect-ratio:auto!important;margin:0 auto!important;border-radius:14px!important;background:#f0ede8!important;box-shadow:none!important;order:unset!important}
+.chat-attraction .chat-attraction-photo img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center center!important}
+.chat-attraction .chat-attraction-photo::after{display:none!important}
+.chat-attraction-feedback{display:flex;flex-direction:column;gap:6px}
+.chat-attraction-feedback>span{font-size:.82rem;font-weight:680}
+.chat-attraction-features{display:flex;flex-wrap:wrap;gap:5px}
+.chat-attraction-features button{font-size:.7rem!important;padding:5px 8px!important;white-space:nowrap}
+.chat-attraction-feedback input{width:100%!important;min-width:0!important;height:33px!important;border-radius:10px!important;padding:6px 9px!important;box-sizing:border-box!important;font-size:.73rem!important}
+.chat-attraction-actions{display:flex;justify-content:center;gap:18px;margin:1px 0}
+.chat-attraction-actions .swipe-circle{min-width:43px!important;width:43px!important;height:43px!important;font-size:1rem!important}
+.chat-attraction-stop{border:0;background:transparent;color:#9c4a3b;font-size:.72rem;text-decoration:underline;align-self:center;cursor:pointer;margin-top:3px;padding:4px}
+.chat-attraction-finish{background:#f5eee7;border-radius:15px;padding:16px;width:min(100%,390px)}
+.chat-attraction-finish button{border:0;background:none;color:#a94c3b;text-decoration:underline}
+.immersive-messenger .twin-conversation-thread {overflow-y:auto!important;scrollbar-width:thin}
+.immersive-messenger .safe-conversation.safe-popup-view{min-height:0!important;overflow:hidden!important}
+.immersive-messenger .safe-chat-thread{background:#fffaf6!important;padding:clamp(14px,3vw,30px)!important;gap:12px!important;min-height:0!important;flex:1 1 auto!important;overflow-y:auto!important}
+.immersive-messenger .safe-chat-thread .bubble{white-space:pre-line!important;line-height:1.42!important;max-width:min(84%,650px)!important}
+.immersive-messenger .safe-chat-tools{flex:0 0 auto!important;padding:8px 12px!important;border-top:1px solid #ede5db}
+.immersive-messenger .safe-compose{flex:0 0 auto!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:8px!important;padding:8px 12px 14px!important}
+.immersive-messenger .safe-compose textarea{flex:1 1 auto!important;height:45px!important;min-height:45px!important;max-height:90px!important;margin:0!important;resize:none!important}
+.immersive-messenger .safe-compose button{flex:0 0 auto!important;margin:0!important}
+
+/* v21 intro: take advantage of viewport space with three independent conversation droplets */
+.heritage-intro .board-dates-v21{padding:12px 12px 10px!important;gap:8px!important}
+.heritage-intro .board-dates-v21 .board-drop-field{flex:1 1 auto;min-height:0;display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px;overflow:visible!important;padding:0 5px}
+.heritage-intro .board-dates-v21 .intro-date-pair{background:none!important;border:0!important;box-shadow:none!important;position:relative!important;min-width:0;width:88%!important;display:flex;align-items:center}
+.heritage-intro .board-dates-v21 .intro-date-pair.pair-one{justify-self:start;transform:rotate(-2deg)}
+.heritage-intro .board-dates-v21 .intro-date-pair.pair-two{justify-self:end;transform:rotate(2deg)}
+.heritage-intro .board-dates-v21 .intro-date-pair.pair-three{justify-self:start;transform:rotate(-1deg);display:flex;flex-direction:column;align-items:stretch}
+.heritage-intro .board-dates-v21 .studio-float-dialogue{display:flex!important;flex-direction:column!important;gap:5px!important;width:100%!important;padding:0 1px!important;isolation:isolate}
+.heritage-intro .board-dates-v21 .studio-float-dialogue::after{display:none!important}
+.heritage-intro .board-dates-v21 .studio-float-bubble{position:relative!important;display:block!important;font:600 clamp(.7rem,2.4vw,.82rem)/1.25 system-ui,sans-serif!important;padding:7px 11px!important;max-width:94%!important;width:fit-content!important;overflow-wrap:break-word!important;border:1.5px solid #bca391!important;border-radius:22px 22px 20px 6px!important;color:#41392f!important;background:#fffbf6!important;box-shadow:0 5px 13px #37241416!important;animation:none!important;opacity:1!important;transform:none!important}
+.heritage-intro .board-dates-v21 .studio-float-bubble.mine{align-self:flex-end!important;margin-left:10px!important;border-radius:22px 22px 6px 20px!important;background:#dfeafa!important;border-color:#9bb8d7!important;color:#314b68!important}
+.heritage-intro .board-dates-v21 .studio-float-bubble.other:after{content:'';position:absolute;bottom:-7px;left:13px;border-width:8px 8px 0 0;border-style:solid;border-color:#fffbf6 transparent transparent transparent;transform:rotate(5deg)}
+.heritage-intro .board-dates-v21 .studio-float-bubble.mine:after{content:'';position:absolute;bottom:-7px;right:13px;border-width:8px 0 0 8px;border-style:solid;border-color:#dfeafa transparent transparent transparent;transform:rotate(-5deg)}
+.heritage-intro .board-dates-v21 .drop-match{font-size:.58rem!important;align-self:flex-end;color:#806759;font-weight:750;margin:3px 4px 0!important}
+@media (max-width:760px){
+ .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{height:clamp(340px,46dvh,445px)!important;max-height:clamp(340px,46dvh,445px)!important;flex:0 0 clamp(340px,46dvh,445px)!important}
+ .heritage-intro .board-dates-v21 .board-drop-field{gap:9px}
+ .heritage-intro .board-dates-v21 .intro-date-pair{width:94%!important}
+ .chat-attraction{padding:10px 12px 8px;margin:9px auto}
+}
+@media (max-width:390px){
+ .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{height:clamp(330px,44dvh,405px)!important;max-height:clamp(330px,44dvh,405px)!important;flex-basis:clamp(330px,44dvh,405px)!important}
+ .heritage-intro .board-dates-v21 .studio-float-bubble{font-size:.67rem!important;padding:6px 9px!important}
+}
+
+
+/* v21 final: use the actual chat composer for free-text photo feedback. */
+.chat-attraction-features{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scrollbar-width:none;gap:6px;padding:2px 0 5px}
+.chat-attraction-features::-webkit-scrollbar{display:none}
+.chat-attraction-features .photo-tag{flex:none!important}
+.immersive-messenger .twin-main-thread.has-inline-attraction{scroll-padding-bottom:28px}
+@media (max-width:760px){
+ .heritage-intro:has(.intro-compact-step){min-height:min(720px,90dvh)!important;max-height:calc(100dvh - 26px)!important;display:flex!important;flex-direction:column!important}
+ .heritage-intro .intro-compact-step{flex:1 1 auto!important;min-height:0!important;height:auto!important;overflow:hidden!important}
+ .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{height:auto!important;max-height:none!important;min-height:320px!important;flex:1 1 auto!important}
+ .heritage-intro .board-chats-v17 .board-phone-msg{font-size:.57rem!important;line-height:1.19!important;padding:4px 5px!important}
+ .heritage-intro .board-twin-v19 .board-phone-messages{justify-content:space-around!important}
+}
+/* Stretch storyboard itself instead of vertically centering a small illustration in a tall wrapper. */
+.heritage-intro .intro-compact-step .slide-visual.intro-storyboard{display:flex!important;align-items:stretch!important;justify-content:stretch!important}
+.heritage-intro .intro-compact-step .slide-visual.intro-storyboard>.intro-board{height:100%!important;min-height:0!important;min-width:0!important;flex:1 1 auto!important;align-self:stretch!important;margin:0!important}
+@media (max-width:760px){
+ .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{position:relative!important}
+ .heritage-intro .intro-compact-step .slide-visual.intro-storyboard>.intro-board{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;max-height:none!important}
+}
