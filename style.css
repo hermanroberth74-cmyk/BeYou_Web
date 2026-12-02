@@ -2237,3 +2237,105 @@ body:has(.studio-v9) .site-footer {display:none!important;}
   .intro-attraction-preview img{width:88px;height:112px}
   .intro-date-fall{height:172px}
 }
+
+
+/* v13: Four compact, fully visible visual examples. Mobile is never a vertical
+   stack of the mini-vibe profiles or the two chat screenshots. */
+.heritage-intro .intro-compact-step{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:18px;align-items:center;min-height:0;max-height:none;overflow-y:auto;padding:12px 25px 22px}
+.heritage-intro .intro-compact-step .heritage-slide-heading{display:flex;align-items:center;gap:12px;margin:0 0 10px;font-size:1.55rem;font-weight:720;letter-spacing:-.03em;line-height:1.13;color:#26241f}
+.heritage-intro .intro-compact-step .heritage-slide-number{font-size:clamp(2rem,4vw,2.7rem);font-weight:690;flex:none;color:#b34837}
+.heritage-intro .intro-compact-step .heritage-slide-label{font-size:clamp(1.28rem,2.55vw,2rem);font-weight:700;color:#26241f}
+.heritage-intro .intro-compact-step .heritage-slide-copy{font-size:.92rem;line-height:1.47;margin:0;color:#62584f}
+.heritage-intro .intro-compact-step .slide-visual.intro-storyboard{height:310px!important;min-height:0!important;max-height:310px!important;box-sizing:border-box;overflow:hidden!important;padding:5px!important;background:transparent!important;display:block}
+.intro-storyboard *{box-sizing:border-box}
+.intro-board{height:100%;width:100%;min-width:0;overflow:hidden;background:#fffdf9;border:1px solid #e8dfd4;border-radius:13px;padding:10px;display:flex;flex-direction:column;gap:6px;color:#312a25}
+.board-caption{font-size:.64rem;color:#a15441;font-weight:790;letter-spacing:.105em;line-height:1.1;flex:none}
+.board-turn{font-size:.74rem;line-height:1.25;border-radius:10px;padding:6px 9px;width:94%;display:flex;gap:4px;flex-direction:column}
+.board-turn b{font-size:.63rem;letter-spacing:.03em}
+.board-turn.from-human{background:#e2ecdf;align-self:flex-end}
+.board-turn.from-twin{background:#f3ebe4;align-self:flex-start}
+.board-attraction-row{display:flex;align-items:stretch;gap:8px;min-height:0;flex:1;background:#f7f1e9;padding:5px;border-radius:12px;border:1px solid #eae0d4}
+.board-calib-photo{width:26%;min-width:63px;max-width:100px;position:relative;overflow:hidden;border-radius:8px;flex:none}
+.board-calib-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.board-calib-photo span{position:absolute;bottom:2px;left:2px;right:2px;background:#fffdf9e8;border-radius:5px;font-size:.57rem;text-align:center;padding:2px}
+.board-attraction-detail{min-width:0;flex:1;display:flex;flex-direction:column;justify-content:center;gap:5px}
+.board-attraction-detail b{font-size:.73rem}
+.board-attraction-detail p{font-size:.71rem;line-height:1.3;margin:0}
+.board-attraction-detail small{font-size:.62rem;color:#78695f;line-height:1.3}
+.board-chipline{display:flex;gap:3px;flex-wrap:wrap}
+.board-chipline span{font-size:.61rem;background:white;border:1px solid #e6d9cd;border-radius:12px;padding:3px 6px}
+/* The date bubbles mimic the moving conversation droplets on Discovery. */
+.board-dates{position:relative}
+.board-drop-field{position:relative;flex:1;min-height:0;overflow:hidden}
+.board-date-drop{position:absolute;width:53%;max-width:245px;background:#fffdfb;border:1px solid #e0ccbb;border-radius:16px 16px 17px 4px;box-shadow:0 5px 13px #735c4517;padding:7px;display:flex;flex-direction:column;gap:4px;animation:boardDrift 9s ease-in-out infinite alternate}
+.board-date-drop.drop-one{top:0;left:1%;transform:rotate(-1deg);animation-delay:-2s}
+.board-date-drop.drop-two{top:32%;right:0;transform:rotate(1deg);animation-delay:-5s}
+.board-date-drop.drop-three{bottom:0;left:3%;animation-delay:-8s;border-color:#bdb9ac;background:#fffcf4}
+.board-date-drop .drop-label{font-size:.61rem;letter-spacing:.01em;color:#a2533c;font-weight:760}
+.drop-turn{font-size:.67rem;line-height:1.2;background:#efe9e3;border-radius:7px;padding:4px 5px;color:#3b322d}
+.drop-turn.alt{background:#e3ebe2}
+.drop-turn b{display:block;color:#54433b;font-size:.59rem;line-height:1.1;margin-bottom:2px}
+.board-quiet-note{font-size:.63rem;color:#77685d;text-align:center;flex:none}
+@keyframes boardDrift{from{translate:0 -3px}to{translate:1px 5px}}
+/* Three COMPLETE tiny vibe previews side by side, including on mobile. */
+.board-vibes{gap:7px}
+.board-mini-profiles{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;min-height:0}
+.board-mini-profile{min-width:0;overflow:hidden;border:1px solid #e5d8ca;border-radius:10px;background:#fff;display:flex;flex-direction:column;gap:3px;padding:5px}
+.board-vibe-images{height:30%;min-height:54px;display:flex;gap:2px;border-radius:7px;overflow:hidden;flex:none}
+.board-vibe-images img{min-width:0;width:67%;height:100%;object-fit:cover;display:block}
+.board-vibe-images img+img{width:33%}
+.board-mini-profile>b{font-size:.7rem;line-height:1.11;color:#2d2723}
+.board-mood{font-size:.6rem;line-height:1.13;color:#987262}
+.board-mini-profile p{font-size:.63rem;line-height:1.15;margin:1px 0;color:#4e4b42}
+.board-mini-profile blockquote{margin:0;padding:4px 5px;background:#f7f1eb;border-radius:5px;font:italic .65rem/1.17 Georgia,serif;color:#694338}
+.board-track{font-size:.6rem;color:#3b6b83;line-height:1.13}
+.board-twin-quote{font-size:.58rem;line-height:1.15;padding:4px;border:1px solid #eee4da;border-radius:5px;color:#514137;background:#fffdf9}
+/* Side-by-side miniature chat SCREENSHOTS, never a vertical mobile list. */
+.board-chats{padding:9px;gap:7px}
+.board-chat-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;flex:1;min-height:0;overflow:hidden}
+.board-mini-phone{min-width:0;min-height:0;border:1px solid #ddcfc1;border-radius:12px;overflow:hidden;background:#fff;display:flex;flex-direction:column;box-shadow:0 2px 6px #66482b0c}
+.board-phone-top{height:28px;display:flex;align-items:center;gap:6px;background:#f6eee7;border-bottom:1px solid #eadbd0;padding:0 7px;flex:none}
+.board-mini-phone.safe .board-phone-top{background:#eaf1eb}
+.board-phone-top b{font-size:.7rem;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.board-phone-dot{width:13px;height:13px;border-radius:50%;background:#a34c3b;flex:none}
+.board-mini-phone.safe .board-phone-dot{background:#56876c}
+.board-phone-messages{flex:1;min-height:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px;padding:7px 6px;overflow:hidden}
+.board-phone-msg{font-size:.66rem;line-height:1.2;background:#f0e9e3;color:#4b3b33;border-radius:9px 9px 9px 3px;padding:6px 7px;max-width:96%}
+.board-phone-msg b{display:block;font-size:.61rem;margin-bottom:2px;color:#80594a}
+.board-phone-msg.sent{align-self:flex-end;background:#e1ebe0;border-radius:9px 9px 3px 9px}
+.board-phone-msg.private{background:#f9f1e5;border:1px solid #d5bdab}
+.board-phone-hint{font-size:.57rem;line-height:1.13;color:#7e6a58;background:#fff7e8;border-radius:5px;padding:4px 5px}
+.board-phone-end{font-size:.55rem;letter-spacing:.04em;text-align:center;padding:5px 0;border-top:1px solid #eadfd4;color:#8d7768;background:#fffcf9;flex:none}
+@media (max-width:760px){
+  .heritage-intro .intro-compact-step{display:flex!important;flex-direction:column;gap:9px;align-items:stretch;overflow:hidden!important;padding:0 16px 8px!important;min-height:0!important}
+  .heritage-intro .intro-compact-step .heritage-slide-content{width:100%;flex:0 0 auto;min-height:0}
+  .heritage-intro .intro-compact-step .heritage-slide-heading{margin:0 0 6px!important;gap:7px!important;line-height:1.06}
+  .heritage-intro .intro-compact-step .heritage-slide-number{font-size:1.85rem!important}
+  .heritage-intro .intro-compact-step .heritage-slide-label{font-size:1.42rem!important}
+  .heritage-intro .intro-compact-step .heritage-slide-copy{font-size:.81rem!important;line-height:1.35!important;margin:0!important}
+  .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{width:100%;height:clamp(265px,41dvh,350px)!important;flex:0 0 clamp(265px,41dvh,350px)!important;max-height:clamp(265px,41dvh,350px)!important;min-height:0!important;padding:0!important;overflow:hidden!important}
+  .intro-board{padding:8px;gap:5px}
+  .board-mini-profiles{gap:5px}
+  .board-mini-profile{gap:3px;padding:4px}
+  .board-vibe-images{min-height:50px;height:27%}
+  .board-mini-profile>b{font-size:.66rem}
+  .board-mini-profile p,.board-mini-profile blockquote{font-size:.59rem}
+  .board-date-drop{max-width:none;width:57%;padding:6px}
+  .drop-turn{font-size:.65rem}
+  .board-phone-top{height:26px}
+  .board-phone-messages{gap:4px;padding:6px 5px}
+  .board-phone-msg{font-size:.61rem;padding:5px 6px}
+  .board-phone-msg b{font-size:.56rem}
+  .board-phone-hint{font-size:.55rem}
+  .board-chat-pair{gap:6px}
+}
+@media(max-width:390px){
+  .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{height:clamp(250px,39dvh,320px)!important;max-height:clamp(250px,39dvh,320px)!important;flex-basis:clamp(250px,39dvh,320px)!important}
+  .board-phone-msg{font-size:.59rem}
+  .board-date-drop{width:58%}
+}
+@media(prefers-reduced-motion:reduce){.board-date-drop{animation:none}}
+
+/* v13 final mobile fit tweaks */
+.board-vibe-images{height:35%}
+@media (max-width:760px){.board-vibe-images{height:35%}.board-date-drop{padding:5px;gap:3px}.drop-turn{font-size:.625rem;line-height:1.13;padding:3px 4px}.board-date-drop.drop-two{top:35%}}

@@ -95,13 +95,12 @@
   // Introduction follows fictional Maja (28) through the product concept.
   // Everything in her story is illustrative, not a live reservation or alert.
   const originalSlides=[
-    {label:'',title:'Dating app like no other.',copy:'Move beyond five photos and a bio. Talk to your Twin, let it explore the first possibilities, then decide for yourself what feels real.',visual:''},
-    {label:'1 · Talk to your Twin',title:'Talk to your Twin.',copy:'Maja, 28, starts with a conversation. She shares who she is, what she is looking for, and what kind of attraction tends to catch her eye.',visual:''},
-    {label:'2 · Virtual twin dates',title:'Virtual twin dates.',copy:'Before Maja meets anyone, her Twin explores a few possible dynamics. Not a promise. Just a more thoughtful starting point than blind swiping.',visual:''},
-    {label:'3 · Swipe the vibe',title:'Swipe the vibe.',copy:'Instead of a static profile, Maja sees the feeling of a possible connection. Three distinct vibe profiles give her something more nuanced to respond to.',visual:''},
-    {label:'4 · Chat and meet',title:'Chat and meet.',copy:'Once there is mutual interest, the real people take over. Photos can unlock, plans can be made, and Be Safe stays close at hand.',visual:''}
-  ];
-  function majaStoryVisual(i){
+    {label:'',title:'The connection comes first.',copy:'No endless browsing of photos and bios. Tell your Twin who you are, what you want and who you are drawn to. It explores the first possibilities; you decide who you want to get to know.',visual:''},
+    {label:'1 · Talk to your Twin',title:'',copy:'Maja, 28, talks to her Twin about her life, what she hopes to find and the type of person she finds attractive.',visual:''},
+    {label:'2 · Virtual twin dates',title:'',copy:'Her Twin explores conversations with other Twins. Different people, different chemistry, without making Maja judge a photo gallery.',visual:''},
+    {label:'3 · Swipe the vibe',title:'',copy:'Maja sees three glimpses of potential connections: photographs, art, activities, music and something the Twins said to each other.',visual:''},
+    {label:'4 · Chat and meet',title:'',copy:'If they both want to connect, Maja and Alex chat themselves. Her Twin can make private suggestions, and Be Safe helps her plan a check-in.',visual:''}
+  ];  function majaStoryVisual(i){
     const turn=(who,words)=>`<div class="maja-turn ${who==='Maja'?'maja-mine':''}"><b>${who}</b><p>${words}</p></div>`;
     if(i===1)return `<div class="maja-story"><div class="maja-eyebrow">A STORY · MAJA, 28</div>
       ${turn('Maja','I’m a bit reserved at first. I teach art, love a terrible pun, and once took a train to Copenhagen just to see a tiny jazz club.')}
@@ -115,7 +114,7 @@
     if(i===2)return `<div class="maja-story"><div class="maja-eyebrow">MAJA'S TWIN · EXPLORING</div>
       <div class="maja-mini-date"><span>Virtual date · Luca's Twin</span><p>They both love museums. The conversation is polite. It never quite takes off.</p></div>
       <div class="maja-mini-date"><span>Virtual date · Robin's Twin</span><p>Strong opinions about music. Both enjoy debating, but want very different things.</p></div>
-      <div class="maja-mini-date selected"><span>Virtual date · Alex's Twin</span><p>“A jazz club in another city just for one night?” “Only if we miss the last train.”</p></div>
+      <div class="maja-mini-date selected"><span>Virtual date · Alex's Twin</span><p>“A jazz club in another city just for one night?” “We could miss the last train.”</p></div>
       <div class="maja-story-foot">A few possible connections emerge. One catches her attention.</div>
     </div>`;
     if(i===3)return `<div class="maja-story"><div class="maja-eyebrow">MAJA'S DISCOVERY · ONE POSSIBILITY</div>
@@ -141,68 +140,74 @@
     </div>`;
     return '';
   }
+  // The four storyboard illustrations are deliberately self-contained, including at
+  // 360px phone widths: no clipped subscroll, no stacked mobile substitutes.
   function originalSlideVisual(i){
-    if(i===1)return `<div class="intro-flow-card intro-step-one">
-      <div class="intro-flow-topline">MAJA, 28 · TALK TO YOUR TWIN</div>
-      <div class="intro-chat-snippet">
-        <div class="mini-bubble left"><b>Maja</b><span>I teach art, love dim jazz bars, and I am drawn to curious people with warmth, wit, and a little edge.</span></div>
-        <div class="mini-bubble right twin-private"><b>My Twin · only you can see this</b><span>What are you drawn to? You can tell me in your own words, then swipe through a few fictional examples.</span></div>
+    if(i===1)return `<div class="intro-board board-twin">
+      <div class="board-caption">MAJA, 28 · MY TWIN</div>
+      <div class="board-turn from-human"><b>Maja</b><span>I teach art. I like people who are curious and a little playful.</span></div>
+      <div class="board-turn from-twin"><b>My Twin</b><span>What usually catches your eye?</span></div>
+      <div class="board-turn from-human"><b>Maja</b><span>Warm eyes, an easy smile, a bit of character. Tattoos can be attractive too.</span></div>
+      <div class="board-attraction-row">
+        <div class="board-calib-photo"><img src="assets/people/portrait-12.webp" alt="Fictional attraction example"><span>← × &nbsp; ♥ →</span></div>
+        <div class="board-attraction-detail"><b>Optional type check</b><p>Swipe a few examples or describe your preferences.</p><div class="board-chipline"><span>Eyes</span><span>Smile</span><span>Style</span></div><small>Her photo stays off public profiles in this concept.</small></div>
       </div>
-      <div class="intro-attraction-preview">
-        <img src="assets/people/portrait-12.webp" alt="Fictional appearance example">
-        <div class="intro-attraction-copy">
-          <strong>What are you drawn to?</strong>
-          <div class="intro-chip-row"><span>eyes</span><span>tattoos</span><span>smile</span><span>style</span></div>
-          <small>Swipe right if drawn to it, left if not.</small>
+    </div>`;
+    if(i===2)return `<div class="intro-board board-dates">
+      <div class="board-caption">A FEW VIRTUAL DATES</div>
+      <div class="board-drop-field" aria-label="Three sample conversations between fictional Twins">
+        <div class="board-date-drop drop-one"><span class="drop-label">Virtual date · Robin</span><div class="drop-turn"><b>Maja’s Twin</b> Museum, then dinner?</div><div class="drop-turn alt"><b>Robin’s Twin</b> I love early mornings.</div></div>
+        <div class="board-date-drop drop-two"><span class="drop-label">Virtual date · Noa</span><div class="drop-turn"><b>Noa’s Twin</b> Hike before breakfast?</div><div class="drop-turn alt"><b>Maja’s Twin</b> Only with a café stop.</div></div>
+        <div class="board-date-drop drop-three"><span class="drop-label">Virtual date · Alex</span><div class="drop-turn"><b>Maja’s Twin</b> Jazz in another city?</div><div class="drop-turn alt"><b>Alex’s Twin</b> We could miss the last train.</div></div>
+      </div>
+      <div class="board-quiet-note">Different conversations. One feels worth exploring.</div>
+    </div>`;
+    if(i===3)return `<div class="intro-board board-vibes">
+      <div class="board-caption">THREE DIFFERENT CONNECTIONS</div>
+      <div class="board-mini-profiles">
+        <article class="board-mini-profile">
+          <div class="board-vibe-images"><img src="assets/vibes/human/wonder-library.webp" alt="Library photograph"><img src="assets/vibes/human/wonder-landscape-kiara.webp" alt="Painted landscape"></div>
+          <b>Between the words</b><span class="board-mood">Deep · mysterious</span>
+          <p>Late library talks</p><blockquote>“I like the quiet bits.”</blockquote>
+          <span class="board-track">♫ Sanctuary</span>
+          <div class="board-twin-quote">Twin Date: “Let’s keep talking.”</div>
+        </article>
+        <article class="board-mini-profile">
+          <div class="board-vibe-images"><img src="assets/vibes/human/warm-twilight-walk.webp" alt="Twilight photograph"><img src="assets/vibes/human/warm-tension-painting.webp" alt="Human-made painting"></div>
+          <b>The night that never ended</b><span class="board-mood">Passionate · electric</span>
+          <p>Jazz after dinner</p><blockquote>“Just one more song.”</blockquote>
+          <span class="board-track">♫ Distances</span>
+          <div class="board-twin-quote">Twin Date: “Last train?” “What train?”</div>
+        </article>
+        <article class="board-mini-profile">
+          <div class="board-vibe-images"><img src="assets/vibes/human/wonder-mountain-hike.webp" alt="Mountain trail photograph"><img src="assets/vibes/human/wonder-sailboat-kiara.webp" alt="Handmade sailboat painting"></div>
+          <b>Take the wrong turn</b><span class="board-mood">Spontaneous · playful</span>
+          <p>Unplanned train trip</p><blockquote>“Which way now?”</blockquote>
+          <span class="board-track">♫ Spaces Between</span>
+          <div class="board-twin-quote">Twin Date: “I packed snacks.”</div>
+        </article>
+      </div>
+    </div>`;
+    if(i===4)return `<div class="intro-board board-chats">
+      <div class="board-caption">TWO CONVERSATIONS · ONE REAL-WORLD PLAN</div>
+      <div class="board-chat-pair">
+        <div class="board-mini-phone"><div class="board-phone-top"><span class="board-phone-dot"></span><b>Alex &amp; Maja</b></div>
+          <div class="board-phone-messages">
+            <div class="board-phone-msg"><b>Alex</b>A train trip just for jazz?</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Yep. Missed the last train 😅</div>
+            <div class="board-phone-hint">✦ Photos unlocked</div>
+            <div class="board-phone-msg private"><b>My Twin · private</b>You both like Italian food. Monday at 19:00?</div>
+            <div class="board-phone-msg sent"><b>Maja</b>I’ll ask Alex!</div>
+          </div><div class="board-phone-end">CHAT PREVIEW</div>
         </div>
-      </div>
-    </div>`;
-    if(i===2)return `<div class="intro-flow-card intro-step-two">
-      <div class="intro-flow-topline">VIRTUAL TWIN DATES</div>
-      <div class="intro-date-fall">
-        <button type="button" class="intro-float-bubble bubble-a">Alex’s Twin · “Italian food and live jazz?”</button>
-        <button type="button" class="intro-float-bubble bubble-b">Robin’s Twin · thoughtful, but less spark</button>
-        <button type="button" class="intro-float-bubble bubble-c">Noa’s Twin · playful, outdoorsy, spontaneous</button>
-        <button type="button" class="intro-float-bubble bubble-d">Maja’s Twin · “Only if we do not miss the last train.”</button>
-      </div>
-      <div class="intro-date-summary">
-        <div class="intro-date-row"><span>Robin</span><small>good conversation · different intentions</small></div>
-        <div class="intro-date-row active"><span>Alex</span><small>shared humour · late-dinner energy · strongest pull</small></div>
-        <div class="intro-date-row"><span>Noa</span><small>fun chemistry · more adventure than depth</small></div>
-      </div>
-    </div>`;
-    if(i===3)return `<div class="intro-flow-card intro-step-three">
-      <div class="intro-flow-topline">THREE POSSIBLE VIBES</div>
-      <div class="intro-vibe-trio">
-        <article class="intro-vibe-mini">
-          <img src="assets/vibes/human/wonder-library.webp" alt="Quiet and mysterious vibe">
-          <strong>Between the words</strong>
-          <small>deep · mysterious · intimate</small>
-        </article>
-        <article class="intro-vibe-mini">
-          <img src="assets/vibes/human/warm-twilight-walk.webp" alt="Passionate evening vibe">
-          <strong>The night that never ended</strong>
-          <small>passionate · magnetic · late-night</small>
-        </article>
-        <article class="intro-vibe-mini">
-          <img src="assets/vibes/human/wonder-mountain-hike.webp" alt="Spontaneous adventure vibe">
-          <strong>Take the wrong turn</strong>
-          <small>spontaneous · playful · active</small>
-        </article>
-      </div>
-    </div>`;
-    if(i===4)return `<div class="intro-flow-card intro-step-four split">
-      <div class="intro-chat-panel bordered">
-        <div class="intro-panel-title">CHAT WITH ALEX</div>
-        <div class="mini-bubble left"><b>Alex</b><span>You really took a train just for one jazz set?</span></div>
-        <div class="mini-bubble right"><b>Maja</b><span>Yes. I missed the last one home. Worth it.</span></div>
-        <div class="mini-bubble right twin-private"><b>My Twin · only you can see this</b><span>You both mentioned Italian food. There’s Italia and a table at 19:00 on Monday. I can help you book it here.</span></div>
-        <div class="mini-bubble left"><b>Alex</b><span>That sounds dangerously perfect.</span></div>
-      </div>
-      <div class="intro-chat-panel bordered safe-side">
-        <div class="intro-panel-title">BE SAFE</div>
-        <div class="mini-bubble right"><b>Maja</b><span>Hi, I have dinner with Alex at 19:00 at Italia. Can you notify my trusted contact and ask for a check-in at 23:00?</span></div>
-        <div class="mini-bubble left"><b>Be Safe</b><span>Yes — save the plan, choose your trusted contact, and prepare the check-in message.</span></div>
+        <div class="board-mini-phone safe"><div class="board-phone-top"><span class="board-phone-dot"></span><b>Be Safe</b></div>
+          <div class="board-phone-messages">
+            <div class="board-phone-msg sent"><b>Maja</b>I'm meeting Alex at 19:00 on Monday.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Can my trusted contact check on me at 23:00?</div>
+            <div class="board-phone-msg"><b>Be Safe</b>Choose a contact and prepare a check-in message.</div>
+            <div class="board-phone-hint">A reminder and contact message need to be sent manually in this demo.</div>
+          </div><div class="board-phone-end">BE SAFE PREVIEW</div>
+        </div>
       </div>
     </div>`;
     return '';
@@ -222,7 +227,7 @@
       <section class="maja-example-chapter"><span class="maja-example-step">2 · THE VIRTUAL DATES</span>
         <div class="maja-date-row"><span>Robin’s Twin</span><small>A thoughtful conversation. Different expectations.</small></div>
         <div class="maja-date-row"><span>Luca’s Twin</span><small>Common interests, but not much spark.</small></div>
-        <div class="maja-date-row accent"><span>Alex’s Twin</span><small>“A jazz club in another city?” “Only if we miss the last train.”</small></div>
+        <div class="maja-date-row accent"><span>Alex’s Twin</span><small>“A jazz club in another city?” “We could miss the last train.”</small></div>
       </section>
       <section class="maja-example-chapter"><span class="maja-example-step">3 · SHE SWIPES THE VIBE</span>
         <img class="maja-example-image" src="assets/vibes/human/warm-twilight-walk.webp" alt="Photograph of an evening walk" loading="lazy">
@@ -552,28 +557,25 @@
     const s=originalSlides[introIndex];
     const isOverview=introIndex===0;
     const isFinal=introIndex===originalSlides.length-1;
-    const heading=isOverview?'':`<span class="heritage-slide-number">${introIndex}.</span><span class="heritage-slide-label">${e(s.label.replace(/^0?\d+\s*[·.:-]\s*/,''))}</span>`;
+    const heading=isOverview?'':`<span class="heritage-slide-number">${introIndex}.</span><span class="heritage-slide-label">${e(s.label.replace(/^\d+\s*[·.:-]\s*/,''))}</span>`;
     const body=isOverview?`<ol class="be-you-step00-text">
-      <li><span class="step00-number">1.</span><span>Talk to your Twin about who you are, what you want, and what you are drawn to.</span></li>
-      <li><span class="step00-number">2.</span><span>Your Twin explores a few virtual twin dates and looks for early conversational chemistry.</span></li>
-      <li><span class="step00-number">3.</span><span>Swipe the vibe of a possible connection, not just a profile.</span></li>
-      <li><span class="step00-number">4.</span><span>If it feels right, you chat, share more, and meet on your own terms.</span></li>
+      <li><span class="step00-number">1.</span><span>Talk to your Twin.</span></li>
+      <li><span class="step00-number">2.</span><span>Virtual twin dates.</span></li>
+      <li><span class="step00-number">3.</span><span>Swipe the vibe.</span></li>
+      <li><span class="step00-number">4.</span><span>Chat and meet.</span></li>
     </ol>`:'';
     const footerActions=isFinal?`<div class="intro-end-actions"><button class="btn" data-action="intro-meet">Meet your twin</button></div>`:'';
-    const arrowControls=`<div class="intro-arrows" aria-label="Introduction navigation">
-      <button type="button" class="intro-arrow" data-action="intro-back" aria-label="Previous panel" ${introIndex===0?'disabled':''}>←</button>
-      <button type="button" class="intro-arrow" data-action="intro-next" aria-label="Next panel" ${introIndex===originalSlides.length-1?'disabled':''}>→</button>
-    </div>`;
+    const arrowControls=`<div class="intro-arrows" aria-label="Introduction navigation"><button type="button" class="intro-arrow" data-action="intro-back" aria-label="Previous panel" ${introIndex===0?'disabled':''}>←</button><button type="button" class="intro-arrow" data-action="intro-next" aria-label="Next panel" ${isFinal?'disabled':''}>→</button></div>`;
     const introDots=`<div class="dots intro-clickable-dots" role="group" aria-label="Introduction pages">${originalSlides.map((_,i)=>`<button type="button" class="intro-step-dot ${i===introIndex?'active':''}" data-action="intro-go" data-index="${i}" aria-label="Go to introduction page ${i+1} of ${originalSlides.length}" ${i===introIndex?'aria-current="step"':''}></button>`).join('')}</div>`;
     document.getElementById('modal-root').innerHTML=`<div class="modal-scrim heritage-modal-scrim" data-dismiss="intro">
       <section class="intro-modal heritage-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-roledescription="carousel">
         <div class="modal-header intro-v9-header"><button class="modal-x" data-action="close-modal" aria-label="Close introduction">×</button></div>
-        <div class="heritage-slide-layout ${isOverview?'step00-text-only':''}" data-intro-swipe tabindex="0" aria-label="Introduction, page ${introIndex+1} of ${originalSlides.length}. Swipe left or right to navigate.">
-          <div class="heritage-slide-content"><div class="heritage-slide-heading">${heading}</div>
-            <h2 id="intro-title" class="heritage-slide-title">${italics(e(s.title))}</h2>
-            <p class="heritage-slide-copy">${italics(e(s.copy))}</p>${body}
+        <div class="heritage-slide-layout ${isOverview?'step00-text-only':'intro-compact-step'}" data-intro-swipe tabindex="0" aria-label="Introduction, page ${introIndex+1} of ${originalSlides.length}. Swipe left or right to navigate.">
+          <div class="heritage-slide-content">
+            ${isOverview?`<h2 id="intro-title" class="heritage-slide-title">${e(s.title)}</h2>`:`<h2 id="intro-title" class="heritage-slide-heading">${heading}</h2>`}
+            <p class="heritage-slide-copy">${e(s.copy)}</p>${body}
           </div>
-          ${isOverview?'':`<div class="slide-visual example-step-visual" aria-hidden="true">${originalSlideVisual(introIndex)}</div>`}
+          ${isOverview?'':`<div class="slide-visual intro-storyboard" aria-label="Illustration of the app experience">${originalSlideVisual(introIndex)}</div>`}
         </div>
         <div class="modal-footer intro-minimal-footer"><div class="intro-progress">${arrowControls}${introDots}</div>${footerActions}</div>
       </section></div>`;
