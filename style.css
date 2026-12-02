@@ -2765,3 +2765,66 @@ body:has(.immersive-messenger) .site-footer {display:none!important}
   .heritage-intro .board-dates-v18 .board-date-drop{width:61%;padding:6px 7px}
   .heritage-intro .board-dates-v18 .drop-turn{font-size:.60rem;padding:4px 6px}
 }
+
+
+/* v19 · shared Discovery bubble format and usable phone-sized introduction */
+/* Each date uses the exact studio-float-dialogue / studio-float-bubble components as Discovery,
+   with the same warm-white and pale-blue bubble treatments.  Only the arrangement changes. */
+.heritage-intro .board-dates-v19{display:flex!important;flex-direction:column!important;gap:7px!important;overflow:hidden!important;padding:8px!important}
+.heritage-intro .board-dates-v19 .board-caption{flex:0 0 auto!important;line-height:1.13!important;margin:0!important}
+.heritage-intro .board-dates-v19 .board-drop-field{display:grid!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;gap:7px!important;flex:1 1 auto!important;min-height:0!important;overflow:hidden!important;padding:0 5px!important}
+.heritage-intro .board-dates-v19 .board-date-unit{min-height:0!important;min-width:0!important;width:86%!important;align-self:stretch!important;position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:2px!important;filter:drop-shadow(0 3px 4px #57423218);transform-origin:center!important}
+.heritage-intro .board-dates-v19 .board-date-unit.date-one{justify-self:start!important;transform:rotate(-1.6deg)!important}
+.heritage-intro .board-dates-v19 .board-date-unit.date-two{justify-self:end!important;transform:rotate(1.7deg)!important}
+.heritage-intro .board-dates-v19 .board-date-unit.date-three{justify-self:start!important;transform:rotate(-1.1deg)!important}
+.heritage-intro .board-dates-v19 .studio-float-dialogue{display:flex!important;flex-direction:column!important;gap:3px!important;position:relative!important;isolation:isolate!important;padding:0 2px 6px!important;min-height:0!important}
+.heritage-intro .board-dates-v19 .studio-float-dialogue:after{content:""!important;width:11px!important;height:13px!important;position:absolute!important;bottom:-4px!important;left:45%!important;background:#e8d2bb!important;clip-path:polygon(0 0,100% 0,50% 100%)!important;opacity:.85!important;z-index:-1!important}
+.heritage-intro .board-dates-v19 .studio-float-bubble{display:block!important;box-sizing:border-box!important;font:600 clamp(.67rem,2.4vw,.78rem)/1.21 'Segoe UI',system-ui,sans-serif!important;padding:5px 8px!important;max-width:96%!important;width:fit-content!important;min-width:0!important;overflow-wrap:break-word!important;border:1.5px solid #bca391!important;border-radius:15px 15px 14px 5px!important;color:#41392f!important;background:#fffbf6!important;box-shadow:0 5px 13px #37241416!important;animation:none!important;opacity:1!important;transform:none!important}
+.heritage-intro .board-dates-v19 .studio-float-bubble.mine{align-self:flex-end!important;margin-left:10px!important;border-radius:15px 15px 4px 14px!important;background:#dfeafa!important;border-color:#9bb8d7!important;color:#314b68!important}
+.heritage-intro .board-dates-v19 .drop-match{display:inline-block!important;align-self:flex-end!important;font-size:.57rem!important;line-height:1.1!important;color:#977056!important;font-weight:700!important;margin:0 4px!important}
+
+/* Step 1: the first mini-phone is an actual conversation, the second is swipe + upload. */
+.heritage-intro .board-twin-v19{gap:7px!important}
+.heritage-intro .board-twin-v19 .board-split-grid{min-height:0!important}
+.heritage-intro .board-twin-v19 .board-phone-messages{justify-content:space-evenly!important;gap:4px!important;min-height:0!important;overflow:hidden!important}
+.heritage-intro .board-twin-v19 .board-mini-phone .board-phone-msg{font-size:clamp(.6rem,1.9vw,.72rem)!important;line-height:1.15!important;padding:5px 6px!important;overflow-wrap:break-word!important;max-width:100%!important}
+.heritage-intro .board-twin-v19 .board-mini-phone .board-phone-msg b{font-size:.58rem!important;line-height:1.04!important;margin-bottom:2px!important}
+.heritage-intro .board-twin-v19 .board-selected-action{font-size:.58rem!important;padding:3px 5px!important}
+.heritage-intro .board-twin-v19 .board-swipe-preview{position:relative!important;display:flex!important;justify-content:center!important;flex:0 0 auto!important;min-height:0!important;height:clamp(72px,11dvh,118px)!important;width:86%!important;align-self:center!important;overflow:hidden!important;border-radius:11px!important;background:#efe9e2!important}
+.heritage-intro .board-twin-v19 .board-swipe-preview img{max-width:100%!important;width:100%!important;height:100%!important;object-fit:contain!important;display:block!important}
+.heritage-intro .board-twin-v19 .board-swipe-preview span{position:absolute!important;bottom:4px!important;left:50%!important;transform:translateX(-50%)!important;padding:2px 10px!important;border-radius:999px!important;background:#fff9!important;color:#6b594f!important;font-size:.65rem!important}
+.heritage-intro .board-twin-v19 .board-upload-message{display:flex!important;flex-direction:column!important;gap:3px!important;width:100%!important}
+.heritage-intro .board-twin-v19 .board-upload-message img{width:26px!important;height:26px!important;object-fit:cover!important;object-position:center 25%!important;border-radius:5px!important;align-self:flex-end!important;flex:0 0 auto!important}
+
+/* Be Safe: keep three main actions and ⋮ together, in one compact row. */
+.immersive-messenger .safe-conversation .safe-guide-options,
+.safe-conversation .safe-guide-options.v11-safe-actions{
+ display:grid!important;grid-template-columns:minmax(0,1.26fr) minmax(0,.69fr) minmax(0,1fr) 34px!important;
+ align-items:center!important;gap:5px!important;flex-wrap:nowrap!important;width:100%!important;
+ max-width:100%!important;box-sizing:border-box!important;
+}
+.safe-conversation .safe-guide-options .twin-pill{min-width:0!important;width:100%!important;max-width:100%!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;font-size:clamp(.68rem,1.7vw,.84rem)!important;padding:7px 5px!important;line-height:1.2!important}
+.safe-conversation .safe-guide-options .v11-more-trigger{width:34px!important;height:34px!important;padding:0!important;display:grid!important;place-items:center!important;font-size:1.1rem!important}
+@media (max-width:760px){
+ .heritage-intro .board-twin-v19 .board-mini-phone .board-phone-msg{font-size:.62rem!important}
+ .heritage-intro .board-twin-v19 .board-phone-messages{gap:3px!important;padding:5px!important}
+ .heritage-intro .board-dates-v19 .board-date-unit{width:88%!important}
+ .heritage-intro .board-dates-v19 .studio-float-bubble{font-size:clamp(.65rem,2.3vw,.72rem)!important}
+ .safe-conversation .safe-guide-options .twin-pill{font-size:.72rem!important;padding:8px 3px!important}
+}
+@media(max-width:390px){
+ .heritage-intro .board-twin-v19 .board-mini-phone .board-phone-msg{font-size:.57rem!important;padding:4px 5px!important}
+ .heritage-intro .board-twin-v19 .board-swipe-preview{height:clamp(61px,10dvh,84px)!important}
+ .heritage-intro .board-twin-v19 .board-upload-message img{width:21px!important;height:21px!important}
+ .safe-conversation .safe-guide-options .twin-pill{font-size:.68rem!important}
+}
+@media (prefers-reduced-motion:no-preference){
+ .heritage-intro .board-dates-v19 .board-date-unit{animation:boardDateV19 8s ease-in-out infinite alternate!important}
+ .heritage-intro .board-dates-v19 .board-date-unit.date-two{animation-delay:-2.7s!important}
+ .heritage-intro .board-dates-v19 .board-date-unit.date-three{animation-delay:-5.2s!important}
+}
+@keyframes boardDateV19{from{translate:0 -1px}to{translate:0 2px}}
+/* Give step 1 enough vertical room on desktop too; otherwise the second reply can clip. */
+@media (min-width:761px){
+ .heritage-intro .intro-compact-step .slide-visual.intro-storyboard:has(.board-twin-v19){height:380px!important;max-height:380px!important;min-height:380px!important}
+}

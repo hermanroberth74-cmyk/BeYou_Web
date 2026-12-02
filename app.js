@@ -143,49 +143,41 @@
   // The four storyboard illustrations are deliberately self-contained, including at
   // 360px phone widths: no clipped subscroll, no stacked mobile substitutes.
   function originalSlideVisual(i){
-    if(i===1)return `<div class="intro-board board-twin board-twin-split">
-      <div class="board-caption">MAJA, 28 · MY TWIN</div>
+    if(i===1)return `<div class="intro-board board-twin board-twin-split board-twin-v19">
+      <div class="board-caption">MAJA, 28 · GET TO KNOW YOUR TWIN</div>
       <div class="board-split-grid">
-        <div class="board-mini-phone board-mini-phone-chat">
+        <section class="board-mini-phone board-mini-phone-chat" aria-label="First part of Maja's conversation">
           <div class="board-phone-top"><span class="board-phone-dot"></span><b>My Twin</b></div>
           <div class="board-phone-messages">
-            <div class="board-phone-msg sent"><b>Maja</b>I’m an art teacher. I like curious people with an eye for nice things.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>I'm an art teacher. I like people who notice beautiful little things.</div>
             <div class="board-selected-action">♡ Attraction selected</div>
             <div class="board-phone-msg"><b>My Twin</b>What usually catches your eye?</div>
-            <div class="board-phone-msg sent"><b>Maja</b>A nice figure, warm eyes, some character. Maybe tattoos.</div>
-            <div class="board-attraction-row split">
-              <div class="board-calib-photo"><img src="assets/people/portrait-12.webp" alt="Illustrative appearance preference photo"><span>× &nbsp; ♥</span></div>
-              <div class="board-attraction-detail"><b>Swipe a few examples</b><p>Help your Twin understand your type.</p><div class="board-calib-mini"><span>Eyes</span><span>Smile</span><span>Style</span></div></div>
-            </div>
+            <div class="board-phone-msg sent"><b>Maja</b>Warm eyes, a nice figure, some character. Maybe tattoos.</div>
+            <div class="board-phone-msg"><b>My Twin</b>Want to swipe through a few examples?</div>
           </div>
-        </div>
-        <div class="board-mini-phone board-mini-phone-upload">
-          <div class="board-phone-top"><span class="board-phone-dot"></span><b>Private photo</b></div>
+        </section>
+        <section class="board-mini-phone board-mini-phone-upload" aria-label="Attraction swipes and Maja's private photo">
+          <div class="board-phone-top"><span class="board-phone-dot"></span><b>Attraction &amp; photos</b></div>
           <div class="board-phone-messages">
-            <div class="board-upload-preview"><img src="assets/people/portrait-06.webp" alt="Example private photo upload"></div>
-            <div class="board-phone-msg sent"><b>Maja</b>I’ll add a photo too, but I don’t want people scrolling through it.</div>
-            <div class="board-phone-msg"><b>My Twin</b>Thanks. This stays for Twin use only in the demo, not as a public user profile.</div>
+            <div class="board-phone-msg"><b>My Twin</b>Try these. Swipe left or right.</div>
+            <div class="board-swipe-preview"><img src="assets/people/portrait-12.webp" alt="Appearance example shown for attraction calibration"><span>× &nbsp; ♡</span></div>
+            <div class="board-phone-msg sent board-upload-message"><b>Maja</b><span>I've uploaded my photo too.</span><img src="assets/people/portrait-06.webp" alt="Example private user-uploaded photo"></div>
+            <div class="board-phone-msg"><b>My Twin</b>Thanks! In the planned app, only Twins would use it to assess mutual attraction, not other users.</div>
           </div>
-        </div>
+        </section>
       </div>
     </div>`;
-    if(i===2)return `<div class="intro-board board-dates board-dates-v18">
-      <div class="board-caption">DIFFERENT CONVERSATIONS · DIFFERENT CONNECTIONS</div>
-      <div class="board-drop-field board-drop-bubbles" aria-label="Three example Twin-to-Twin dialogues">
-        <div class="board-date-drop drop-one">
-          <span class="drop-label">VIRTUAL DATE · ROBIN</span>
-          <div class="drop-turn">First date: a museum?</div>
-          <div class="drop-turn alt">Only if we disagree about the art.</div>
+    if(i===2)return `<div class="intro-board board-dates board-dates-v19">
+      <div class="board-caption">A FEW VIRTUAL DATES</div>
+      <div class="board-drop-field" aria-label="Three different Twin-to-Twin conversations">
+        <div class="board-date-unit date-one">
+          <div class="studio-float-dialogue"><span class="studio-float-bubble other">I know a gallery that's open late.</span><span class="studio-float-bubble mine">Perfect. Then we can argue about the art.</span></div>
         </div>
-        <div class="board-date-drop drop-two">
-          <span class="drop-label">VIRTUAL DATE · NOA</span>
-          <div class="drop-turn">Hike before breakfast?</div>
-          <div class="drop-turn alt">Sorry, you aren’t my type.</div>
+        <div class="board-date-unit date-two">
+          <div class="studio-float-dialogue"><span class="studio-float-bubble other">I only date early-morning hikers.</span><span class="studio-float-bubble mine">Sorry, you're not my type.</span></div>
         </div>
-        <div class="board-date-drop drop-three selected">
-          <span class="drop-label">VIRTUAL DATE · ALEX</span>
-          <div class="drop-turn">Jazz in another city?</div>
-          <div class="drop-turn alt">Yes. We might miss the last train.</div>
+        <div class="board-date-unit date-three">
+          <div class="studio-float-dialogue"><span class="studio-float-bubble other">I took a train just to see a jazz set.</span><span class="studio-float-bubble mine">I'd do that. We might miss the last train.</span></div>
           <span class="drop-match">Attraction checked · promising</span>
         </div>
       </div>
@@ -232,9 +224,8 @@
         </div>
         <div class="board-mini-phone safe"><div class="board-phone-top"><span class="board-phone-dot"></span><b>Be Safe</b></div>
           <div class="board-phone-messages">
-            <div class="board-phone-msg sent"><b>Maja</b>I have dinner with Alex on Monday.</div>
-            <div class="board-phone-msg sent"><b>Maja</b>Can my trusted contact check on me at 23:00?</div>
-            <div class="board-phone-msg"><b>Be Safe</b>Okay. I’ll prepare trusted contact 1, your plans, and the check-in time.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Dinner with Alex on Monday at 19:00. Can my trusted contact check on me at 23:00?</div>
+            <div class="board-phone-msg"><b>Be Safe</b>Okay. I can prepare a message for trusted contact 1 with your plans and check-in time.</div>
             <div class="board-phone-msg sent"><b>Maja</b>Perfect. I’ll send it.</div>
           </div>
         </div>
