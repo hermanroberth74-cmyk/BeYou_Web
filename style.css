@@ -2953,3 +2953,70 @@ body:has(.immersive-messenger){overflow:hidden!important}
  .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{position:relative!important}
  .heritage-intro .intro-compact-step .slide-visual.intro-storyboard>.intro-board{position:absolute!important;inset:0!important;height:100%!important;width:100%!important;max-height:none!important}
 }
+
+
+/* v22 — image-first Vibe collections */
+.v22-discover .discover-inner{padding-block:clamp(12px,3vw,34px)!important}
+.v22-discover .vibe-shell{border-radius:24px;min-height:min(700px,calc(100dvh - 154px));overflow:hidden;background:#fffdf9}
+.v22-discover .vibe-media{min-height:530px}
+.v22-discover .vibe-info{gap:8px;justify-content:center;padding:clamp(19px,3.8vw,40px)!important}
+.v22-discover .vibe-info h3{margin:8px 0 7px;font-size:clamp(2rem,4vw,3rem)}
+.v22-discover .vibe-kicker{color:#8f604f;letter-spacing:.11em;font-size:.67rem}
+.v22-discover .vibe-words-preview{border:0!important;margin:6px 0 16px;padding:0!important}
+.v22-discover .vibe-words-preview blockquote{font-family:Georgia,serif;font-style:italic;font-size:clamp(1.18rem,2.1vw,1.58rem);line-height:1.55!important;color:#684c3d}
+.v22-discover .vibe-info .v22-vibe-listen{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-wrap:wrap;margin:0 0 12px}
+.v22-discover .v22-view-story{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:#865141;cursor:pointer;font-size:.81rem;padding:8px 0}
+.v22-discover .vibe-audio-control{padding:9px 13px;font-size:.8rem;margin:0}
+.v22-discover .vibe-photo-backdrop{background:#e8e2d9}
+.v22-discover .vibe-photo-touchzones .vibe-tap-center{font-size:.77rem!important;align-items:flex-end!important;padding-bottom:24px!important;color:white!important;text-shadow:0 2px 6px #000b}
+.v22-moodboard{display:grid;grid-template-columns:52% 48%;grid-template-rows:55% 45%;gap:5px;padding:5px;width:100%;height:100%;background:#272523;overflow:hidden}
+.v22-moodboard .v22-mood-tile{min-width:0;min-height:0;overflow:hidden;background:#d3d5d0;border-radius:4px}
+.v22-moodboard .v22-mood-tile img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) contrast(1.04);transition:transform .4s ease}
+.v22-moodboard .tile-1{grid-column:1;grid-row:1}
+.v22-moodboard .tile-2{grid-column:2;grid-row:1}
+.v22-moodboard .tile-3{grid-column:1;grid-row:2}
+.v22-moodboard .tile-4{grid-column:2;grid-row:2}
+.v22-mood-1 .tile-1 img{object-position:center 55%}
+.v22-mood-2 .tile-1 img{object-position:center 68%}
+.v22-mood-3 .tile-1 img{object-position:center 52%}
+.vibe-gallery-stage>.v22-moodboard{height:100%;width:100%;box-sizing:border-box}
+.vibe-gallery-stage .v22-moodboard img{height:100%}
+.vibe-gallery .vibe-gallery-profile{padding:10px 15px!important}
+.vibe-gallery .vibe-gallery-profile blockquote{margin:5px 0!important}
+.vibe-gallery .vibe-gallery-actions{padding-bottom:10px}
+/* Real demo match flow */
+.v22-match-shell{display:flex;flex-direction:column;min-height:0;flex:1;background:#fffefa!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.v22-match-subhead{display:flex;align-items:center;gap:9px;min-height:53px;padding:7px 17px;border-bottom:1px solid #e8dfd7;background:#fff}
+.v22-match-subhead .v22-match-avatar{font-size:1.4rem;width:38px;height:38px;border-radius:50%;background:#f4e3d7;display:grid;place-items:center;color:#aa5d47}
+.v22-match-subhead strong{font-size:1rem}
+.v22-match-subhead span:last-child{font-size:.74rem;color:#958378;margin-left:auto}
+.v22-match-thread{flex:1;min-height:0;overflow-y:auto!important;display:flex;flex-direction:column;gap:11px;padding:17px!important}
+.v22-match-thread .bubble{max-width:min(80%,520px)!important;margin:0!important}
+.v22-match-thread .bubble.mine{align-self:flex-end}
+.v22-match-thread .bubble.v22-private{background:#f8eadd;border:1px solid #e4c8ae}
+.v22-match-thread .bubble small{display:block;color:#a35b46;font-weight:700;font-size:.7rem;margin-bottom:5px}
+.v22-match-note{font-size:.76rem;color:#99847a;text-align:center;margin:8px auto 16px;max-width:250px}
+.v22-match-controls{display:flex;gap:9px;padding:12px 16px;border-top:1px solid #efe3da;background:#fff;flex-wrap:wrap}
+.v22-match-controls button{border:1px solid #d6c6b8;border-radius:999px;background:#fffaf6;color:#805443;padding:9px 13px;font-weight:700;font-size:.78rem}
+.v22-match-controls button:disabled{opacity:.7}
+.v22-twin-suggestion{max-width:min(85%,500px);border:1px solid #e6ccac;background:#fbefe0;border-radius:14px;padding:14px;align-self:flex-start;color:#513b31}
+.v22-twin-suggestion strong{font-size:.76rem;color:#8b4e37}
+.v22-twin-suggestion p{font-size:.85rem;line-height:1.4;margin:8px 0 12px}
+.v22-unlocked-photos{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 14px;border:1px solid #e5d6c9;border-radius:15px;align-self:center;background:#fffaf3;font-size:.77rem}
+.v22-unlocked-photos img{height:84px;width:66px;object-fit:cover;border-radius:10px}
+.v22-match-shell .compose{display:flex;align-items:center;gap:12px;margin:0!important;padding:11px 16px 16px;background:#fff;border-top:1px solid #eee4db}
+.v22-match-shell .compose textarea{height:44px!important;min-height:44px!important;resize:none;flex:1;border-radius:22px;padding:11px 15px}
+@media(max-width:700px){
+ .v22-discover .vibe-shell{display:flex!important;flex-direction:column!important;min-height:0!important}
+ .v22-discover .vibe-media{min-height:min(57dvh,520px)!important;height:min(57dvh,520px)!important;flex:0 0 auto!important}
+ .v22-discover .vibe-photo-open{bottom:60px!important}
+ .v22-discover .vibe-info{padding:17px 19px 21px!important;gap:4px!important}
+ .v22-discover .vibe-info h3{font-size:clamp(1.65rem,6.1vw,2.22rem);margin:0 0 4px!important}
+ .v22-discover .vibe-words-preview{margin:4px 0 8px!important}
+ .v22-discover .vibe-words-preview blockquote{font-size:1.14rem!important}
+ .v22-discover .swipe-actions{padding-top:7px!important}
+ .v22-moodboard{grid-template-rows:55% 45%;gap:4px;padding:4px}
+ .v22-match-shell .compose{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+}
+
+@media(max-width:700px){.v22-discover .vibe-media{min-height:min(49dvh,450px)!important;height:min(49dvh,450px)!important}.v22-discover .vibe-info{padding-block:14px 18px!important}}

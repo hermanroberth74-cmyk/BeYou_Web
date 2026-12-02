@@ -12,11 +12,11 @@
   const normalize = s => String(s ?? '').trim();
   const today = () => new Date().toLocaleDateString('en-CA');
   const first = (s, n=190) => String(s||'').slice(0,n);
-  const makeDefaults = () => ({stage:0, onboardComplete:false, basic:{}, deep:{}, physical:{}, adult:{}, adultConsent:false, consentAcknowledged:false, ratings:[], ratingsDate:'', visualPlans:{}, photoDrafts:{}, affection:{give:[],receive:[],giveOther:'',receiveOther:''}, studioStartedAt:0, previewJudgments:{}, focus:'hair', previewNotes:{}, previewDone:{}, likes:{}, vibeIndex:"2", mediaIndex:0, demoMessages:{}, expanded:true, demoChats:[], consentToTwin:false,privatePhotos:[],guidedIndex:0,guidedMessages:[],twinPrivacyAcknowledged:false,twinInlineAttraction:false});
+  const makeDefaults = () => ({stage:0, onboardComplete:false, basic:{}, deep:{}, physical:{}, adult:{}, adultConsent:false, consentAcknowledged:false, ratings:[], ratingsDate:'', visualPlans:{}, photoDrafts:{}, affection:{give:[],receive:[],giveOther:'',receiveOther:''}, studioStartedAt:0, previewJudgments:{}, focus:'hair', previewNotes:{}, previewDone:{}, likes:{}, vibeIndex:"2", mediaIndex:0, demoMessages:{}, matchStories:{}, expanded:true, demoChats:[], consentToTwin:false,privatePhotos:[],guidedIndex:0,guidedMessages:[],twinPrivacyAcknowledged:false,twinInlineAttraction:false});
   let store;
   try {store = {...makeDefaults(), ...JSON.parse(localStorage.getItem(KEY)||'{}')};}
   catch {store = makeDefaults();}
-  for (const k of ['basic','deep','physical','adult','photoDrafts','previewNotes','previewDone','previewJudgments','affection','likes','demoMessages']) store[k] = store[k] && typeof store[k]==='object' ? store[k]:{};
+  for (const k of ['basic','deep','physical','adult','photoDrafts','previewNotes','previewDone','previewJudgments','affection','likes','demoMessages','matchStories']) store[k] = store[k] && typeof store[k]==='object' ? store[k]:{};
   store.affection.give=Array.isArray(store.affection.give)?store.affection.give:[];
   store.affection.receive=Array.isArray(store.affection.receive)?store.affection.receive:[];
   for (const k of ['ratings','demoChats','privatePhotos','guidedMessages']) store[k] = Array.isArray(store[k])?store[k]:[];
@@ -95,10 +95,10 @@
   // Introduction follows fictional Maja (28) through the product concept.
   // Everything in her story is illustrative, not a live reservation or alert.
   const originalSlides=[
-    {label:'',title:'Connections, beyond profiles.',copy:'Tell your Twin who you are. It explores possible connections before you decide who you want to meet. You swipe the vibe, not a row of faces.',visual:''},
-    {label:'1 · Talk to your Twin',title:'',copy:'Maja, 28, tells her Twin who she is, what she likes, what catches her eye and the kind of connection she hopes to find.',visual:''},
-    {label:'2 · Virtual twin dates',title:'',copy:'Her Twin explores different kinds of conversations with other Twins: playful, thoughtful, practical and romantic. Attraction can be checked privately too.',visual:''},
-    {label:'3 · Swipe the vibe',title:'',copy:'Instead of swiping a face gallery, Maja sees three mini connection profiles: photographs, art, activities, music and a small glimpse from the Twin Date.',visual:''},
+    {label:'',title:'Connections, beyond profiles.',copy:'A Twin learns how you see yourself, what matters to you, and how you connect. It helps represent you before anyone sees a profile photo.',visual:''},
+    {label:'1 · Talk to your Twin',title:'',copy:'A conversation builds a picture of your personality, values, humour, hopes and attraction preferences. You can correct it as you go, so you feel better represented.',visual:''},
+    {label:'2 · Virtual twin dates',title:'',copy:'Twins explore possible chemistry through imagined conversations, taking interests, intentions and attraction preferences into account. You still make the final call.',visual:''},
+    {label:'3 · Swipe the vibe',title:'',copy:'See the feeling of a possible connection: places, photographs, activities, artwork and one line that stays with you.',visual:''},
     {label:'4 · Chat and meet',title:'',copy:'If both want to connect, Maja and Alex take over. They chat themselves, photos can unlock, and My Twin plus Be Safe can help with planning.',visual:''}
   ];  function majaStoryVisual(i){
     const turn=(who,words)=>`<div class="maja-turn ${who==='Maja'?'maja-mine':''}"><b>${who}</b><p>${words}</p></div>`;
@@ -339,34 +339,33 @@
   const HUMAN_ART='assets/vibes/human/';
   const VIBE_MEDIA={
     '1':[
-      {kind:'photo',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Stars_in_the_night_sky_%28Unsplash%29.jpg/960px-Stars_in_the_night_sky_%28Unsplash%29.jpg',fallback:HUMAN_ART+'wonder-aurora.webp',caption:'Night sky · Shazia Mirza · CC0',creator:'Shazia Mirza',sourceUrl:'https://commons.wikimedia.org/wiki/File:Stars_in_the_night_sky_(Unsplash).jpg',license:'CC0'},
-      {kind:'photo',src:HUMAN_ART+'wonder-library.webp',caption:'Photography · @photographybyog',creator:'photographybyog'},
-      {kind:'photo',src:HUMAN_ART+'wonder-mountain-sunset.webp',caption:'Photography · @photographybyog',creator:'photographybyog'},
-      {kind:'photo',src:HUMAN_ART+'wonder-landscape-kiara.webp',caption:'Watercolor · @journey.with.kiara',creator:'journey.with.kiara'},
-      {kind:'photo',src:HUMAN_ART+'warm-rain-shelter.webp',caption:'Painting · @isroart',creator:'isroart'}
+      {kind:'photo',role:'A moment',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'Blue hour · human photography',creator:'photographybyog'},
+      {kind:'photo',role:'A place',src:HUMAN_ART+'wonder-library.webp',caption:'Quiet library · human photography',creator:'photographybyog'},
+      {kind:'photo',role:'A ritual',src:'assets/vibes/coffee-table.webp',caption:'Two coffees · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'Art',src:HUMAN_ART+'warm-rain-shelter.webp',caption:'Painting · human-created',creator:'isroart'},
+      {kind:'photo',role:'The night',src:HUMAN_ART+'wonder-aurora.webp',caption:'Night sky · human photography',creator:'giga_pixels_'}
     ],
     '2':[
-      {kind:'photo',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/1/17/My_little_Candlelight_%28Unsplash%29.jpg/960px-My_little_Candlelight_%28Unsplash%29.jpg',fallback:HUMAN_ART+'warm-twilight-walk.webp',caption:'Candlelight · Davidson Luna · CC0',creator:'Davidson Luna',sourceUrl:'https://commons.wikimedia.org/wiki/File:My_little_Candlelight_(Unsplash).jpg',license:'CC0'},
-      {kind:'photo',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'Photography · @photographybyog',creator:'photographybyog'},
-      {kind:'photo',src:HUMAN_ART+'warm-orange-flower.webp',caption:'Photography · @giga_pixels_',creator:'giga_pixels_'},
-      {kind:'photo',src:HUMAN_ART+'warm-tension-painting.webp',caption:'Painting · @isroart',creator:'isroart'},
-      {kind:'photo',src:HUMAN_ART+'play-red-branches.webp',caption:'Painting · @isroart',creator:'isroart'}
+      {kind:'photo',role:'A setting',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'After dark · human photography',creator:'photographybyog'},
+      {kind:'photo',role:'Colour',src:HUMAN_ART+'warm-orange-flower.webp',caption:'Colour, movement, warmth · human photography',creator:'giga_pixels_'},
+      {kind:'photo',role:'A date',src:'assets/vibes/coffee-date.webp',caption:'Coffee after the music · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'Art',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg/960px-Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg',fallback:HUMAN_ART+'warm-tension-painting.webp',caption:'Café Terrace at Night · Vincent van Gogh',creator:'Vincent van Gogh',sourceUrl:'https://commons.wikimedia.org/wiki/File:Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg',license:'CC0 / public domain'},
+      {kind:'photo',role:'A spark',src:HUMAN_ART+'play-red-branches.webp',caption:'Original human artwork',creator:'isroart'}
     ],
     '3':[
-      {kind:'photo',src:HUMAN_ART+'wonder-mountain-hike.webp',caption:'Photography · @photographybyog',creator:'photographybyog'},
-      {kind:'photo',src:HUMAN_ART+'wonder-aurora.webp',caption:'Photography · @giga_pixels_',creator:'giga_pixels_'},
-      {kind:'photo',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'Photography · @photographybyog',creator:'photographybyog'},
-      {kind:'photo',src:HUMAN_ART+'wonder-sailboat-kiara.webp',caption:'Painting · @journey.with.kiara',creator:'journey.with.kiara'},
-      {kind:'photo',src:HUMAN_ART+'play-painted-cat.webp',caption:'Painting · @isroart',creator:'isroart'},
-      {kind:'photo',src:HUMAN_ART+'play-lemons.webp',caption:'Painting · @isroart',creator:'isroart'}
+      {kind:'photo',role:'A place',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Photographer_Hiking_%28Unsplash%29.jpg/960px-Photographer_Hiking_%28Unsplash%29.jpg',fallback:HUMAN_ART+'wonder-mountain-hike.webp',caption:'Photographer Hiking · Cameron Kirby',creator:'Cameron Kirby',sourceUrl:'https://commons.wikimedia.org/wiki/File:Photographer_Hiking_(Unsplash).jpg',license:'CC0'},
+      {kind:'photo',role:'A companion',src:'assets/vibes/dog-path.webp',caption:'Off the beaten path · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'An afternoon',src:'assets/vibes/sunday-picnic.webp',caption:'Unexpected picnic · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'Art',src:HUMAN_ART+'play-lemons.webp',caption:'Lemons · human-created painting',creator:'isroart'},
+      {kind:'photo',role:'The open sky',src:HUMAN_ART+'wonder-mountain-sunset.webp',caption:'The road out · human photography',creator:'photographybyog'}
     ]
   };
   // Verified public-domain literary excerpts, credited to their authors.
   // Ambient links point to HUMAN-MADE CC BY tracks by named musicians on Free Music Archive.
   const VIBE_LITERATURE={
-    '1':{quote:'We are all in the gutter, but some of us are looking at the stars.',author:'Oscar Wilde',work:'Lady Windermere’s Fan',source:'https://www.gutenberg.org/files/790/790-h/790-h.htm'},
-    '2':{quote:'“Hope” is the thing with feathers;',author:'Emily Dickinson',work:'“Hope” is the thing with feathers',source:'https://www.gutenberg.org/cache/epub/2679/pg2679.html'},
-    '3':{quote:'Two roads diverged in a yellow wood,',author:'Robert Frost',work:'The Road Not Taken',source:'https://www.poetryfoundation.org/poems/44272/the-road-not-taken'}
+    '1':{quote:'Some conversations make silence feel like home.',author:'',work:''},
+    '2':{quote:'We said one more song. We meant the whole night.',author:'',work:''},
+    '3':{quote:'One wrong turn and the day became ours.',author:'',work:''}
   };
   const VIBE_AUDIO={
     '1':{title:'Sanctuary',artist:'Pamela Yuen',url:'https://freemusicarchive.org/index.php/music/pamela-yuen/ambient-music-1/sanctuary-1/',license:'CC BY 4.0'},
@@ -403,7 +402,7 @@
       {kind:'exchange',text:'Your Twin: The train leaves in nine minutes. We have no plans.\nOther Twin: That is an excellent plan. Do you have snacks?\nYour Twin: I have an apple and a questionable sandwich.\nOther Twin: We will survive. Where do we get off?\nYour Twin: Third station. Unless we see something interesting first.\nOther Twin: Deal. But you are responsible for getting us home.'}
     ]
   };
-  const mediaFor=v=>[...(VIBE_MEDIA[v.id]||[])];
+  const mediaFor=v=>[{kind:'moodboard',vibeId:v.id},...(VIBE_MEDIA[v.id]||[])];
   let galleryOpen=false, consentTarget=null;
   const PHOTO_POOL = [
     {id:'photo-01',src:'assets/people/portrait-01.webp',presentation:'m',hair:'red',face:'classic',style:'casual'},
@@ -791,10 +790,11 @@
     return 'I want to understand you more than a checklist could. What makes you feel most like yourself around someone?';
   }
   const INTIMACY_QUESTIONS=[
-    ['pace','What pace of physical intimacy feels comfortable for you?'],
-    ['communication','What helps you feel safe and respected when you become close to someone?'],
-    ['boundaries','Any boundaries or clear no’s you would want someone to know?'],
-    ['style','Anything about closeness or affection you would like to explore? (Optional)']
+    ['pace','What pace of physical intimacy feels comfortable to you? For example, taking things slowly, checking in verbally, or waiting until there’s trust.'],
+    ['communication','What makes closeness feel safe and respectful? For example, clear communication, gentle affection, humour, or time to relax.'],
+    ['boundaries','Are there any boundaries or clear no’s you want your Twin to understand? You can skip this.'],
+    ['love','What are your love languages? For example, quality time, kind words, physical affection, acts of care, thoughtful gifts, or shared adventures. How do you show love and how do you like to receive it?'],
+    ['style','Anything about affection or closeness you would like to explore, or something you’d rather keep private? (Optional)']
   ];
   function askNextIntimacy(){
     const i=Number(store.twinIntimacyIndex||0);
@@ -918,6 +918,10 @@
   function activeVibe(){const remaining=activeVibes();let selected=VIBES.find(x=>x.id===String(store.vibeIndex))||remaining[0]||VIBES[0];return store.likes[selected.id] ? (remaining[0]||VIBES[0]) : selected}
   function vibeMoment(vibe,index){return mediaFor(vibe)[((index%mediaFor(vibe).length)+mediaFor(vibe).length)%mediaFor(vibe).length]}
   function sceneSurface(moment,large=false){
+    if(moment.kind==='moodboard'){
+      const four=(VIBE_MEDIA[moment.vibeId]||[]).slice(0,4);
+      return `<div class="v22-moodboard v22-mood-${e(moment.vibeId)}" role="img" aria-label="Four photographs and artworks expressing a possible connection">${four.map((m,i)=>`<div class="v22-mood-tile tile-${i+1}"><img src="${e(m.src)}" data-fallback="${e(m.fallback||'')}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}else this.style.opacity='0'" alt="${e(m.caption||m.role)}" loading="eager"></div>`).join('')}</div>`;
+    }
     if(moment.kind==='sound'||moment.kind==='poem'||moment.kind==='activity'||moment.kind==='exchange'||moment.kind==='quote'){
       const header={sound:'THE SOUNDSCAPE',poem:'WORDS',activity:'SOMETHING YOU COULD DO',exchange:'A MOMENT FROM YOUR TWINS’ CONVERSATION',quote:'WORDS BY A HUMAN'}[moment.kind];
       return `<div class="vibe-text-slide vibe-text-${moment.kind}"><span class="eyebrow">${header}</span><div class="vibe-text-content">${e(moment.text).replace(/\n/g,'<br>')}</div>${moment.kind==='quote'?`<small>${e(moment.author)} · ${e(moment.work)}</small>`:''}${moment.kind==='sound'&&moment.audio?`<small>${e(moment.audio.title)} · ${e(moment.audio.artist)} · ${e(moment.audio.license)}</small>${large?`<button class="vibe-audio-control" type="button" data-action="play-vibe-audio" data-vibe="${e(activeVibe().id)}" aria-label="Listen to ${e(moment.audio.title)}"><span aria-hidden="true">🔊</span> <span>Listen to track</span></button>`:`<button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(activeVibe().id)}">♫ Listen here</button>`}`:''}${moment.kind==='exchange'?'<small>Illustrative twin exchange</small>':''}</div>`;
@@ -947,25 +951,29 @@
     if(!canExploreVibes()){setRoute('studio');return;}
     prepareDailyDemo();
     const remaining=activeVibes();
-    if(!remaining.length){app.innerHTML=`<div class="wrap app-page"><div class="empty-state"><div class="eyebrow">YOUR THREE FOR TODAY</div><h2>That's your three <span class="serif">glimpses.</span></h2><button class="btn" data-action="reset-vibes">Explore the vibes again ↺</button><button class="btn soft" data-route="messages">Messages</button></div></div>`;return;}
-    // Start the untouched discovery deck with Alex, including older saved browser sessions.
-    if(!Object.keys(store.likes).length && (store.vibeIndex===0 || String(store.vibeIndex)==='1')) store.vibeIndex='2';
+    if(!remaining.length){app.innerHTML=`<div class="wrap app-page"><div class="empty-state"><h2>That's your three for now.</h2><button class="btn" data-action="reset-vibes">Explore the vibes again</button><button class="btn soft" data-route="messages">Messages</button></div></div>`;return;}
+    if(!Object.keys(store.likes).length && (store.vibeIndex===0 || String(store.vibeIndex)==='1'))store.vibeIndex='2';
     const chosen=activeVibe();store.vibeIndex=chosen.id;
     const media=(store.mediaIndex||0)%mediaFor(chosen).length,moment=vibeMoment(chosen,media);
-    app.innerHTML=`<section class="discover-stage vibe-discover-refresh page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}"><div class="wrap discover-inner"><div class="discover-head"><div></div><button class="btn soft small" data-action="discuss-vibe">Talk it over with My Twin</button></div><div class="vibe-shell"><div class="vibe-media"><div class="vibe-photo-open" aria-label="Vibe photograph. Tap left for previous, center for story, right for next."><div class="vibe-photo-backdrop">${sceneSurface(moment)}</div>
-      <div class="vibe-photo-touchzones"><button type="button" class="vibe-tap-prev" data-action="media-prev" aria-label="Previous photograph">‹</button><button type="button" class="vibe-tap-center" data-action="open-vibe-gallery" aria-label="Open connection story">Tap for the story</button><button type="button" class="vibe-tap-next" data-action="media-next" aria-label="Next photograph">›</button></div>
-      <span class="vibe-photo-counter">${media+1} / ${mediaFor(chosen).length}</span></div><div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous mood moment">‹</button><div class="scene-dots">${mediaFor(chosen).map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next mood moment">›</button></div></div><div class="vibe-info"><div class="vibe-kicker">THE VIBE · ${VIBES.indexOf(chosen)+1} / 3</div><h3 class="vibe-theme-title">${e(chosen.title)}</h3><div class="vibe-theme-subtitle">${e(chosen.subtitle)}</div><div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote><small>${e(VIBE_LITERATURE[chosen.id].author)} · ${e(VIBE_LITERATURE[chosen.id].work)}</small><h4 class="vibe-twin-date-label">Twin Date</h4>${twinDateBubbles(chosen.id)}<small>Illustrative conversation from a virtual date</small></div><div class="vibe-audio-row"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}" aria-label="Listen to ${e(VIBE_AUDIO[chosen.id].title)}"><span aria-hidden="true">🔊</span><span>Listen to track</span></button><small>${e(VIBE_AUDIO[chosen.id].title)} · ${e(VIBE_AUDIO[chosen.id].artist)}</small></div><button class="small-link vibe-artist-info" data-action="vibe-artists-info">ⓘ About the artists & music</button><div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">I'm curious ♥</button></div></div></div></div></section>`;
-    if(PREVIEW_MODE){
-      app.insertAdjacentHTML('afterbegin',`<div class="preview-vibes-toolbar"><span>PREVIEW MODE · Fictional connection cards</span><button type="button" data-action="preview-intro">View pre-swipe introduction</button><a href="index.html">Return to Be-You</a></div>`);
-    }
+    app.innerHTML=`<section class="discover-stage vibe-discover-refresh v22-discover page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}">
+      <div class="wrap discover-inner"><div class="vibe-shell">
+      <div class="vibe-media"><div class="vibe-photo-open" aria-label="Vibe collection. Tap left/right to browse, center to open.">
+        <div class="vibe-photo-backdrop">${sceneSurface(moment)}</div>
+        <div class="vibe-photo-touchzones"><button type="button" class="vibe-tap-prev" data-action="media-prev" aria-label="Previous photo">‹</button><button type="button" class="vibe-tap-center" data-action="open-vibe-gallery" aria-label="Open the collection">${media===0?'View collection':'View photograph'}</button><button type="button" class="vibe-tap-next" data-action="media-next" aria-label="Next photo">›</button></div>
+        <span class="vibe-photo-counter">${media+1} / ${mediaFor(chosen).length}</span></div>
+        <div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous image">‹</button><div class="scene-dots">${mediaFor(chosen).map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next image">›</button></div></div>
+      <div class="vibe-info"><div class="vibe-kicker">${VIBES.indexOf(chosen)+1} / 3</div>
+        <h3 class="vibe-theme-title">${e(chosen.title)}</h3>
+        <div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote></div>
+        <div class="v22-vibe-listen"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ ${e(VIBE_AUDIO[chosen.id].title)}</button><button type="button" class="v22-view-story" data-action="open-vibe-gallery">View the collection</button></div>
+        <div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">Connect ♥</button></div></div>
+      </div></div></section>`;
   }
   function renderVibeGallery(){
     const chosen=activeVibe();const index=(store.mediaIndex||0)%mediaFor(chosen).length;
-    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim vibe-gallery-scrim" data-dismiss="gallery"><section class="vibe-gallery" role="dialog" aria-modal="true" aria-labelledby="vibe-gallery-title"><div class="vibe-gallery-header"><div><div class="eyebrow">A GLIMPSE OF A CONNECTION</div><h2 id="vibe-gallery-title">${e(chosen.title)}</h2></div><button class="modal-x" data-action="close-vibe-gallery" aria-label="Close gallery">×</button></div><div class="vibe-gallery-stage" data-gallery-swipe="1"><div class="vibe-gallery-tapzones"><button type="button" data-action="gallery-prev" aria-label="Previous image"></button><button type="button" data-action="gallery-next" aria-label="Next image"></button></div><button class="vibe-gallery-arrow prev" data-action="gallery-prev" aria-label="Previous scene">‹</button>${sceneSurface(vibeMoment(chosen,index),true)}<button class="vibe-gallery-arrow next" data-action="gallery-next" aria-label="Next scene">›</button><span class="vibe-gallery-count">${index+1} / ${mediaFor(chosen).length}</span></div><div class="vibe-gallery-thumbs">${mediaFor(chosen).map((m,i)=>`<button class="${i===index?'active':''}" data-action="gallery-jump" data-index="${i}" aria-label="View vibe moment ${i+1}">${m.src?`<img src="${e(m.src)}" data-fallback="${e(m.fallback||'')}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="">`:`<span class="vibe-word-thumb">${e({sound:'♫',poem:'✦',activity:'↗',exchange:'❝',quote:'❞'}[m.kind]||'✦')}</span>`}<span>${i+1}</span></button>`).join('')}</div><div class="vibe-gallery-profile" aria-label="Connection story">
-      <p class="vibe-gallery-summary">${e(chosen.subtitle)}</p>
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim vibe-gallery-scrim" data-dismiss="gallery"><section class="vibe-gallery" role="dialog" aria-modal="true" aria-labelledby="vibe-gallery-title"><div class="vibe-gallery-header"><div><h2 id="vibe-gallery-title">${e(chosen.title)}</h2></div><button class="modal-x" data-action="close-vibe-gallery" aria-label="Close gallery">×</button></div><div class="vibe-gallery-stage" data-gallery-swipe="1"><div class="vibe-gallery-tapzones"><button type="button" data-action="gallery-prev" aria-label="Previous image"></button><button type="button" data-action="gallery-next" aria-label="Next image"></button></div><button class="vibe-gallery-arrow prev" data-action="gallery-prev" aria-label="Previous scene">‹</button>${sceneSurface(vibeMoment(chosen,index),true)}<button class="vibe-gallery-arrow next" data-action="gallery-next" aria-label="Next scene">›</button><span class="vibe-gallery-count">${index+1} / ${mediaFor(chosen).length}</span></div><div class="vibe-gallery-thumbs">${mediaFor(chosen).map((m,i)=>`<button class="${i===index?'active':''}" data-action="gallery-jump" data-index="${i}" aria-label="View vibe moment ${i+1}">${m.src?`<img src="${e(m.src)}" data-fallback="${e(m.fallback||'')}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="">`:`<span class="vibe-word-thumb">${e({sound:'♫',poem:'✦',activity:'↗',exchange:'❝',quote:'❞'}[m.kind]||'✦')}</span>`}<span>${i+1}</span></button>`).join('')}</div><div class="vibe-gallery-profile" aria-label="Connection story">
       <blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote>
-      <p class="vibe-gallery-credit">${e(VIBE_LITERATURE[chosen.id].author)} · ${e(VIBE_LITERATURE[chosen.id].work)}</p>
-      <p class="vibe-gallery-activity"><strong>Something you could do together:</strong> ${e((VIBE_EXTRAS[chosen.id]||[]).find(x=>x.kind==='activity')?.text||'')}</p>
+      <p class="vibe-gallery-activity">${e((VIBE_EXTRAS[chosen.id]||[]).find(x=>x.kind==='activity')?.text||'')}</p>
       <h3>Twin Date</h3>
       ${twinDateBubbles(chosen.id)}
       
@@ -1020,7 +1028,7 @@
     const original=[...new Set(art.filter(a=>!a.sourceUrl).map(a=>a.creator))];
     const commons=art.filter(a=>a.sourceUrl);
     document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="artists-title"><div class="row spread"><span class="eyebrow">BE-YOU COLLECTION</span><button class="modal-x" data-action="close-artist-info" aria-label="Close artist information">×</button></div><h2 id="artists-title">The humans behind these works.</h2>
-      ${original.map(c=>`<p>Art / photography: <a href="https://www.instagram.com/${encodeURIComponent(c)}/" rel="noopener noreferrer" target="_blank">@${e(c)}</a></p>`).join('')}
+      ${original.map(c=>c==='Be-You contributor'?'<p>Photography: Be-You contributor collection</p>':`<p>Art / photography: <a href="https://www.instagram.com/${encodeURIComponent(c)}/" rel="noopener noreferrer" target="_blank">@${e(c)}</a></p>`).join('')}
       ${commons.map(a=>`<p>Photography: <a href="${e(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">${e(a.creator)}</a> · ${e(a.license)} · Wikimedia Commons</p>`).join('')}
       <p>Music: <a href="${e(audio.url)}" rel="noopener noreferrer" target="_blank">${e(audio.title)} · ${e(audio.artist)}</a> (${e(audio.license)}).</p>
       <p class="tiny">Twin-date dialogue is fictional. External Wikimedia photos need an internet connection; the site includes local visual fallbacks.</p><button class="btn" data-action="close-artist-info">Back to the connection</button></section></div>`;
@@ -1159,6 +1167,18 @@
       notice('If your messaging app opens, choose a recipient and send manually.');return;
     }
   }
+  function ensureMatchStory(id){
+    if(!VIBES.some(v=>v.id===id))return null;
+    if(!store.matchStories[id])store.matchStories[id]={photosUnlocked:false,dateIdea:false,dateSent:false};
+    if(!Array.isArray(store.demoMessages[id]))store.demoMessages[id]=[];
+    if(!store.demoMessages[id].length){
+      const open={'1':'I think our Twins found a shared love of quiet places. Where would you escape for an afternoon?',
+                  '2':'So... would you actually take a train for a good live set? I might.',
+                  '3':'Okay, serious question: scenic route or the fastest way there?'}[id];
+      store.demoMessages[id].push({mine:false,text:open});
+    }
+    return store.matchStories[id];
+  }
   function renderMessages(){
     const incoming=VIBES.filter(v=>store.likes[v.id]==='like');
     const selected=VIBES.find(v=>v.id===selectedInbox)||incoming[0]||VIBES[0];
@@ -1177,8 +1197,15 @@
       renderTwin();content=app.innerHTML;
     } else if(selectedInbox==='safe')content=safeChatMarkup();
     else{
-      const history=store.demoMessages[selected.id]||[];
-      content=`<div class="surface chat-shell"><div class="chat-head"><div class="twin-avatar">✧</div><div><h3>${e(vibePerson(selected))}</h3><p>Example conversation</p></div></div><div class="chat-thread" id="chat-thread"><div class="bubble">Our twins had an imaginary first conversation. Where should we start? 😄</div>${history.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><form id="demo-message-form" class="compose"><textarea id="demo-message" rows="2" maxlength="2000" placeholder="Write a message…"></textarea><button class="btn" type="submit">Send</button></form></div>`;
+      const story=ensureMatchStory(selected.id), history=store.demoMessages[selected.id]||[];
+      content=`<div class="surface chat-shell v22-match-shell">
+        <div class="chat-thread v22-match-thread" id="chat-thread">
+          ${history.map(m=>`<div class="bubble ${m.mine?'mine':m.private?'v22-private':''}">${m.private?'<small>✦ My Twin · only you can see this</small>':''}${e(m.text)}</div>`).join('')}
+          ${story.photosUnlocked?`<div class="v22-unlocked-photos"><div>📷 Photos shared</div><img src="assets/people/portrait-06.webp" alt="Fictional user photo" loading="lazy"><img src="assets/people/portrait-03.webp" alt="Fictional match photo" loading="lazy"></div>`:''}
+          ${story.dateIdea&&!story.dateSent?`<div class="v22-twin-suggestion"><strong>✦ My Twin · private</strong><p>You both mentioned Italian food. How about Monday at 19:00? This is a suggestion, not a booking.</p><button class="btn small" type="button" data-action="match-send-date">Send the idea</button></div>`:''}
+        </div>
+        <div class="v22-match-controls"><button type="button" class="twin-pill" data-action="match-share-photos" ${story.photosUnlocked?'disabled':''}>${story.photosUnlocked?'✓ Photos unlocked':'📷 Unlock photos'}</button><button type="button" class="twin-pill" data-action="match-date-idea">✦ Date idea</button></div>
+        <form id="demo-message-form" class="compose"><textarea id="demo-message" rows="1" maxlength="2000" placeholder="Message ${e(VIBE_PEOPLE[selected.id].name)}…" aria-label="Your message"></textarea><button class="btn" type="submit">Send</button></form></div>`;
     }
     const chatTitle=selectedInbox==='twin'?'My Twin':selectedInbox==='safe'?'Be Safe':vibePerson(selected);const switcher=`<strong class="chat-title">${e(chatTitle)}</strong>`;
     app.innerHTML=`<div class="wrap page-enter chats-page chats-conversation immersive-messenger chat-open-${["twin","safe"].includes(selectedInbox)?selectedInbox:"match"}"><div class="chat-screen-header"><button class="chat-back" data-action="chat-close" aria-label="Back to Messages"><span aria-hidden="true">‹</span> <span>Messages</span></button>${switcher}</div>${content}</div>`;
@@ -1215,7 +1242,17 @@
     }
     save();renderOnboard();
   }
-  function flagVibe(status){const chosen=VIBES.find(v=>v.id===String(store.vibeIndex))||activeVibes()[0];if(!chosen)return;store.likes[chosen.id]=status;if(status==='like')selectedInbox=chosen.id;const next=activeVibes()[0];store.vibeIndex=next?.id||chosen.id;store.mediaIndex=0;save();renderDiscover();notice(status==='like'?'Saved as interesting.':'Passed on this vibe.')}
+  function flagVibe(status){
+    const chosen=VIBES.find(v=>v.id===String(store.vibeIndex))||activeVibes()[0];if(!chosen)return;
+    store.likes[chosen.id]=status;
+    const next=activeVibes()[0];store.vibeIndex=next?.id||chosen.id;store.mediaIndex=0;
+    if(status==='like'){
+      ensureMatchStory(chosen.id);selectedInbox=chosen.id;inboxOpen=true;galleryOpen=false;
+      document.getElementById('modal-root').innerHTML='';save();
+      route='messages';render();window.scrollTo(0,0);notice('A new connection · '+vibePerson(chosen));return;
+    }
+    save();renderDiscover();notice('Not your vibe.');
+  }
   // Feedback animations: a visible drag/slide before changing the next screen.
   let swipeAnimating=false;
   let shiftAnimating=false;
@@ -1427,7 +1464,25 @@
     if(action==='refresh-portrait'){await refreshPortrait();return}
     if(action==='media-prev'||action==='media-next'){shiftGallery(action==='media-next'?1:-1);return}
     if(action==='vibe-pass'||action==='vibe-like'){galleryOpen=false;const choice=action==='vibe-like'?'like':'pass';animateThen(document.querySelector('.vibe-shell'),choice==='like'?'right':'left',()=>flagVibe(choice));return}
-    if(action==='reset-vibes'){store.likes={};store.mediaIndex=0;store.vibeIndex='2';save();renderDiscover();return}
+    if(action==='match-share-photos'){
+      if(!VIBES.some(v=>v.id===selectedInbox))return;
+      const story=ensureMatchStory(selectedInbox);if(story.photosUnlocked)return;
+      story.photosUnlocked=true;
+      store.demoMessages[selectedInbox].push({mine:true,text:'I’d be happy to share photos.'},{mine:false,text:'Me too. Okay, let’s see! 😊'});
+      save();renderMessages();return;
+    }
+    if(action==='match-date-idea'){
+      if(!VIBES.some(v=>v.id===selectedInbox))return;
+      const story=ensureMatchStory(selectedInbox);story.dateIdea=true;
+      save();renderMessages();return;
+    }
+    if(action==='match-send-date'){
+      if(!VIBES.some(v=>v.id===selectedInbox))return;
+      const story=ensureMatchStory(selectedInbox);story.dateIdea=true;story.dateSent=true;
+      store.demoMessages[selectedInbox].push({mine:true,text:'Would you like to get Italian food on Monday around 19:00?'},{mine:false,text:'Monday works for me. Somewhere with really good tiramisu?'});
+      save();renderMessages();return;
+    }
+    if(action==='reset-vibes'){store.likes={};store.matchStories={};store.demoMessages={};store.mediaIndex=0;store.vibeIndex='2';save();renderDiscover();return}
     if(action==='inbox'){selectedInbox=btn.dataset.id;inboxOpen=true;if(selectedInbox==='twin'&&!store.twinPrivacyAcknowledged){showTwinPrivacyGate();return;}renderMessages();return}
     if(action==='save-preferences'){save();notice('Your answers are saved in this browser. To update the local twin, share changes in chat.');return}
     if(action==='share-looks'){if(!LOCAL||!backendState?.started)return;const p=store.physical;const lines=[['Attraction',p.appearance],['Hard limits',p.limits],['Flexibility',p.flex],['What grows attraction',p.expression]].filter(x=>normalize(x[1])).map(x=>`${x[0]}: ${x[1]}`);if(!lines.length){notice('Describe some preferences first.');return}if(!confirm('Send these NON-INTIMATE preferences to your private local AI twin for modelling?'))return;try{await api('/api/chat',{mode:'twin',message:'I want you to remember these voluntarily shared attraction preferences as preferences, NOT personality diagnoses:\n'+lines.join('\n')});backendState=await api('/api/state');notice('Sent explicitly to your local Twin.')}catch(err){notice(err.message)}return}
@@ -1498,7 +1553,7 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
         store.twinAttractionStage='offer';save();redrawTwin();return;
       }
       await sendGuidedMessage(msg,'chat');
-    }if(ev.target.id==='demo-message-form'){ev.preventDefault();const input=document.getElementById('demo-message');const text=normalize(input?.value);if(!text)return;if(selectedInbox==='twin'){setRoute('twin');return}const arr=store.demoMessages[selectedInbox]||[];arr.push({mine:true,text:first(text,2000)});arr.push({mine:false,text:'Thanks for your message. This conversation is only a preview.'});store.demoMessages[selectedInbox]=arr;save();renderMessages()}});
+    }if(ev.target.id==='demo-message-form'){ev.preventDefault();const input=document.getElementById('demo-message');const text=normalize(input?.value);if(!text)return;if(selectedInbox==='twin'){setRoute('twin');return}const arr=store.demoMessages[selectedInbox]||[];arr.push({mine:true,text:first(text,2000)});const reply=/italian|dinner|restaurant|monday|19:00/i.test(text)?'That sounds good. Let’s pick somewhere we can actually hear each other talk.':/photo|picture/i.test(text)?'We can share pictures when we are both ready.':/jazz|music|concert/i.test(text)?'A good live set and a long conversation? I’m in.':/walk|hike|outdoor/i.test(text)?'I like the sound of that. Do you have a favourite place?':'That’s interesting. Tell me more — I want to hear it from you.';arr.push({mine:false,text:reply});store.demoMessages[selectedInbox]=arr;save();renderMessages()}});
   document.addEventListener('keydown',ev=>{
     if(document.querySelector('.heritage-intro') && ['ArrowLeft','ArrowRight'].includes(ev.key) && !ev.target.closest('input,textarea,button')){ev.preventDefault();const next=introIndex+(ev.key==='ArrowRight'?1:-1);if(next>=0&&next<originalSlides.length){introIndex=next;renderIntro();}return;}
     if(studioReviewOpen&&['ArrowLeft','ArrowRight'].includes(ev.key)&&!ev.target.closest('textarea,input,button')){ev.preventDefault();judgeStudio(ev.key==='ArrowRight'?'yes':'no');return;}

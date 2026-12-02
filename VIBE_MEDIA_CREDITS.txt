@@ -1,0 +1,17 @@
+VIBE MEDIA NOTES — Be-You v22
+
+Human-made photographs and art: selections from the contributor-supplied website/assets/vibes collection (unchanged original files).
+Public-domain references embedded by external URL with local fallback:
+Vincent van Gogh, Café Terrace at Night (1888)
+https://commons.wikimedia.org/wiki/File:Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg
+Wikimedia Commons file page identifies it as CC0/public domain.
+
+Cameron Kirby, Photographer Hiking (2016; CC0 prior-to-2017 Unsplash release).
+https://commons.wikimedia.org/wiki/File:Photographer_Hiking_(Unsplash).jpg
+Wikimedia Commons documents its pre-2017 CC0 status. Displayed in Vibe 3 with local fallback. The fallback is a locally included human painting.
+
+No generated images were added in v22. The fictional match photo unlock uses existing illustrative portraits from assets/people, not real user photos.
+
+Vibe quotes in v22 are original text written for the prototype. Ambient track links remain third-party; playback requires a compatible player or a licensed audio file.
+
+Note: The match, dialogue, photo unlocking, and Twin date suggestion are frontend scenarios, not real connections or bookings. Personal browser storage is not encrypted.
