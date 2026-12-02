@@ -2828,3 +2828,42 @@ body:has(.immersive-messenger) .site-footer {display:none!important}
 @media (min-width:761px){
  .heritage-intro .intro-compact-step .slide-visual.intro-storyboard:has(.board-twin-v19){height:380px!important;max-height:380px!important;min-height:380px!important}
 }
+
+
+/* v20 refinements */
+.heritage-intro .board-twin-v19 .board-attach-line{display:inline-flex;align-items:center;gap:4px;font-weight:700}
+.heritage-intro .board-dates-v19 .board-date-unit{padding:8px 10px!important;border:1.4px solid #d8cabd!important;border-radius:18px!important;background:rgba(255,250,244,.92)!important}
+.heritage-intro .board-dates-v19 .board-date-unit.date-two{background:rgba(241,247,255,.92)!important}
+.heritage-intro .board-dates-v19 .drop-match{margin-top:6px;display:block}
+
+/* Popup messenger-style chats */
+.immersive-messenger .chat-screen-header{position:sticky;top:0;z-index:20}
+.immersive-messenger .twin-popup-view .twin-main-shell,
+.immersive-messenger .safe-popup-view{border-top:0!important}
+.immersive-messenger .twin-popup-view .twin-main-thread:not(.twin-focus-thread){padding-top:14px!important}
+.immersive-messenger .twin-popup-view .twin-main-footer{padding-top:8px!important}
+.immersive-messenger .safe-popup-view .safe-chat-thread{padding-top:14px!important}
+
+/* Attraction card readability */
+.twin-calibration-focus .simple-attraction .visual-swipe-card img{object-fit:contain!important;background:#f3eee8}
+.twin-calibration-focus .simple-attraction .synthetic-label{left:auto!important;right:10px!important;top:10px!important;font-size:.68rem!important;padding:6px 10px!important}
+.immersive-messenger .twin-calibration-focus{padding:8px 14px 12px!important}
+.immersive-messenger .twin-calibration-focus .simple-attraction{display:grid!important;grid-template-columns:1fr!important;grid-template-areas:'head' 'progress' 'photo' 'info' 'actions'!important;gap:8px!important;max-width:560px!important;margin:0 auto!important}
+.immersive-messenger .twin-calibration-focus .simple-attraction .visual-swipe-card{grid-area:photo!important;width:100%!important;max-width:430px!important;height:clamp(270px,42dvh,390px)!important;max-height:390px!important;margin:0 auto!important}
+.immersive-messenger .twin-calibration-focus .simple-attraction .photo-feedback{grid-area:info!important;padding-top:2px!important}
+.immersive-messenger .twin-calibration-focus .simple-attraction .photo-feedback-tags{display:flex!important;flex-wrap:wrap!important;overflow:visible!important}
+.immersive-messenger .twin-calibration-focus .simple-attraction .photo-feedback input{margin-top:4px}
+.immersive-messenger .twin-calibration-focus .simple-attraction .visual-swipe-actions{grid-area:actions!important;padding-bottom:4px!important}
+@media(max-width:430px){
+  .immersive-messenger .twin-calibration-focus .simple-attraction .visual-swipe-card{height:clamp(300px,44dvh,420px)!important;max-height:420px!important}
+}
+
+/* Remove excess Be Safe chrome and tighten layout */
+.safe-conversation .chat-head p{display:none!important}
+.safe-conversation .safe-chat-thread{gap:10px}
+.safe-conversation .safe-guide-options{align-items:stretch!important;gap:6px!important}
+.safe-conversation .safe-guide-options .twin-pill{padding:7px 6px!important}
+.safe-conversation .safe-compose{padding-top:10px!important}
+.safe-conversation .v11-safe-focus{margin:0!important}
+.safe-conversation .bubble br + strong{display:inline-block;margin-top:2px}
+.safe-standalone{max-width:980px}

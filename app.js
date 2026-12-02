@@ -152,17 +152,17 @@
             <div class="board-phone-msg sent"><b>Maja</b>I'm an art teacher. I like people who notice beautiful little things.</div>
             <div class="board-selected-action">♡ Attraction selected</div>
             <div class="board-phone-msg"><b>My Twin</b>What usually catches your eye?</div>
-            <div class="board-phone-msg sent"><b>Maja</b>Warm eyes, a nice figure, some character. Maybe tattoos.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Warm eyes, a playful smile, some character. Maybe tattoos.</div>
             <div class="board-phone-msg"><b>My Twin</b>Want to swipe through a few examples?</div>
           </div>
         </section>
         <section class="board-mini-phone board-mini-phone-upload" aria-label="Attraction swipes and Maja's private photo">
           <div class="board-phone-top"><span class="board-phone-dot"></span><b>Attraction &amp; photos</b></div>
           <div class="board-phone-messages">
-            <div class="board-phone-msg"><b>My Twin</b>Try these. Swipe left or right.</div>
-            <div class="board-swipe-preview"><img src="assets/people/portrait-12.webp" alt="Appearance example shown for attraction calibration"><span>× &nbsp; ♡</span></div>
-            <div class="board-phone-msg sent board-upload-message"><b>Maja</b><span>I've uploaded my photo too.</span><img src="assets/people/portrait-06.webp" alt="Example private user-uploaded photo"></div>
-            <div class="board-phone-msg"><b>My Twin</b>Thanks! In the planned app, only Twins would use it to assess mutual attraction, not other users.</div>
+            <div class="board-phone-msg"><b>My Twin</b>Try these. Swipe through a few examples.</div>
+            <div class="board-swipe-preview"><img src="assets/people/portrait-12.webp" alt="Illustrative attraction example"><span>× &nbsp; ♡</span></div>
+            <div class="board-phone-msg sent board-upload-message"><b>Maja</b><span class="board-attach-line">📎 I uploaded a private photo too.</span></div>
+            <div class="board-phone-msg"><b>My Twin</b>Thanks. That would only be seen by other virtual Twins to assess attraction compatibility. Tell me more about what you like?</div>
           </div>
         </section>
       </div>
@@ -633,7 +633,7 @@
       <div class="small-progress"><i style="width:${done/plan.length*100}%"></i></div>
       <div class="visual-swipe-card" data-swipe-photo="${e(candidate.id)}" tabindex="0" aria-label="Illustrative appearance photo. Swipe right if appealing, left if not.">
         <img src="${e(candidate.src)}" alt="Appearance example ${done+1}" draggable="false"><div class="photo-asset-error" role="alert" hidden>Photo unavailable.</div>
-        <div class="synthetic-label">Appearance example ${done+1} / ${plan.length}</div></div>
+        <div class="synthetic-label">${done+1} / ${plan.length}</div></div>
       <div class="photo-feedback simple-tags"><div class="photo-feedback-head"><strong>Anything you like?</strong></div>
         <div class="photo-feedback-tags">${PHOTO_FEEDBACK_TAGS.map(([key,label])=>`<button type="button" class="photo-tag ${draft.tags?.includes(key)?'selected':''}" data-action="toggle-photo-tag" data-tag="${key}" aria-pressed="${draft.tags?.includes(key)?'true':'false'}">${e(label)}</button>`).join('')}</div>
         <input type="text" maxlength="240" data-photo-note="${e(candidate.id)}" aria-label="Optional note about what attracts you" placeholder="Write a short note (optional)" value="${e(draft.note||'')}">
@@ -731,7 +731,7 @@
   function nextTwinQuestion(){return TWIN_QUESTIONS[Math.min(store.guidedIndex||0,TWIN_QUESTIONS.length)]||null;}
   function guidedIntro(){if(!store.guidedMessages.length){store.guidedMessages=[{mine:false,text:'Hey, I’m your Twin. You can tell me about yourself, ask me anything, or just talk. I’ll help you explore what matters to you and the kind of connection you’re looking for. What would you like to start with?'}];save();}}
   function showTwinPrivacyGate(){
-    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="twin-gate-heading"><div class="row spread"><span class="eyebrow">MY TWIN</span><button class="modal-x" data-action="close-modal" aria-label="Close">×</button></div><h2 id="twin-gate-heading">A quick note before you start.</h2><p>This demo saves messages and answers in this browser. Avoid very sensitive information on a shared device.</p><p>${LOCAL?'On your computer, messages can also be sent to your local AI setup.':'On this hosted demo, the live AI is not connected, so the Twin replies use a lightweight demo mode.'}</p><label class="inline-check consent-confirm"><input id="twin-gate-agree" type="checkbox"><span>I understand.</span></label><button class="btn" data-action="begin-twin" id="begin-twin-button" disabled>Talk to my twin →</button></section></div>`;
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="twin-gate-heading"><div class="row spread"><span class="eyebrow">MY TWIN</span><button class="modal-x" data-action="close-modal" aria-label="Close">×</button></div><h2 id="twin-gate-heading">A quick note before you start.</h2><p>This chat saves messages and answers in this browser. Avoid very sensitive information on a shared device.</p><p>${LOCAL?'On your computer, messages can also be sent to your local AI setup.':'On this hosted site, replies stay in lightweight example mode.'}</p><label class="inline-check consent-confirm"><input id="twin-gate-agree" type="checkbox"><span>I understand.</span></label><button class="btn" data-action="begin-twin" id="begin-twin-button" disabled>Talk to my twin →</button></section></div>`;
   }
   function saveGuidedAnswer(q,text){
     if(q.key==='age'){
@@ -865,11 +865,13 @@
     const complete=TWIN_FIELDS.filter(([key])=>normalize(profile[key])).length;
     const showCards=!!store.twinInlineAttraction && !!store.twinAttractionTalked;
     const suggestions=(complete>=5||store.twinAttractionOffer) && !store.ratings.length && !store.twinAttractionDismissed;
+    const inMessenger = route==='messages' && selectedInbox==='twin' && inboxOpen;
     const messages=msgs.map(m=>`<div class="twin-turn ${m.mine?'mine':'other'}"><div class="twin-bubble">${e(m.text)}</div></div>`).join('');
     const focusMarkup=showCards?`<section class="twin-calibration-focus" aria-label="Attraction photo examples">${calibrationForm()}</section>`:'';
     const profileHtml=TWIN_FIELDS.filter(([key])=>normalize(profile[key])).map(([key,title])=>`<div class="twin-profile-item"><span>${e(title)}</span><strong>${e(profile[key])}</strong><div class="twin-profile-actions"><button type="button" class="twin-profile-small" data-action="twin-confirm-field" data-field="${e(key)}">${store.twinConfirmedFields?.[key]===String(profile[key])?'✓ Confirmed':'✓ That’s right'}</button><button type="button" class="twin-profile-small" data-action="twin-correct-field" data-field="${e(key)}">✎ Correct</button></div></div>`).join('') || '<p class="tiny">Your twin will build a draft from what you choose to share.</p>';
-    app.innerHTML=`<div class="twin-full-page"><div class="twin-main-shell">
-      <header class="twin-main-header"><div class="twin-symbol">✦</div><div><h2>My Twin</h2><p>${LOCAL?(twinConnection==='ready'?'Qwen · private local conversation':twinConnection==='offline'?'Local AI not connected':'Connecting to Qwen…'):'Interactive demo · scripted replies, no live AI'}</p></div><button class="twin-icon-button" data-action="twin-profile-toggle" title="Your profile" aria-label="View your profile">☷</button></header>
+    const twinStatus = LOCAL ? (twinConnection==='ready'?'Private local conversation':twinConnection==='offline'?'Local AI not connected':'Connecting…') : '';
+    app.innerHTML=`<div class="twin-full-page ${inMessenger?'twin-popup-view':''}"><div class="twin-main-shell">
+      ${inMessenger?'':`<header class="twin-main-header"><div class="twin-symbol">✦</div><div><h2>My Twin</h2>${twinStatus?`<p>${e(twinStatus)}</p>`:''}</div><button class="twin-icon-button" data-action="twin-profile-toggle" title="Your profile" aria-label="View your profile">☷</button></header>`}
       <div class="twin-main-thread ${showCards?'twin-focus-thread':''}" id="chat-thread" aria-live="polite">${showCards?focusMarkup:`${messages}${twinBusy?'<div class="twin-turn other"><div class="twin-bubble thinking">Thinking…</div></div>':''}
       ${store.twinAttractionConversation&&store.twinAttractionStage==='offer'?`<div class="twin-chat-choice" role="group" aria-label="Would you like to review ten fictional appearance examples?"><button class="twin-pill primary" data-action="attraction-cards-ready">Yes, show me 10 examples</button><button class="twin-pill" data-action="attraction-decline-cards">Not now</button></div>`:''}
       ${store.twinIntimacyStage==='offer'?`<div class="twin-chat-choice" role="group" aria-label="Optional intimacy questions"><button class="twin-pill primary" data-action="intimacy-start">Yes, privately</button><button class="twin-pill" data-action="intimacy-decline">Not now</button></div>`:''}
@@ -1037,7 +1039,7 @@
     planning:'Consider a public meeting place, your own route home, a charged phone and a friend who knows where you plan to be. If plans change, tell that person directly.',
     unsafe:'If you feel in danger, leave if you can and ask staff or bystanders for immediate help. In Sweden call 112 for an emergency. You do not owe anyone an explanation for leaving.',
     code:'Some bars participate in discreet help schemes, but there is no universal safe word. If you feel uncomfortable, ask staff directly for help finding a safe exit or contacting emergency services.',
-    checkin:'Choose a realistic time for your check-in, share your plan with someone you trust and set a phone alarm. This demo cannot alert people when you miss a check-in.',
+    checkin:'Choose a realistic time for your check-in, share your plan with someone you trust and set a phone alarm. I cannot alert people when you miss a check-in.',
     contacts:'Register a trusted contact here. This saves the name and number on your device only.',
     report:'I can help you prepare a report to copy, but this prototype cannot submit it or preserve evidence securely.'
   };
@@ -1046,7 +1048,7 @@
     const pending=Number(safeDraft.checkinAt)>0&&!safeDraft.checkedIn;
     const overdue=pending&&Date.now()>safeDraft.checkinAt;
     const topic=safeGuideTopic;
-    const conversation=[`<div class="bubble">Hi, I’m Be Safe. I can help you prepare a trusted contact, a check-in, or a simple safety plan. I’m not a monitored emergency service.</div>`];
+    const conversation=[`<div class="bubble">Hi, I’m Be Safe. I can help you prepare a trusted contact, a check-in, or a simple safety plan. I’m not a monitored emergency service. <br><br><strong>Emergency:</strong> 112<br><strong>Police:</strong> 114 14<br><strong>Health advice:</strong> 1177</div>`];
     for(const entry of safeConversation)conversation.push(`<div class="bubble ${entry.mine?'mine':''}">${e(entry.text)}</div>`);
     if(topic!=='welcome')conversation.push(`<div class="bubble">${e(safeGuideAnswers[topic]||'How can I help you feel safer?')}</div>`);
     const contacts=()=>safeDraft.contacts.map((c,i)=>`<div class="safe-contact"><label class="form-field"><span>Name ${i+1}</span><input id="safe-name-${i}" maxlength="100" value="${e(c.name)}" placeholder="Name"></label><label class="form-field"><span>Phone</span><input type="tel" id="safe-phone-${i}" maxlength="40" value="${e(c.phone)}" placeholder="Phone number"></label></div>`).join('');
@@ -1062,21 +1064,22 @@
       <p class="tiny">Not automatic: send the message yourself, ask the contact to check in, and set a phone reminder. The prototype cannot detect a missed check-in or send an alert.</p></div>`;
     if(topic==='unsafe')panel=`<div class="v11-safe-focus"><h4>Get help now</h4><p>If you can, move to a staffed place or a public area. Tell someone directly you need help. Call emergency services if you are in danger.</p><div class="safe-actions"><a class="btn" href="tel:112">Call 112 (Sweden)</a><a class="btn outline" href="tel:11414">Police non-emergency: 114 14</a></div></div>`;
     if(topic==='code')panel=`<div class="v11-safe-focus"><h4>Ask the venue staff</h4><p>You can quietly say “I feel unsafe. Please help me leave, call a friend or contact security.” Some venues recognise “Ask for Angela” or “Angel Shot”, but these are <strong>not universal codes</strong>. Ask staff directly if possible.</p></div>`;
-    if(topic==='report')panel=`<div class="v11-safe-focus"><h4>Report abuse</h4><p>This demo cannot file a report or contact anyone. You can draft a short account and copy it to a trusted person or an appropriate reporting service.</p><label class="form-field"><span>Notes for your own report</span><textarea rows="4" id="safe-report-text" maxlength="2500" placeholder="What happened? When, where, and who was involved?"></textarea></label><div class="safe-actions"><button class="btn small" data-action="safe-copy-report">Copy report draft</button><a class="btn outline small" href="tel:11414">Police: 114 14</a></div><p class="tiny">Nothing is automatically submitted. The draft is not stored unless you copy it.</p></div>`;
+    if(topic==='report')panel=`<div class="v11-safe-focus"><h4>Report abuse</h4><p>I cannot file a report or contact anyone for you. You can draft a short account and copy it to a trusted person or an appropriate reporting service.</p><label class="form-field"><span>Notes for your own report</span><textarea rows="4" id="safe-report-text" maxlength="2500" placeholder="What happened? When, where, and who was involved?"></textarea></label><div class="safe-actions"><button class="btn small" data-action="safe-copy-report">Copy report draft</button><a class="btn outline small" href="tel:11414">Police: 114 14</a></div><p class="tiny">Nothing is automatically submitted. The draft is not stored unless you copy it.</p></div>`;
     const primary=`<div class="safe-guide-options v11-safe-actions"><button class="twin-pill" data-action="safe-guide-contacts">Trusted contacts</button><button class="twin-pill" data-action="safe-guide-checkin">Check-in</button><button class="twin-pill" data-action="safe-guide-unsafe">I feel unsafe</button><button class="twin-pill v11-more-trigger" data-action="safe-more" aria-label="More safety choices" aria-expanded="${safeMoreOpen}">⋮</button></div>`;
     const more=safeMoreOpen?`<div class="v11-more-menu safe-more-menu"><button data-action="safe-guide-code">Ask bar staff for help</button><button data-action="safe-guide-report">Report abuse</button><button data-action="safe-attach">Attach file</button><button data-action="safe-guide-planning">Date planning</button><button data-action="safe-guide-contacts">Edit trusted contacts</button></div>`:'';
-    return `<section class="safe-conversation"><div class="chat-head"><div class="twin-avatar">♡</div><div><h3>Be Safe</h3><p>Private planning · not monitored</p></div></div>
-      <div class="safe-chat-thread" aria-live="polite">${conversation.join('')}${panel}<div class="safe-inline-call"><p><strong>Emergency:</strong> 112 · <strong>Police:</strong> 114 14</p><p class="tiny">This demo cannot monitor you or send automatic alerts.</p></div></div>
+    const compact = route==='messages' && selectedInbox==='safe' && inboxOpen;
+    return `<section class="safe-conversation ${compact?'safe-popup-view':''}">${compact?'':`<div class="chat-head"><div class="twin-avatar">♡</div><div><h3>Be Safe</h3></div></div>`}
+      <div class="safe-chat-thread" aria-live="polite">${conversation.join('')}${panel}</div>
       <div class="safe-chat-tools">${primary}${more}</div>
       <form class="safe-compose" id="safe-chat-form"><label for="safe-chat-text" class="sr-only">Ask Be Safe a question</label><textarea id="safe-chat-text" rows="2" maxlength="700" placeholder="Ask a safety question…" required></textarea><button type="submit" class="btn small">Send</button></form></section>`;
   }
-  function renderBeSafe(){app.innerHTML=`<div class="wrap app-page page-enter"><div class="page-head"><div><h2>Be <span class="serif">Safe.</span></h2></div><button class="btn soft small" data-route="messages">Back to messages</button></div>${safeChatMarkup()}</div>`;}
+  function renderBeSafe(){app.innerHTML=`<div class="wrap app-page page-enter safe-standalone">${safeChatMarkup()}</div>`;}
   function safeAnswer(text){
     const q=text.toLowerCase();
     if(/(emergency|attack|assault|danger|threat|following me|stalking|help now|scared|afraid|unsafe|trapped)/.test(q))return {topic:'unsafe',reply:'If you are in immediate danger, call 112 in Sweden, move toward a staffed or public place if possible, and ask someone nearby to help. This chat is not monitored and cannot call for help.'};
     if(/(report abuse|report harassment|report assault|file a report)/.test(q))return {topic:'report',reply:safeGuideAnswers.report};
     if(/(code word|safe word|bartender|bar staff|angel shot|drink spike|spiked)/.test(q))return {topic:'code',reply:'There is no universal safe phrase in bars. Tell a member of staff directly or discreetly that you need help. If you think a drink was tampered with or you feel suddenly unwell, seek urgent medical help and do not leave alone with someone you do not trust.'};
-    if(/(check.?in|remind|missed|hour|timer|notify|alert)/.test(q))return {topic:'checkin',reply:'You can make a check-in plan using the fields above. Tell your trusted contact directly and set a phone alarm. This demo cannot detect a missed check-in or send an automatic alert.'};
+    if(/(check.?in|remind|missed|hour|timer|notify|alert)/.test(q))return {topic:'checkin',reply:'You can make a check-in plan using the fields above. Tell your trusted contact directly and set a phone alarm. I cannot detect a missed check-in or send an automatic alert.'};
     if(/(friend|contact|phone number|share my location|send my plan)/.test(q))return {topic:'contacts',reply:'You can prepare a date plan and choose up to three trusted contacts in the form above. Share it directly with someone you trust. No contact is notified automatically.'};
     if(/(date|meet|venue|transport|home|first time|safety tip|plan)/.test(q))return {topic:'planning',reply:'For an initial meeting, consider a public place, independent transport, a charged phone and a friend who knows your plan. You can leave whenever you feel uncomfortable.'};
     return {topic:'welcome',reply:'I can help with planning a safer date, trusted contacts, check-ins, getting help from venue staff and emergency information. Could you tell me which of those you need? I am a guided information tool, not a live safety professional.'};
@@ -1130,7 +1133,7 @@
       <button class="inbox-thread" data-action="inbox" data-id="twin"><span class="inbox-avatar">✦</span><span class="inbox-thread-copy"><strong>My Twin</strong><small>Get to know yourself</small></span><span class="inbox-chevron">›</span></button>
       <button class="inbox-thread" data-action="inbox" data-id="safe"><span class="inbox-avatar safe">♡</span><span class="inbox-thread-copy"><strong>Be Safe</strong><small>Plans and check-ins</small></span><span class="inbox-chevron">›</span></button></section>`;
     const matches=`<section class="inbox-group" aria-label="Matches"><div class="section-label">MATCHES</div>
-      ${incoming.length?incoming.map(v=>`<button class="inbox-thread" data-action="inbox" data-id="${e(v.id)}"><span class="inbox-avatar match">✧</span><span class="inbox-thread-copy"><strong>${e(vibePerson(v))}</strong><small>Fictional demo conversation</small></span><span class="inbox-chevron">›</span></button>`).join(''):'<p class="inbox-placeholder">Your connections will appear here.</p>'}</section>`;
+      ${incoming.length?incoming.map(v=>`<button class="inbox-thread" data-action="inbox" data-id="${e(v.id)}"><span class="inbox-avatar match">✧</span><span class="inbox-thread-copy"><strong>${e(vibePerson(v))}</strong><small>Example conversation</small></span><span class="inbox-chevron">›</span></button>`).join(''):'<p class="inbox-placeholder">Your connections will appear here.</p>'}</section>`;
     const shortcuts=`<div class="inbox-shortcuts" aria-label="Explore Be-You"><button type="button" data-action="open-studio">Explore Discovery</button><button type="button" data-action="open-privacy">AI &amp; data</button><button type="button" data-route="preferences">Preferences</button><button type="button" data-action="open-questionnaire">Manual questionnaire</button></div>`;
     if(!inboxOpen){
       app.innerHTML=`<div class="wrap app-page page-enter chats-page inbox-home"><header class="inbox-heading"><h2>Messages<span class="serif">.</span></h2></header><div class="inbox-home-card">${pinned}${matches}${shortcuts}</div></div>`;
@@ -1142,7 +1145,7 @@
     } else if(selectedInbox==='safe')content=safeChatMarkup();
     else{
       const history=store.demoMessages[selected.id]||[];
-      content=`<div class="surface chat-shell"><div class="chat-head"><div class="twin-avatar">✧</div><div><h3>${e(vibePerson(selected))}</h3><p>Fictional example · not delivered</p></div></div><div class="chat-thread" id="chat-thread"><div class="bubble">Our twins had an imaginary first conversation. Where should we start? 😄</div>${history.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><form id="demo-message-form" class="compose"><textarea id="demo-message" rows="2" maxlength="2000" placeholder="Write a demo message…"></textarea><button class="btn" type="submit">Send</button></form></div>`;
+      content=`<div class="surface chat-shell"><div class="chat-head"><div class="twin-avatar">✧</div><div><h3>${e(vibePerson(selected))}</h3><p>Example conversation</p></div></div><div class="chat-thread" id="chat-thread"><div class="bubble">Our twins had an imaginary first conversation. Where should we start? 😄</div>${history.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><form id="demo-message-form" class="compose"><textarea id="demo-message" rows="2" maxlength="2000" placeholder="Write a message…"></textarea><button class="btn" type="submit">Send</button></form></div>`;
     }
     const switcher=['twin','safe'].includes(selectedInbox)?`<div class="chat-switch" role="group" aria-label="Switch pinned conversations"><button data-action="chat-switch" data-id="twin" class="${selectedInbox==='twin'?'active':''}" aria-pressed="${selectedInbox==='twin'}">My Twin</button><button data-action="chat-switch" data-id="safe" class="${selectedInbox==='safe'?'active':''}" aria-pressed="${selectedInbox==='safe'}">Be Safe</button></div>`:'';
     app.innerHTML=`<div class="wrap page-enter chats-page chats-conversation immersive-messenger chat-open-${["twin","safe"].includes(selectedInbox)?selectedInbox:"match"}"><div class="chat-screen-header"><button class="chat-back" data-action="chat-close" aria-label="Back to Messages">‹ <span>Messages</span></button>${switcher}</div>${content}</div>`;
@@ -1448,7 +1451,7 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
         store.twinAttractionStage='offer';save();redrawTwin();return;
       }
       await sendGuidedMessage(msg,'chat');
-    }if(ev.target.id==='demo-message-form'){ev.preventDefault();const input=document.getElementById('demo-message');const text=normalize(input?.value);if(!text)return;if(selectedInbox==='twin'){setRoute('twin');return}const arr=store.demoMessages[selectedInbox]||[];arr.push({mine:true,text:first(text,2000)});arr.push({mine:false,text:'Thanks for your message. This conversation is only an interaction preview.'});store.demoMessages[selectedInbox]=arr;save();renderMessages()}});
+    }if(ev.target.id==='demo-message-form'){ev.preventDefault();const input=document.getElementById('demo-message');const text=normalize(input?.value);if(!text)return;if(selectedInbox==='twin'){setRoute('twin');return}const arr=store.demoMessages[selectedInbox]||[];arr.push({mine:true,text:first(text,2000)});arr.push({mine:false,text:'Thanks for your message. This conversation is only a preview.'});store.demoMessages[selectedInbox]=arr;save();renderMessages()}});
   document.addEventListener('keydown',ev=>{
     if(document.querySelector('.heritage-intro') && ['ArrowLeft','ArrowRight'].includes(ev.key) && !ev.target.closest('input,textarea,button')){ev.preventDefault();const next=introIndex+(ev.key==='ArrowRight'?1:-1);if(next>=0&&next<originalSlides.length){introIndex=next;renderIntro();}return;}
     if(studioReviewOpen&&['ArrowLeft','ArrowRight'].includes(ev.key)&&!ev.target.closest('textarea,input,button')){ev.preventDefault();judgeStudio(ev.key==='ArrowRight'?'yes':'no');return;}
