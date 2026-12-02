@@ -2339,3 +2339,230 @@ body:has(.studio-v9) .site-footer {display:none!important;}
 /* v13 final mobile fit tweaks */
 .board-vibe-images{height:35%}
 @media (max-width:760px){.board-vibe-images{height:35%}.board-date-drop{padding:5px;gap:3px}.drop-turn{font-size:.625rem;line-height:1.13;padding:3px 4px}.board-date-drop.drop-two{top:35%}}
+
+/* v14 refinements for mobile demo */
+.heritage-intro{width:min(920px,100%)!important}
+.heritage-intro .modal-footer{justify-content:center}
+.heritage-slide-layout{position:relative}
+.heritage-slide-layout .intro-tap-zone{position:absolute;top:0;bottom:0;width:18%;z-index:1}
+.heritage-slide-layout .intro-tap-zone.left{left:0}
+.heritage-slide-layout .intro-tap-zone.right{right:0}
+.heritage-intro .intro-progress{display:flex;justify-content:center;align-items:center;width:100%}
+.heritage-intro .intro-clickable-dots{justify-content:center}
+.heritage-intro .intro-arrows{display:none!important}
+.heritage-intro .slide-visual{min-height:360px}
+@media (max-width:760px){
+  .heritage-intro{width:min(100%,800px)!important}
+  .heritage-intro .slide-visual{min-height:390px}
+  .heritage-intro .heritage-slide-copy{max-width:100%}
+}
+.board-turn strong{font-size:inherit}
+.board-attraction-row-wide{align-items:center;gap:10px}
+.board-calib-stack{display:flex;flex-direction:column;gap:6px;min-width:0;flex:0 0 40%}
+.board-calib-stack .board-calib-photo{width:100%;max-width:none;min-width:0;height:112px}
+.board-calib-mini{display:flex;flex-wrap:wrap;gap:4px}
+.board-calib-mini span{font-size:.58rem;background:#fff;border:1px solid #e6d9cd;border-radius:12px;padding:3px 6px}
+.board-drop-bubbles .drop-note{font-size:.58rem;color:#806656;padding:1px 2px 0}
+.board-date-drop.selected{border-color:#b9755f;box-shadow:0 6px 16px #8d654422;background:#fffaf6}
+.board-drop-bubbles .drop-turn{border-radius:10px 10px 10px 4px;background:#f3ebe4}
+.board-drop-bubbles .drop-turn.alt{border-radius:10px 10px 4px 10px;background:#e2ecdf}
+.board-drop-bubbles .drop-turn.muted{background:#f7f1eb;color:#776256}
+.board-mini-profile blockquote{quotes:none}
+.board-twin-quote{background:#fffdf9}
+.board-mini-phone .board-phone-end{display:none}
+.board-mini-phone .board-phone-hint{font-size:.56rem}
+.board-phone-messages{justify-content:flex-start}
+.board-chat-pair{align-items:stretch}
+.studio-main-cta,.chemistry-cta .studio-main-cta{background:#c55335!important;border-color:#c55335!important;color:#fff!important}
+.studio-main-cta:hover{background:#ae452a!important}
+#modal-root .studio-review-dialog-clean .studio-review-dialog-head{padding-bottom:10px}
+#modal-root .studio-review-dialog-clean .studio-review-dialog-head .eyebrow,
+#modal-root .studio-review-dialog-clean .studio-review-dialog-foot{display:none!important}
+#modal-root .studio-review-dialog-clean .studio-check{margin-top:8px}
+#modal-root .studio-review-dialog-clean .studio-turn span{opacity:.75}
+#modal-root .studio-review-dialog-clean .studio-review-scroll{padding-bottom:18px}
+.preferences-v11 .pref-block{min-height:0}
+
+/* v15 · Focused attraction mode, readable intro examples, coherent Discovery action */
+.chats-conversation .twin-main-shell:has(.twin-focus-thread),
+.twin-main-shell:has(.twin-focus-thread){width:100%;height:min(790px,calc(100dvh - 182px));max-width:none}
+.twin-main-thread.twin-focus-thread{padding:0!important;display:block;min-height:0;overflow-y:auto;overflow-x:hidden;background:#fffaf6}
+.twin-main-footer.focus-hidden-footer{display:none!important}
+.twin-calibration-focus{width:100%;max-width:960px;margin:0 auto;padding:10px clamp(12px,3vw,24px) 15px;box-sizing:border-box}
+.twin-calibration-focus .focus-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;color:#8e4e3e;font-weight:760;font-size:1rem}
+.twin-calibration-focus .focus-heading button{width:32px;height:32px;display:grid;place-items:center;cursor:pointer;border:1px solid #e8d8ca;border-radius:50%;background:white;color:#776b61;font-size:1.55rem;line-height:1}
+.twin-calibration-focus .simple-attraction{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:'header header' 'progress progress' 'photo info' 'actions actions';gap:9px 16px;width:100%;max-width:900px;margin:0 auto;padding:0!important;background:transparent!important;border:none!important;box-shadow:none!important}
+.twin-calibration-focus .calibration-compact-head{grid-area:header;display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0}
+.twin-calibration-focus .calibration-compact-head strong{font-size:1.05rem;color:#282622}
+.twin-calibration-focus .calibration-compact-head span{font-size:.77rem;color:#897568}
+.twin-calibration-focus .small-progress{grid-area:progress;height:4px}
+.twin-calibration-focus .simple-attraction .visual-swipe-card{grid-area:photo;max-width:360px!important;max-height:420px!important;min-height:0!important;height:clamp(200px,43dvh,420px)!important;width:100%!important;aspect-ratio:auto!important;margin:0 auto;order:unset!important;border-radius:18px;box-shadow:0 12px 30px #493b2821}
+.twin-calibration-focus .simple-attraction .synthetic-label{font-size:.68rem}
+.twin-calibration-focus .simple-attraction .photo-feedback{grid-area:info;align-self:start;display:flex;flex-direction:column;gap:8px;padding:4px 0!important;margin:0;background:transparent!important;border:0!important;box-shadow:none!important;order:unset!important}
+.twin-calibration-focus .photo-feedback-head{display:block}
+.twin-calibration-focus .photo-feedback-head strong{font-size:1rem}
+.twin-calibration-focus .photo-feedback-tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0!important}
+.twin-calibration-focus .photo-tag{font-size:.75rem;padding:7px 9px;border-radius:999px}
+.twin-calibration-focus input[data-photo-note]{width:100%;border:1px solid #dfd4c9;border-radius:11px;background:#fff;padding:11px;box-sizing:border-box}
+.twin-calibration-focus .simple-attraction .visual-swipe-actions{grid-area:actions;order:unset!important;display:flex;justify-content:center;gap:25px;padding:2px 0;margin:0}
+.twin-calibration-focus .calibration-finished{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:56px 10px}
+.twin-calibration-focus .calibration-finished h3{margin:0}
+/* The intro is a mini app storyboard, not a document to scroll inside each image. */
+.intro-board.board-twin-v15{gap:4px;padding:8px 9px}
+.board-twin-v15 .board-turn{font-size:.69rem;line-height:1.2;padding:5px 7px;gap:2px}
+.board-twin-v15 .board-turn b{font-size:.60rem}
+.board-selected-action{align-self:flex-end;background:#f8e9dc;border:1px solid #eedacf;border-radius:99px;color:#9d4c3a;font-size:.57rem;line-height:1.1;font-weight:780;padding:3px 7px}
+.board-twin-v15 .board-attraction-row{flex:1 1 86px;min-height:75px;max-height:125px;gap:8px;margin-top:1px}
+.board-twin-v15 .board-calib-stack{flex:0 0 42%;min-width:0}
+.board-twin-v15 .board-calib-stack .board-calib-photo{height:100%!important;max-height:118px!important;min-height:72px!important}
+.board-twin-v15 .board-attraction-detail{gap:3px}
+.board-twin-v15 .board-attraction-detail p{font-size:.68rem}
+.board-twin-v15 .board-attraction-detail small{font-size:.60rem}
+.board-dates-v15 .board-drop-field{position:relative;overflow:hidden;flex:1;min-height:0}
+.board-dates-v15 .board-date-drop{position:absolute;width:62%;max-width:none;min-height:0;padding:6px 7px;gap:3px;box-shadow:0 4px 12px #503c2f15;border:1px solid #ddc6b7;border-radius:17px 17px 18px 5px}
+.board-dates-v15 .board-date-drop.drop-one{top:0;left:0;bottom:auto}
+.board-dates-v15 .board-date-drop.drop-two{top:33%;right:0;left:auto;bottom:auto}
+.board-dates-v15 .board-date-drop.drop-three{top:auto;bottom:0;left:1%;right:auto}
+.board-dates-v15 .drop-label{font-size:.59rem;line-height:1.1}
+.board-dates-v15 .drop-turn{font-size:.6rem;line-height:1.15;padding:3px 5px;border-radius:8px 8px 8px 3px}
+.board-dates-v15 .drop-turn.alt{border-radius:8px 8px 3px 8px}
+.board-dates-v15 .drop-turn b{font-size:.53rem;margin-bottom:1px}
+.board-dates-v15 .drop-note{font-size:.53rem;line-height:1.1}
+/* Same yellow-to-blue affordance as the Explore Discovery quick action. */
+.studio-main-cta,.chemistry-cta .studio-main-cta{color:#1f61b7!important;border:1.5px solid #efc74b!important;background:linear-gradient(115deg,#fff1ad,#e6effc)!important;font-weight:780!important;box-shadow:0 4px 14px #b19d6033}
+.studio-main-cta:hover,.chemistry-cta .studio-main-cta:hover{background:linear-gradient(115deg,#ffe47f,#cfddf6)!important}
+/* Keep taps at the sides, not over the core picture or text. */
+.heritage-slide-layout .intro-tap-zone{width:13%;cursor:pointer;z-index:2}
+.heritage-intro .intro-progress .intro-arrows{display:none!important}
+@media (max-width:760px){
+ .twin-main-shell:has(.twin-focus-thread),.chats-conversation .twin-main-shell:has(.twin-focus-thread){height:calc(100dvh - 170px)!important;min-height:500px!important}
+ .twin-calibration-focus{padding:8px 12px 15px}
+ .twin-calibration-focus .simple-attraction{display:flex;flex-direction:column;gap:5px;max-width:550px}
+ .twin-calibration-focus .calibration-compact-head{display:flex;align-items:center;gap:6px;padding:0}
+ .twin-calibration-focus .calibration-compact-head strong{font-size:.97rem}
+ .twin-calibration-focus .calibration-compact-head span{font-size:.69rem}
+ .twin-calibration-focus .small-progress{width:100%}
+ .twin-calibration-focus .simple-attraction .visual-swipe-card{height:clamp(185px,29dvh,265px)!important;max-width:270px!important;min-height:0!important;max-height:265px!important;order:0!important;flex:none}
+ .twin-calibration-focus .photo-feedback{align-self:stretch!important;gap:2px!important;padding:2px 0!important;order:1!important}
+ .twin-calibration-focus .photo-feedback-head{margin:0}
+ .twin-calibration-focus .photo-feedback-tags{gap:4px;margin:3px 0 5px!important}
+ .twin-calibration-focus .photo-tag{font-size:.68rem;padding:5px 7px}
+ .twin-calibration-focus input[data-photo-note]{padding:7px 10px;font-size:.78rem}
+ .twin-calibration-focus .simple-attraction .visual-swipe-actions{order:2!important;margin:1px 0 0;gap:18px}
+ .twin-calibration-focus .swipe-circle{width:46px;height:46px;min-width:46px;font-size:1.08rem}
+ .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{height:clamp(300px,42dvh,372px)!important;max-height:clamp(300px,42dvh,372px)!important;flex:0 0 clamp(300px,42dvh,372px)!important}
+ .heritage-slide-layout .intro-tap-zone{width:10%}
+}
+@media(max-width:390px){
+ .heritage-intro .intro-compact-step .slide-visual.intro-storyboard{height:clamp(285px,42dvh,340px)!important;max-height:clamp(285px,42dvh,340px)!important;flex-basis:clamp(285px,42dvh,340px)!important}
+ .twin-calibration-focus .simple-attraction .visual-swipe-card{height:clamp(172px,27dvh,230px)!important;max-height:230px!important}
+ .board-twin-v15 .board-attraction-row{max-height:112px}
+}
+@media(prefers-reduced-motion:reduce){.board-dates-v15 .board-date-drop{animation:none}}
+
+
+/* Be-You v16: opened conversations occupy the available viewport (Twin, Be Safe, matches).
+   Chat list remains centered; only an opened chat is edge-to-edge on mobile. */
+.chats-conversation.wrap {
+  width: min(calc(100vw - 42px), 1320px) !important;
+  max-width: 1320px !important;
+  min-width: 0 !important;
+  margin-inline: auto !important;
+  box-sizing: border-box !important;
+}
+.chats-conversation .twin-full-page,
+.chats-conversation .twin-main-shell,
+.chats-conversation .safe-conversation,
+.chats-conversation .chat-shell {
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+.chats-conversation .twin-main-shell,
+.chats-conversation .safe-conversation,
+.chats-conversation .chat-shell {
+  height: min(810px, calc(100dvh - 200px));
+  min-height: 465px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.chats-conversation .safe-chat-thread,
+.chats-conversation .chat-thread,
+.chats-conversation .twin-main-thread {
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1 1 auto;
+  max-height: none !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+.chats-conversation .safe-chat-tools,
+.chats-conversation .safe-compose,
+.chats-conversation .safe-support-footer,
+.chats-conversation .twin-main-footer,
+.chats-conversation .compose {
+  width: 100%;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+.chats-conversation .twin-turn,
+.chats-conversation .safe-chat-thread .bubble,
+.chats-conversation .chat-thread .bubble {
+  max-width: min(78%, 740px);
+  overflow-wrap: anywhere;
+}
+.chats-conversation .safe-chat-thread .v11-safe-focus {
+  width: min(100%, 760px);
+  max-width: 760px;
+  box-sizing: border-box;
+}
+.chats-conversation .chat-screen-header {
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  .chats-conversation.wrap {
+    width: 100% !important;
+    max-width: none !important;
+    padding: 4px 0 0 !important;
+    margin: 0 !important;
+  }
+  .chats-conversation .chat-screen-header {
+    padding-inline: 12px !important;
+    margin-inline: 0 !important;
+  }
+  .chats-conversation .twin-main-shell,
+  .chats-conversation .safe-conversation,
+  .chats-conversation .chat-shell {
+    width: 100% !important;
+    height: calc(100dvh - 198px) !important;
+    min-height: 335px !important;
+    border-radius: 0 !important;
+    border-left: none !important;
+    border-right: none !important;
+    box-shadow: none !important;
+  }
+  .chats-conversation .safe-chat-thread { padding: 12px 14px; }
+  .chats-conversation .chat-thread { padding: 14px; }
+  .chats-conversation .twin-turn,
+  .chats-conversation .safe-chat-thread .bubble,
+  .chats-conversation .chat-thread .bubble { max-width: 90%; }
+  .chats-conversation .safe-chat-tools .v11-safe-actions {
+    display: flex; flex-wrap: wrap; gap: 6px;
+  }
+  .chats-conversation .safe-compose,
+  .chats-conversation .compose { padding: 10px 12px; }
+  .chats-conversation .safe-support-footer { padding: 7px 12px; }
+  .chats-conversation .safe-support-footer .tiny { margin-top: 3px; font-size: .68rem; }
+}
+@media (min-width: 761px) {
+  .chats-conversation .twin-main-shell {
+    height: min(800px,calc(100dvh - 185px)) !important;
+  }
+}
