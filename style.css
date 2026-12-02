@@ -2566,3 +2566,131 @@ body:has(.studio-v9) .site-footer {display:none!important;}
     height: min(800px,calc(100dvh - 185px)) !important;
   }
 }
+
+
+/* v17 — Real full-screen chat on desktop and phone, replacing site chrome in an open conversation */
+body:has(.immersive-messenger) {overflow:hidden!important}
+body:has(.immersive-messenger) #topbar,
+body:has(.immersive-messenger) .topbar,
+body:has(.immersive-messenger) .site-footer {display:none!important}
+#app:has(.immersive-messenger){height:100dvh!important;max-height:100dvh!important;overflow:hidden!important}
+#app .immersive-messenger.wrap {
+ position:fixed!important;inset:0!important;z-index:800!important;
+ margin:0!important;width:100vw!important;max-width:none!important;
+ height:100dvh!important;min-height:0!important;
+ padding:0!important;box-sizing:border-box!important;
+ background:#fffaf6!important;display:flex!important;flex-direction:column!important;
+}
+.immersive-messenger .chat-screen-header {
+ flex:0 0 auto!important;min-height:55px!important;
+ padding:8px clamp(12px,3vw,34px)!important;margin:0!important;
+ background:#fffaf6!important;border-bottom:1px solid #e8dfd7!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+}
+.immersive-messenger .twin-full-page,
+.immersive-messenger .safe-conversation,
+.immersive-messenger .chat-shell {flex:1 1 auto!important;min-height:0!important;max-height:none!important;height:auto!important;overflow:hidden!important}
+.immersive-messenger .twin-full-page{padding:0!important;margin:0!important;width:100%!important;max-width:none!important;display:flex!important;flex-direction:column!important}
+.immersive-messenger .twin-main-shell,
+.immersive-messenger .safe-conversation,
+.immersive-messenger .chat-shell {
+ flex:1 1 auto!important;min-height:0!important;max-height:none!important;
+ height:100%!important;width:100%!important;
+ max-width:none!important;margin:0!important;border:none!important;border-radius:0!important;box-shadow:none!important;
+ display:flex!important;flex-direction:column!important;overflow:hidden!important;
+}
+.immersive-messenger .twin-main-header,
+.immersive-messenger .safe-chat-tools,
+.immersive-messenger .chat-head {flex:0 0 auto!important}
+.immersive-messenger .twin-main-thread,
+.immersive-messenger .safe-chat-thread,
+.immersive-messenger .chat-thread {min-height:0!important;flex:1 1 auto!important;max-height:none!important;overflow-y:auto!important;overflow-x:hidden!important}
+.immersive-messenger .twin-main-footer,
+.immersive-messenger .safe-compose,
+.immersive-messenger .compose {flex:0 0 auto!important;margin:0!important}
+.immersive-messenger .twin-turn,
+.immersive-messenger .chat-thread .bubble,
+.immersive-messenger .safe-chat-thread .bubble{max-width:min(76%,740px)!important}
+.immersive-messenger .twin-main-thread:not(.twin-focus-thread){padding-inline:clamp(16px,5vw,110px)!important}
+/* Full-frame attraction: photo, selected features and buttons remain within one usable view */
+.immersive-messenger .twin-main-thread.twin-focus-thread{padding:0!important;background:#fffaf6!important}
+.immersive-messenger .twin-calibration-focus{height:100%;width:min(100%,1080px)!important;max-width:none!important;display:flex!important;flex-direction:column!important;justify-content:center!important;overflow-y:auto!important;padding:14px 18px 22px!important}
+.immersive-messenger .twin-calibration-focus .simple-attraction{max-width:950px!important}
+@media (max-width:760px){
+ .immersive-messenger .chat-screen-header{min-height:52px!important}
+ .immersive-messenger .twin-main-thread:not(.twin-focus-thread){padding-inline:16px!important}
+ .immersive-messenger .twin-main-footer{padding-bottom:max(8px,env(safe-area-inset-bottom))!important}
+ .immersive-messenger .twin-calibration-focus{justify-content:flex-start!important;padding:9px 14px 14px!important}
+ .immersive-messenger .twin-calibration-focus .simple-attraction .visual-swipe-card{height:clamp(168px,30dvh,310px)!important;max-height:310px!important;width:100%!important;max-width:400px!important}
+ .immersive-messenger .twin-calibration-focus .visual-swipe-actions{padding-bottom:10px!important}
+ .immersive-messenger .twin-calibration-focus .photo-feedback-tags{gap:5px!important}
+}
+/* Intro #1: strict content flow, no image/text overlap */
+.heritage-intro .intro-storyboard .board-twin-v17{display:grid!important;grid-template-rows:auto auto auto auto auto minmax(0,1fr)!important;align-content:stretch!important;gap:4px!important;padding:8px!important;overflow:hidden!important}
+.board-twin-v17 .board-caption{margin:0!important}
+.board-twin-v17 .board-turn{position:static!important;align-self:unset!important;flex:none!important;margin:0!important;width:100%!important;min-height:0!important;padding:4px 7px!important;font-size:clamp(.57rem,1.65vw,.69rem)!important;line-height:1.13!important;display:flex!important;flex-direction:column!important;gap:2px!important}
+.board-twin-v17 .board-turn b{font-size:.58rem!important;line-height:1!important}
+.board-twin-v17 .board-selected-action{align-self:start!important;justify-self:start!important;position:static!important;font-size:.57rem!important;line-height:1!important;padding:3px 6px!important}
+.board-twin-v17 .board-attraction-row{position:relative!important;display:grid!important;grid-template-columns:42% 1fr!important;gap:8px!important;min-height:0!important;max-height:none!important;flex:none!important;margin:0!important;overflow:hidden!important;padding:4px!important}
+.board-twin-v17 .board-calib-photo{height:100%!important;min-height:0!important;max-height:none!important;width:100%!important;max-width:none!important;min-width:0!important;position:relative!important}
+.board-twin-v17 .board-calib-photo img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center 30%!important;display:block!important}
+.board-twin-v17 .board-attraction-detail{min-width:0!important;justify-content:center!important;gap:3px!important;overflow:hidden!important}
+.board-twin-v17 .board-attraction-detail b{font-size:.66rem!important;line-height:1.1!important}
+.board-twin-v17 .board-attraction-detail p{font-size:.62rem!important;line-height:1.1!important}
+.board-twin-v17 .board-calib-mini{display:flex!important;flex-wrap:wrap!important;gap:3px!important}
+.board-twin-v17 .board-calib-mini span{padding:2px 4px!important;font-size:.57rem!important}
+/* Intro #2: multiple complete alternating conversation droplets like Discovery */
+.board-dates-v17 .board-drop-field{position:relative!important;overflow:hidden!important;min-height:0!important;flex:1 1 auto!important}
+.board-dates-v17 .board-date-drop{position:absolute!important;width:58%!important;max-width:none!important;min-height:0!important;display:flex!important;flex-direction:column!important;gap:4px!important;padding:7px!important;background:#fffcf8!important;border:1px solid #d5bdab!important;border-radius:22px 22px 22px 5px!important;box-shadow:0 6px 12px #503c2f15!important;transform:none!important}
+.board-dates-v17 .board-date-drop.drop-one{top:0!important;left:1%!important;right:auto!important;bottom:auto!important;z-index:1}
+.board-dates-v17 .board-date-drop.drop-two{top:29%!important;right:1%!important;left:auto!important;bottom:auto!important;z-index:2}
+.board-dates-v17 .board-date-drop.drop-three{bottom:0!important;left:1%!important;top:auto!important;right:auto!important;z-index:3}
+.board-dates-v17 .drop-label{font-size:.6rem!important;line-height:1!important}
+.board-dates-v17 .drop-turn{font-size:.60rem!important;line-height:1.1!important;display:flex!important;flex-direction:column!important;padding:5px!important;min-height:0!important;gap:2px!important;border-radius:10px 10px 10px 3px!important;background:#f0e9e3!important}
+.board-dates-v17 .drop-turn.alt{background:#dce7ef!important;border-radius:10px 10px 3px 10px!important;align-self:flex-end!important}
+.board-dates-v17 .drop-turn b{font-size:.53rem!important;line-height:1!important}
+.board-dates-v17 .drop-match{font-size:.54rem!important;color:#956c48!important}
+.board-dates-v17 .board-dates-footnote{font-size:.61rem!important;line-height:1.15!important;color:#7a6355!important;flex:0 0 auto!important;margin:0!important}
+/* Intro #4: full sample messages, no extra labels at bottom */
+.board-chats-v17 .board-phone-messages{justify-content:space-between!important;gap:3px!important;padding:4px!important}
+.board-chats-v17 .board-phone-msg{font-size:.56rem!important;line-height:1.14!important;padding:3px 5px!important;max-width:100%!important}
+.board-chats-v17 .board-phone-msg b{font-size:.52rem!important;line-height:1!important;margin-bottom:1px!important}
+.board-chats-v17 .board-phone-hint{font-size:.50rem!important;padding:2px 4px!important}
+@media(max-width:390px){
+ .board-twin-v17 .board-turn{font-size:.57rem!important}
+ .board-chats-v17 .board-phone-msg{font-size:.53rem!important}
+}
+@media(prefers-reduced-motion:reduce){.board-dates-v17 .board-date-drop{animation:none!important}}
+
+/* v17 final: non-overlapping three bubble drop rows */
+.board-dates-v17 .board-drop-field{
+ display:grid!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ gap:6px!important;padding:0 3px!important;align-content:stretch!important;
+}
+.board-dates-v17 .board-date-drop{
+ position:relative!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+ align-self:stretch!important;width:85%!important;height:100%!important;
+ min-height:0!important;overflow:hidden!important;
+ animation:dropBobV17 8s ease-in-out infinite alternate!important;
+ gap:3px!important;padding:5px 8px!important;
+}
+.board-dates-v17 .board-date-drop.drop-one,
+.board-dates-v17 .board-date-drop.drop-three{justify-self:start!important}
+.board-dates-v17 .board-date-drop.drop-two{justify-self:end!important;animation-delay:-3s!important}
+.board-dates-v17 .drop-turn{font-size:.61rem!important;line-height:1.04!important;padding:3px 6px!important}
+.board-dates-v17 .drop-turn b{font-size:.52rem!important;line-height:1!important}
+.board-dates-v17 .board-date-drop:after{
+ content:'';position:absolute;bottom:-3px;left:11px;width:10px;height:10px;
+ background:#fffcf8;border-left:1px solid #d5bdab;border-bottom:1px solid #d5bdab;
+ transform:rotate(-35deg);border-bottom-left-radius:5px;
+}
+.board-dates-v17 .board-date-drop.drop-two:after{left:auto;right:11px;transform:rotate(-45deg)}
+@keyframes dropBobV17{from{transform:translateY(-1px)}to{transform:translateY(2px)}}
+@media (prefers-reduced-motion:reduce){.board-dates-v17 .board-date-drop{animation:none!important}}
+/* Ensure original absolute offset rules cannot shift rows into one another. */
+.board-dates-v17 .board-drop-field .board-date-drop.drop-one,
+.board-dates-v17 .board-drop-field .board-date-drop.drop-two,
+.board-dates-v17 .board-drop-field .board-date-drop.drop-three {
+ position:relative!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+ min-height:0!important;min-width:0!important;
+}

@@ -143,46 +143,52 @@
   // The four storyboard illustrations are deliberately self-contained, including at
   // 360px phone widths: no clipped subscroll, no stacked mobile substitutes.
   function originalSlideVisual(i){
-    if(i===1)return `<div class="intro-board board-twin board-twin-v15">
+    if(i===1)return `<div class="intro-board board-twin board-twin-v17">
       <div class="board-caption">MAJA, 28 · MY TWIN</div>
-      <div class="board-turn from-human"><b>Maja</b><span>I’m an art teacher. I like curious people with an eye for nice things.</span></div>
+      <div class="board-turn from-human"><b>Maja</b><span>I’m an art teacher. I like curious people who have an eye for nice things.</span></div>
       <div class="board-selected-action">♡ Attraction selected</div>
       <div class="board-turn from-twin"><b>My Twin</b><span>What usually catches your eye?</span></div>
-      <div class="board-turn from-human"><b>Maja</b><span>A nice figure, warm eyes, a bit of character, maybe tattoos.</span></div>
-      <div class="board-attraction-row board-attraction-row-wide">
-        <div class="board-calib-stack">
-          <div class="board-calib-photo"><img src="assets/people/portrait-12.webp" alt="Fictional attraction example"><span>× &nbsp; ♥</span></div>
-        </div>
-        <div class="board-attraction-detail"><b>Type check</b><p>Swipe a few examples.</p><div class="board-calib-mini"><span>Eyes</span><span>Smile</span><span>Style</span></div><small>No public photo profile.</small></div>
+      <div class="board-turn from-human"><b>Maja</b><span>A nice figure, warm eyes, some character. Maybe tattoos.</span></div>
+      <div class="board-attraction-row">
+        <div class="board-calib-photo"><img src="assets/people/portrait-12.webp" alt="Illustrative appearance preference photo"><span>× &nbsp; ♥</span></div>
+        <div class="board-attraction-detail"><b>Explore your type</b><p>Swipe a few examples.</p><div class="board-calib-mini"><span>Eyes</span><span>Smile</span><span>Style</span></div></div>
       </div>
     </div>`;
-    if(i===2)return `<div class="intro-board board-dates board-dates-v15">
-      <div class="board-caption">VIRTUAL DATES · DIFFERENT PEOPLE, DIFFERENT CHEMISTRY</div>
-      <div class="board-drop-field board-drop-bubbles" aria-label="Three different fictional Twin conversations">
-        <div class="board-date-drop drop-one"><span class="drop-label">Robin · ideas</span><div class="drop-turn"><b>Maja’s Twin</b>First date: a museum?</div><div class="drop-turn alt"><b>Robin’s Twin</b>Sure, then tell me what you hated.</div><div class="drop-note">Thoughtful · less attraction</div></div>
-        <div class="board-date-drop drop-two"><span class="drop-label">Noa · adventure</span><div class="drop-turn"><b>Noa’s Twin</b>Hike before breakfast?</div><div class="drop-turn alt"><b>Maja’s Twin</b>Only after coffee!</div><div class="drop-note">Fun · different pace</div></div>
-        <div class="board-date-drop drop-three selected"><span class="drop-label">Alex · music</span><div class="drop-turn"><b>Maja’s Twin</b>Jazz in another city?</div><div class="drop-turn alt"><b>Alex’s Twin</b>We could miss the last train.</div><div class="drop-note">Shared spark · attraction checked</div></div>
+    if(i===2)return `<div class="intro-board board-dates board-dates-v17">
+      <div class="board-caption">DIFFERENT CONVERSATIONS · DIFFERENT CONNECTIONS</div>
+      <div class="board-drop-field board-drop-bubbles" aria-label="Three example Twin-to-Twin dialogues">
+        <div class="board-date-drop drop-one"><span class="drop-label">VIRTUAL DATE · ROBIN</span>
+          <div class="drop-turn"><b>Robin’s Twin</b>First date: a museum?</div><div class="drop-turn alt"><b>Maja’s Twin</b>Only if we disagree about the art.</div>
+        </div>
+        <div class="board-date-drop drop-two"><span class="drop-label">VIRTUAL DATE · NOA</span>
+          <div class="drop-turn"><b>Noa’s Twin</b>Hike before breakfast?</div><div class="drop-turn alt"><b>Maja’s Twin</b>Sorry, you’re not my type.</div>
+        </div>
+        <div class="board-date-drop drop-three selected"><span class="drop-label">VIRTUAL DATE · ALEX</span>
+          <div class="drop-turn"><b>Alex’s Twin</b>Jazz in another city?</div><div class="drop-turn alt"><b>Maja’s Twin</b>Yes. We might miss the last train.</div>
+          <span class="drop-match">Attraction checked · promising</span>
+        </div>
       </div>
+
     </div>`;
     if(i===3)return `<div class="intro-board board-vibes">
       <div class="board-caption">THREE DIFFERENT CONNECTIONS</div>
       <div class="board-mini-profiles">
         <article class="board-mini-profile">
-          <div class="board-vibe-images"><img src="assets/vibes/human/wonder-library.webp" alt="Library photograph"><img src="assets/vibes/human/wonder-landscape-kiara.webp" alt="Handmade watercolor landscape"></div>
+          <div class="board-vibe-images"><img src="assets/vibes/human/wonder-aurora.webp" alt="Aurora under a quiet night sky"><img src="assets/vibes/human/wonder-library.webp" alt="Library photograph"></div>
           <b>Between the words</b><span class="board-mood">Deep · mysterious</span>
           <p>Late library talks</p><blockquote>I like the quiet bits.</blockquote>
           <span class="board-track">♫ Sanctuary</span>
           <div class="board-twin-quote">Twin Date: Let’s keep talking.</div>
         </article>
         <article class="board-mini-profile">
-          <div class="board-vibe-images"><img src="assets/vibes/human/warm-twilight-walk.webp" alt="Twilight photograph"><img src="assets/vibes/human/play-red-branches.webp" alt="Human-made artwork"></div>
+          <div class="board-vibe-images"><img src="assets/vibes/human/warm-twilight-walk.webp" alt="Moody twilight photograph"><img src="assets/vibes/human/warm-orange-flower.webp" alt="Vivid orange flower photograph"></div>
           <b>The night that never ended</b><span class="board-mood">Passionate · electric</span>
           <p>Jazz after dinner</p><blockquote>Just one more song.</blockquote>
           <span class="board-track">♫ Distances</span>
           <div class="board-twin-quote">Twin Date: Last train? What train?</div>
         </article>
         <article class="board-mini-profile">
-          <div class="board-vibe-images"><img src="assets/vibes/human/wonder-mountain-sunset.webp" alt="Mountain photograph"><img src="assets/vibes/human/wonder-sailboat-kiara.webp" alt="Sailboat watercolor"></div>
+          <div class="board-vibe-images"><img src="assets/vibes/human/wonder-mountain-hike.webp" alt="Mountain adventure photograph"><img src="assets/vibes/human/wonder-mountain-sunset.webp" alt="Golden mountain sunset photograph"></div>
           <b>Take the wrong turn</b><span class="board-mood">Spontaneous · playful</span>
           <p>Unplanned train trip</p><blockquote>Which way now?</blockquote>
           <span class="board-track">♫ Spaces Between</span>
@@ -190,24 +196,25 @@
         </article>
       </div>
     </div>`;
-    if(i===4)return `<div class="intro-board board-chats">
-      <div class="board-caption">TWO CONVERSATIONS · ONE REAL-WORLD PLAN</div>
+    if(i===4)return `<div class="intro-board board-chats board-chats-v17">
+      <div class="board-caption">CHAT, PLAN A DATE, STAY SAFE</div>
       <div class="board-chat-pair">
         <div class="board-mini-phone"><div class="board-phone-top"><span class="board-phone-dot"></span><b>Alex &amp; Maja</b></div>
           <div class="board-phone-messages">
-            <div class="board-phone-msg"><b>Alex</b>A train trip just for jazz?</div>
-            <div class="board-phone-msg sent"><b>Maja</b>Yep. Missed the last train 😅</div>
+            <div class="board-phone-msg"><b>Alex</b>Jazz next week?</div>
+            <div class="board-phone-msg sent"><b>Maja</b>If the music is good.</div>
             <div class="board-phone-hint">✦ Photos unlocked</div>
-            <div class="board-phone-msg private"><b>My Twin · private</b>You both like Italian food. Monday at 19:00?</div>
-            
+            <div class="board-phone-msg private"><b>My Twin · private</b>You both like Italian food. How about Monday at 19:00?</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Italian on Monday?</div>
+            <div class="board-phone-msg"><b>Alex</b>Perfect. Let’s do it!</div>
           </div>
         </div>
         <div class="board-mini-phone safe"><div class="board-phone-top"><span class="board-phone-dot"></span><b>Be Safe</b></div>
           <div class="board-phone-messages">
-            <div class="board-phone-msg sent"><b>Maja</b>I’m meeting Alex on Monday at 19:00.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Dinner with Alex, Monday 19:00.</div>
             <div class="board-phone-msg sent"><b>Maja</b>Can my trusted contact check on me at 23:00?</div>
-            <div class="board-phone-msg"><b>Be Safe</b>Choose a contact and prepare a check-in message.</div>
-            
+            <div class="board-phone-msg"><b>Be Safe</b>Choose a contact to prepare your check-in.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Great. I’ll send it.</div>
           </div>
         </div>
       </div>
@@ -1132,7 +1139,7 @@
       content=`<div class="surface chat-shell"><div class="chat-head"><div class="twin-avatar">✧</div><div><h3>${e(vibePerson(selected))}</h3><p>Fictional example · not delivered</p></div></div><div class="chat-thread" id="chat-thread"><div class="bubble">Our twins had an imaginary first conversation. Where should we start? 😄</div>${history.map(m=>`<div class="bubble ${m.mine?'mine':''}">${e(m.text)}</div>`).join('')}</div><form id="demo-message-form" class="compose"><textarea id="demo-message" rows="2" maxlength="2000" placeholder="Write a demo message…"></textarea><button class="btn" type="submit">Send</button></form></div>`;
     }
     const switcher=['twin','safe'].includes(selectedInbox)?`<div class="chat-switch" role="group" aria-label="Switch pinned conversations"><button data-action="chat-switch" data-id="twin" class="${selectedInbox==='twin'?'active':''}" aria-pressed="${selectedInbox==='twin'}">My Twin</button><button data-action="chat-switch" data-id="safe" class="${selectedInbox==='safe'?'active':''}" aria-pressed="${selectedInbox==='safe'}">Be Safe</button></div>`:'';
-    app.innerHTML=`<div class="wrap page-enter chats-page chats-conversation chat-open-${["twin","safe"].includes(selectedInbox)?selectedInbox:"match"}"><div class="chat-screen-header"><button class="chat-back" data-action="chat-close" aria-label="Back to Messages">‹ <span>Messages</span></button>${switcher}</div>${content}</div>`;
+    app.innerHTML=`<div class="wrap page-enter chats-page chats-conversation immersive-messenger chat-open-${["twin","safe"].includes(selectedInbox)?selectedInbox:"match"}"><div class="chat-screen-header"><button class="chat-back" data-action="chat-close" aria-label="Back to Messages">‹ <span>Messages</span></button>${switcher}</div>${content}</div>`;
     const thread=document.getElementById('chat-thread');if(thread)thread.scrollTop=thread.scrollHeight;
     if(selectedInbox==='twin'&&LOCAL&&twinConnection==='checking')twinConnect();
   }
