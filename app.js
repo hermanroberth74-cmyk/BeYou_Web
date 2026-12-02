@@ -143,32 +143,52 @@
   // The four storyboard illustrations are deliberately self-contained, including at
   // 360px phone widths: no clipped subscroll, no stacked mobile substitutes.
   function originalSlideVisual(i){
-    if(i===1)return `<div class="intro-board board-twin board-twin-v17">
+    if(i===1)return `<div class="intro-board board-twin board-twin-split">
       <div class="board-caption">MAJA, 28 · MY TWIN</div>
-      <div class="board-turn from-human"><b>Maja</b><span>I’m an art teacher. I like curious people who have an eye for nice things.</span></div>
-      <div class="board-selected-action">♡ Attraction selected</div>
-      <div class="board-turn from-twin"><b>My Twin</b><span>What usually catches your eye?</span></div>
-      <div class="board-turn from-human"><b>Maja</b><span>A nice figure, warm eyes, some character. Maybe tattoos.</span></div>
-      <div class="board-attraction-row">
-        <div class="board-calib-photo"><img src="assets/people/portrait-12.webp" alt="Illustrative appearance preference photo"><span>× &nbsp; ♥</span></div>
-        <div class="board-attraction-detail"><b>Explore your type</b><p>Swipe a few examples.</p><div class="board-calib-mini"><span>Eyes</span><span>Smile</span><span>Style</span></div></div>
+      <div class="board-split-grid">
+        <div class="board-mini-phone board-mini-phone-chat">
+          <div class="board-phone-top"><span class="board-phone-dot"></span><b>My Twin</b></div>
+          <div class="board-phone-messages">
+            <div class="board-phone-msg sent"><b>Maja</b>I’m an art teacher. I like curious people with an eye for nice things.</div>
+            <div class="board-selected-action">♡ Attraction selected</div>
+            <div class="board-phone-msg"><b>My Twin</b>What usually catches your eye?</div>
+            <div class="board-phone-msg sent"><b>Maja</b>A nice figure, warm eyes, some character. Maybe tattoos.</div>
+            <div class="board-attraction-row split">
+              <div class="board-calib-photo"><img src="assets/people/portrait-12.webp" alt="Illustrative appearance preference photo"><span>× &nbsp; ♥</span></div>
+              <div class="board-attraction-detail"><b>Swipe a few examples</b><p>Help your Twin understand your type.</p><div class="board-calib-mini"><span>Eyes</span><span>Smile</span><span>Style</span></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="board-mini-phone board-mini-phone-upload">
+          <div class="board-phone-top"><span class="board-phone-dot"></span><b>Private photo</b></div>
+          <div class="board-phone-messages">
+            <div class="board-upload-preview"><img src="assets/people/portrait-06.webp" alt="Example private photo upload"></div>
+            <div class="board-phone-msg sent"><b>Maja</b>I’ll add a photo too, but I don’t want people scrolling through it.</div>
+            <div class="board-phone-msg"><b>My Twin</b>Thanks. This stays for Twin use only in the demo, not as a public user profile.</div>
+          </div>
+        </div>
       </div>
     </div>`;
-    if(i===2)return `<div class="intro-board board-dates board-dates-v17">
+    if(i===2)return `<div class="intro-board board-dates board-dates-v18">
       <div class="board-caption">DIFFERENT CONVERSATIONS · DIFFERENT CONNECTIONS</div>
       <div class="board-drop-field board-drop-bubbles" aria-label="Three example Twin-to-Twin dialogues">
-        <div class="board-date-drop drop-one"><span class="drop-label">VIRTUAL DATE · ROBIN</span>
-          <div class="drop-turn"><b>Robin’s Twin</b>First date: a museum?</div><div class="drop-turn alt"><b>Maja’s Twin</b>Only if we disagree about the art.</div>
+        <div class="board-date-drop drop-one">
+          <span class="drop-label">VIRTUAL DATE · ROBIN</span>
+          <div class="drop-turn">First date: a museum?</div>
+          <div class="drop-turn alt">Only if we disagree about the art.</div>
         </div>
-        <div class="board-date-drop drop-two"><span class="drop-label">VIRTUAL DATE · NOA</span>
-          <div class="drop-turn"><b>Noa’s Twin</b>Hike before breakfast?</div><div class="drop-turn alt"><b>Maja’s Twin</b>Sorry, you’re not my type.</div>
+        <div class="board-date-drop drop-two">
+          <span class="drop-label">VIRTUAL DATE · NOA</span>
+          <div class="drop-turn">Hike before breakfast?</div>
+          <div class="drop-turn alt">Sorry, you aren’t my type.</div>
         </div>
-        <div class="board-date-drop drop-three selected"><span class="drop-label">VIRTUAL DATE · ALEX</span>
-          <div class="drop-turn"><b>Alex’s Twin</b>Jazz in another city?</div><div class="drop-turn alt"><b>Maja’s Twin</b>Yes. We might miss the last train.</div>
+        <div class="board-date-drop drop-three selected">
+          <span class="drop-label">VIRTUAL DATE · ALEX</span>
+          <div class="drop-turn">Jazz in another city?</div>
+          <div class="drop-turn alt">Yes. We might miss the last train.</div>
           <span class="drop-match">Attraction checked · promising</span>
         </div>
       </div>
-
     </div>`;
     if(i===3)return `<div class="intro-board board-vibes">
       <div class="board-caption">THREE DIFFERENT CONNECTIONS</div>
@@ -204,17 +224,18 @@
             <div class="board-phone-msg"><b>Alex</b>Jazz next week?</div>
             <div class="board-phone-msg sent"><b>Maja</b>If the music is good.</div>
             <div class="board-phone-hint">✦ Photos unlocked</div>
-            <div class="board-phone-msg private"><b>My Twin · private</b>You both like Italian food. How about Monday at 19:00?</div>
+            <div class="board-phone-msg private"><b>My Twin · private</b>You both like Italian food. Monday at 19:00 could fit.</div>
             <div class="board-phone-msg sent"><b>Maja</b>Italian on Monday?</div>
-            <div class="board-phone-msg"><b>Alex</b>Perfect. Let’s do it!</div>
+            <div class="board-phone-msg"><b>Alex</b>Perfect. That sounds like a real date.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Great. I’ll book us in.</div>
           </div>
         </div>
         <div class="board-mini-phone safe"><div class="board-phone-top"><span class="board-phone-dot"></span><b>Be Safe</b></div>
           <div class="board-phone-messages">
-            <div class="board-phone-msg sent"><b>Maja</b>Dinner with Alex, Monday 19:00.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>I have dinner with Alex on Monday.</div>
             <div class="board-phone-msg sent"><b>Maja</b>Can my trusted contact check on me at 23:00?</div>
-            <div class="board-phone-msg"><b>Be Safe</b>Choose a contact to prepare your check-in.</div>
-            <div class="board-phone-msg sent"><b>Maja</b>Great. I’ll send it.</div>
+            <div class="board-phone-msg"><b>Be Safe</b>Okay. I’ll prepare trusted contact 1, your plans, and the check-in time.</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Perfect. I’ll send it.</div>
           </div>
         </div>
       </div>
@@ -558,7 +579,7 @@
   function render(){nav();if(route==='home')return renderHome();if(route==='onboard')return renderOnboard();if(route==='studio')return renderStudio();if(route==='twin')return renderTwin();if(route==='discover')return renderDiscover();if(route==='messages')return renderMessages();if(route==='safe')return renderBeSafe();if(route==='preferences')return renderPreferences();setRoute('home')}
   function renderHome(){
     clearInterval(restoredQuoteTimer);
-    app.innerHTML=`<div class="restored-home page-enter"><section class="heritage-hero"><div class="hero-copy"><p class="want" style="font-size:clamp(2rem, 5vw, 4rem)">I want</p><h1 id="authLine" aria-live="polite"></h1><p class="catchphrase">Show people the Real <i>You</i>.</p><div class="hero-actions"><span class="ready">Ready to…</span><button class="btn heritage-cta" data-action="intro">Be-You <span aria-hidden="true">→</span></button></div></div><div class="heritage-abstract" aria-hidden="true"><img src="${artPath(nextAbstract())}" alt="" width="600" height="420"></div><div class="hero-side"><span id="authCount">01 / 04</span><span class="side-line"></span></div></section>${LOCAL&&backendState?.started?'<div class="heritage-resume"><button class="btn outline small" data-action="resume-twin">Continue with my existing Twin</button></div>':''}</div>`;
+    app.innerHTML=`<div class="restored-home page-enter"><section class="heritage-hero"><div class="hero-copy"><p class="want" style="font-size:clamp(2rem, 5vw, 4rem)">I want</p><h1 id="authLine" aria-live="polite"></h1><p class="catchphrase">Show people the Real <i>You</i>.</p><div class="hero-actions"><button class="btn heritage-cta" data-action="intro">Be-You <span aria-hidden="true">→</span></button></div></div><div class="heritage-abstract" aria-hidden="true"><img src="${artPath(nextAbstract())}" alt="" width="600" height="420"></div><div class="hero-side"><span id="authCount">01 / 04</span><span class="side-line"></span></div></section>${LOCAL&&backendState?.started?'<div class="heritage-resume"><button class="btn outline small" data-action="resume-twin">Continue with my existing Twin</button></div>':''}</div>`;
     startRestoredAuthenticity();
   }
   function showIntro(){introIndex=0;renderIntro()}
@@ -617,7 +638,7 @@
     const candidate=activeVisualCandidate();if(!candidate)return `<p>Could not load your image set.</p>`;
     const draft=store.photoDrafts[candidate.id]||{tags:[],note:'',optOut:false};
     return `<div class="visual-swiper visual-feedback-first simple-attraction">
-      <div class="calibration-compact-head"><strong>What catches your eye?</strong><span>× No · ♥ Yes</span></div>
+      <div class="calibration-compact-head"><strong>What catches your eye?</strong></div>
       <div class="small-progress"><i style="width:${done/plan.length*100}%"></i></div>
       <div class="visual-swipe-card" data-swipe-photo="${e(candidate.id)}" tabindex="0" aria-label="Illustrative appearance photo. Swipe right if appealing, left if not.">
         <img src="${e(candidate.src)}" alt="Appearance example ${done+1}" draggable="false"><div class="photo-asset-error" role="alert" hidden>Photo unavailable.</div>
@@ -689,7 +710,7 @@
           <h1 class="studio-vibe-title">Swipe the Vibe.</h1>
           <div class="chemistry-art"><img src="assets/art/be-you-discovery-v10.svg" width="600" height="420" alt="Abstract Be-You artwork"></div>
           <h2 id="studio-brand-message" data-headline="0" class="chemistry-main-headline studio-quote-in">${e(STUDIO_MESSAGES[0][0])}<span class="serif">${e(STUDIO_MESSAGES[0][1])}</span></h2>
-          <span class="studio-vibe-subtitle">Psst! Tap a virtual date!</span>
+          <span class="studio-vibe-subtitle">Tap a virtual date.</span>
         </div>
       </section>
       <div class="chemistry-cta studio-v7-cta"><p id="studio-release-status" class="studio-release-status" role="status" aria-live="off"></p><button class="btn studio-main-cta" data-action="open-released-vibes" id="studio-demo-cta">Explore matches</button></div>
@@ -854,10 +875,7 @@
     const showCards=!!store.twinInlineAttraction && !!store.twinAttractionTalked;
     const suggestions=(complete>=5||store.twinAttractionOffer) && !store.ratings.length && !store.twinAttractionDismissed;
     const messages=msgs.map(m=>`<div class="twin-turn ${m.mine?'mine':'other'}"><div class="twin-bubble">${e(m.text)}</div></div>`).join('');
-    const focusMarkup=showCards?`<section class="twin-calibration-focus" aria-label="Attraction photo examples">
-      <div class="focus-heading"><span>Attraction · type check</span><button type="button" data-action="inline-attraction" aria-label="Back to My Twin">×</button></div>
-      ${calibrationForm()}
-    </section>`:'';
+    const focusMarkup=showCards?`<section class="twin-calibration-focus" aria-label="Attraction photo examples">${calibrationForm()}</section>`:'';
     const profileHtml=TWIN_FIELDS.filter(([key])=>normalize(profile[key])).map(([key,title])=>`<div class="twin-profile-item"><span>${e(title)}</span><strong>${e(profile[key])}</strong><div class="twin-profile-actions"><button type="button" class="twin-profile-small" data-action="twin-confirm-field" data-field="${e(key)}">${store.twinConfirmedFields?.[key]===String(profile[key])?'✓ Confirmed':'✓ That’s right'}</button><button type="button" class="twin-profile-small" data-action="twin-correct-field" data-field="${e(key)}">✎ Correct</button></div></div>`).join('') || '<p class="tiny">Your twin will build a draft from what you choose to share.</p>';
     app.innerHTML=`<div class="twin-full-page"><div class="twin-main-shell">
       <header class="twin-main-header"><div class="twin-symbol">✦</div><div><h2>My Twin</h2><p>${LOCAL?(twinConnection==='ready'?'Qwen · private local conversation':twinConnection==='offline'?'Local AI not connected':'Connecting to Qwen…'):'Interactive demo · scripted replies, no live AI'}</p></div><button class="twin-icon-button" data-action="twin-profile-toggle" title="Your profile" aria-label="View your profile">☷</button></header>
@@ -876,8 +894,6 @@
       </div>
       ${store.twinMoreOpen?`<div class="v11-more-menu" role="group" aria-label="More Twin actions">
         <button type="button" data-action="open-manual-questionnaire">Manual questionnaire</button>
-        <button type="button" data-action="twin-profile-toggle">What my Twin knows</button>
-        <button type="button" data-action="open-privacy">AI and my data</button>
         <button type="button" data-route="preferences">Preferences</button>
         <button type="button" data-action="attach-twin-file">Attach file</button>
       </div>`:''}
@@ -1039,7 +1055,7 @@
     const pending=Number(safeDraft.checkinAt)>0&&!safeDraft.checkedIn;
     const overdue=pending&&Date.now()>safeDraft.checkinAt;
     const topic=safeGuideTopic;
-    const conversation=[`<div class="bubble">Hi, I’m Be Safe. I can help you prepare a trusted contact, a check-in or a safety plan. This is not a monitored emergency service.</div>`];
+    const conversation=[`<div class="bubble">Hi, I’m Be Safe. I can help you prepare a trusted contact, a check-in, or a simple safety plan. I’m not a monitored emergency service.</div>`];
     for(const entry of safeConversation)conversation.push(`<div class="bubble ${entry.mine?'mine':''}">${e(entry.text)}</div>`);
     if(topic!=='welcome')conversation.push(`<div class="bubble">${e(safeGuideAnswers[topic]||'How can I help you feel safer?')}</div>`);
     const contacts=()=>safeDraft.contacts.map((c,i)=>`<div class="safe-contact"><label class="form-field"><span>Name ${i+1}</span><input id="safe-name-${i}" maxlength="100" value="${e(c.name)}" placeholder="Name"></label><label class="form-field"><span>Phone</span><input type="tel" id="safe-phone-${i}" maxlength="40" value="${e(c.phone)}" placeholder="Phone number"></label></div>`).join('');
@@ -1059,10 +1075,9 @@
     const primary=`<div class="safe-guide-options v11-safe-actions"><button class="twin-pill" data-action="safe-guide-contacts">Trusted contacts</button><button class="twin-pill" data-action="safe-guide-checkin">Check-in</button><button class="twin-pill" data-action="safe-guide-unsafe">I feel unsafe</button><button class="twin-pill v11-more-trigger" data-action="safe-more" aria-label="More safety choices" aria-expanded="${safeMoreOpen}">⋮</button></div>`;
     const more=safeMoreOpen?`<div class="v11-more-menu safe-more-menu"><button data-action="safe-guide-code">Ask bar staff for help</button><button data-action="safe-guide-report">Report abuse</button><button data-action="safe-attach">Attach file</button><button data-action="safe-guide-planning">Date planning</button><button data-action="safe-guide-contacts">Edit trusted contacts</button></div>`:'';
     return `<section class="safe-conversation"><div class="chat-head"><div class="twin-avatar">♡</div><div><h3>Be Safe</h3><p>Private planning · not monitored</p></div></div>
-      <div class="safe-chat-thread" aria-live="polite">${conversation.join('')}${panel}</div>
+      <div class="safe-chat-thread" aria-live="polite">${conversation.join('')}${panel}<div class="safe-inline-call"><p><strong>Emergency:</strong> 112 · <strong>Police:</strong> 114 14</p><p class="tiny">This demo cannot monitor you or send automatic alerts.</p></div></div>
       <div class="safe-chat-tools">${primary}${more}</div>
-      <form class="safe-compose" id="safe-chat-form"><label for="safe-chat-text" class="sr-only">Ask Be Safe a question</label><textarea id="safe-chat-text" rows="2" maxlength="700" placeholder="Ask a safety question…" required></textarea><button type="submit" class="btn small">Send</button></form>
-      <div class="safe-support-footer"><a href="tel:112">112 · Emergency</a> · <a href="tel:11414">114 14 · Police</a><p class="tiny">Be Safe cannot monitor you, send an alert or file a report. Contact local emergency services when needed.</p></div></section>`;
+      <form class="safe-compose" id="safe-chat-form"><label for="safe-chat-text" class="sr-only">Ask Be Safe a question</label><textarea id="safe-chat-text" rows="2" maxlength="700" placeholder="Ask a safety question…" required></textarea><button type="submit" class="btn small">Send</button></form></section>`;
   }
   function renderBeSafe(){app.innerHTML=`<div class="wrap app-page page-enter"><div class="page-head"><div><h2>Be <span class="serif">Safe.</span></h2></div><button class="btn soft small" data-route="messages">Back to messages</button></div>${safeChatMarkup()}</div>`;}
   function safeAnswer(text){
