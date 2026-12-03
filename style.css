@@ -3083,3 +3083,40 @@ body:has(.immersive-messenger){overflow:hidden!important}
   .v23-discover .vibe-photo-nav{bottom:230px!important}
 }
 @media(prefers-reduced-motion:reduce){.v23-discover .v22-moodboard img{transition:none!important}}
+
+
+/* v24 refinements: clearer demo entry, tighter intro date bundles, and a cleaner mobile Discover story. */
+.inbox-heading-copy{margin:8px 2px 0;color:#6f665d;max-width:52ch;line-height:1.55}
+.inbox-demo-guide{display:flex;justify-content:space-between;gap:18px;align-items:center;border:1px solid #e8ded6;background:#fff7f0;border-radius:18px;padding:18px 20px;margin:0 0 16px;box-shadow:0 8px 24px #4f35280a}
+.inbox-demo-guide h3{margin:3px 0 6px;font-size:1.16rem}
+.inbox-demo-guide p{margin:0;color:#5e554d;line-height:1.6}
+.inbox-demo-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.inbox-demo-actions .btn{white-space:nowrap}
+.inbox-demo-actions .btn.white{background:#fff;color:#8b533f;border:1px solid #e2c7b8}
+@media(max-width:700px){.inbox-demo-guide{flex-direction:column;align-items:flex-start;padding:16px}.inbox-demo-actions{width:100%}.inbox-demo-actions .btn{flex:1}}
+.heritage-intro .board-dates-v24 .board-drop-field-v24{display:grid;grid-template-rows:repeat(3,minmax(0,1fr));gap:12px!important}
+.heritage-intro .board-dates-v24 .compact-pair{display:flex;flex-direction:column;align-items:flex-start!important;gap:4px;width:80%!important}
+.heritage-intro .board-dates-v24 .pair-two{justify-self:end;align-items:flex-end!important}
+.heritage-intro .board-dates-v24 .pair-three{width:86%!important}
+.heritage-intro .board-dates-v24 .compact-dialogue{display:flex!important;flex-direction:column!important;gap:2px!important;width:auto!important;max-width:100%;padding:0!important}
+.heritage-intro .board-dates-v24 .compact-dialogue::after{display:none!important}
+.heritage-intro .board-dates-v24 .studio-float-bubble{max-width:78%;font-size:.75rem!important;padding:7px 10px!important;line-height:1.18!important}
+.heritage-intro .board-dates-v24 .studio-float-bubble.mine{align-self:flex-end;margin-top:-1px!important}
+.heritage-intro .board-dates-v24 .intro-pair-note{font-size:.57rem;color:#8f7768;text-transform:uppercase;letter-spacing:.08em;font-weight:700;padding:0 4px}
+.heritage-intro .board-dates-v24 .drop-match{font-size:.56rem!important;margin:2px 2px 0 auto!important;align-self:flex-end;color:#7a614f}
+@media(max-width:700px){.heritage-intro .board-dates-v24 .compact-pair{width:92%!important}.heritage-intro .board-dates-v24 .studio-float-bubble{max-width:84%;font-size:.66rem!important;padding:6px 9px!important}}
+.vibe-person-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.vibe-person-line strong{font-size:1.02rem;font-weight:800;color:inherit}
+.vibe-person-line span{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;opacity:.8}
+.vibe-cover-note{margin:0 0 4px;line-height:1.45;font-size:.95rem;max-width:34ch;color:inherit;opacity:.92}
+.vibe-photo-caption strong{text-transform:none}
+.vibe-gallery-subtitle{margin:6px 0 0;color:#65584d;line-height:1.5;max-width:42ch}
+.vibe-gallery-why{margin:0 0 10px;color:#6e6056;line-height:1.6}
+@media(max-width:700px){
+  .v23-discover .vibe-photo-open .vibe-photo-caption{left:18px!important;right:18px!important;bottom:74px!important}
+  .v23-discover .vibe-photo-open .vibe-photo-caption strong{font-size:1.55rem!important}
+  .v23-discover .vibe-photo-open .vibe-photo-caption small{font-size:.78rem!important}
+  .v23-discover .vibe-info{padding-top:88px!important}
+  .v23-discover .vibe-cover-note{font-size:.92rem!important}
+  .v23-discover .v22-view-story{text-decoration:underline;text-underline-offset:4px}
+}
