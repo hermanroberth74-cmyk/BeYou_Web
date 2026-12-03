@@ -95,11 +95,11 @@
   // Introduction follows fictional Maja (28) through the product concept.
   // Everything in her story is illustrative, not a live reservation or alert.
   const originalSlides=[
-    {label:'',title:'Connections, beyond profiles.',copy:'A Twin learns how you see yourself, what matters to you, and how you connect. It helps represent you before anyone sees a profile photo.',visual:''},
-    {label:'1 · Talk to your Twin',title:'',copy:'A conversation builds a picture of your personality, values, humour, hopes and attraction preferences. You can correct it as you go, so you feel better represented.',visual:''},
-    {label:'2 · Virtual twin dates',title:'',copy:'Twins explore possible chemistry through imagined conversations, taking interests, intentions and attraction preferences into account. You still make the final call.',visual:''},
-    {label:'3 · Swipe the vibe',title:'',copy:'See the feeling of a possible connection: places, photographs, activities, artwork and one line that stays with you.',visual:''},
-    {label:'4 · Chat and meet',title:'',copy:'If both want to connect, Maja and Alex take over. They chat themselves, photos can unlock, and My Twin plus Be Safe can help with planning.',visual:''}
+    {label:'',title:'Connection first. Photos later.',copy:'A little like Love Is Blind: get a feel for the connection before seeing photos. Tell your Twin who you are and what attracts you. It explores compatibility first. You make the choice.',visual:''},
+    {label:'1 · Talk to your Twin',title:'',copy:'Your Twin gets to know your personality, values, humour and attraction preferences. You can always correct it, so it represents you better.',visual:''},
+    {label:'2 · Virtual twin dates',title:'',copy:'Choose a location and age range. Your Twin explores conversations with other Twins, looking for compatibility and possible chemistry.',visual:''},
+    {label:'3 · Swipe the vibe',title:'',copy:'Discover a possible connection through photographs, art, music and a feeling — not a gallery of faces.',visual:''},
+    {label:'4 · Chat and meet',title:'',copy:'If the interest is mutual, start talking. Reveal photos when you are ready, make plans and meet on your terms.',visual:''}
   ];  function majaStoryVisual(i){
     const turn=(who,words)=>`<div class="maja-turn ${who==='Maja'?'maja-mine':''}"><b>${who}</b><p>${words}</p></div>`;
     if(i===1)return `<div class="maja-story"><div class="maja-eyebrow">A STORY · MAJA, 28</div>
@@ -167,12 +167,12 @@
         </section>
       </div>
     </div>`;
-    if(i===2)return `<div class="intro-board board-dates board-dates-v21">
-      <div class="board-caption">THREE DIFFERENT CONVERSATIONS</div>
-      <div class="board-drop-field" aria-label="Three different Twin-to-Twin virtual dates">
-        <div class="intro-date-pair pair-one"><div class="studio-float-dialogue"><span class="studio-float-bubble other">I know a gallery that's open late.</span><span class="studio-float-bubble mine">Perfect. Then we can argue about the art.</span></div></div>
-        <div class="intro-date-pair pair-two"><div class="studio-float-dialogue"><span class="studio-float-bubble other">I only date early-morning hikers.</span><span class="studio-float-bubble mine">Sorry, you're not my type.</span></div></div>
-        <div class="intro-date-pair pair-three"><div class="studio-float-dialogue"><span class="studio-float-bubble other">I took a train just to see a jazz set.</span><span class="studio-float-bubble mine">I'd do that. We might miss the last train.</span></div><span class="drop-match">Attraction checked ✓</span></div>
+    if(i===2)return `<div class="intro-board board-dates board-dates-v21 board-dates-v23">
+      <div class="board-caption board-network-line"><span>TWIN NETWORK</span><span class="board-filter-pill">📍 Lund</span><span class="board-filter-pill">Ages 25–35</span></div>
+      <div class="board-drop-field" aria-label="Three example Twin-to-Twin conversations exploring different connections">
+        <div class="intro-date-pair pair-one"><div class="studio-float-dialogue"><span class="studio-float-bubble other">There’s a gallery open late.</span><span class="studio-float-bubble mine">Perfect. Let’s argue about the art.</span></div></div>
+        <div class="intro-date-pair pair-two"><div class="studio-float-dialogue"><span class="studio-float-bubble other">A hike before breakfast?</span><span class="studio-float-bubble mine">I’m more of a night owl.</span></div></div>
+        <div class="intro-date-pair pair-three"><div class="studio-float-dialogue"><span class="studio-float-bubble other">I took a train just for jazz.</span><span class="studio-float-bubble mine">I'd do that. Who gets us home?</span></div><span class="drop-match">A promising possibility · attraction checked</span></div>
       </div>
     </div>`;
     if(i===3)return `<div class="intro-board board-vibes">
@@ -955,23 +955,23 @@
     if(!Object.keys(store.likes).length && (store.vibeIndex===0 || String(store.vibeIndex)==='1'))store.vibeIndex='2';
     const chosen=activeVibe();store.vibeIndex=chosen.id;
     const media=(store.mediaIndex||0)%mediaFor(chosen).length,moment=vibeMoment(chosen,media);
-    app.innerHTML=`<section class="discover-stage vibe-discover-refresh v22-discover page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}">
+    app.innerHTML=`<section class="discover-stage vibe-discover-refresh v22-discover v23-discover page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}">
       <div class="wrap discover-inner"><div class="vibe-shell">
       <div class="vibe-media"><div class="vibe-photo-open" aria-label="Vibe collection. Tap left/right to browse, center to open.">
         <div class="vibe-photo-backdrop">${sceneSurface(moment)}</div>
-        <div class="vibe-photo-touchzones"><button type="button" class="vibe-tap-prev" data-action="media-prev" aria-label="Previous photo">‹</button><button type="button" class="vibe-tap-center" data-action="open-vibe-gallery" aria-label="Open the collection">${media===0?'View collection':'View photograph'}</button><button type="button" class="vibe-tap-next" data-action="media-next" aria-label="Next photo">›</button></div>
+        <div class="vibe-photo-touchzones"><button type="button" class="vibe-tap-prev" data-action="media-prev" aria-label="Previous photo">‹</button><button type="button" class="vibe-tap-center" data-action="open-vibe-gallery" aria-label="Open full connection story">${media===0?'Open the connection':'Open photograph'}</button><button type="button" class="vibe-tap-next" data-action="media-next" aria-label="Next photo">›</button></div>
         <span class="vibe-photo-counter">${media+1} / ${mediaFor(chosen).length}</span></div>
         <div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous image">‹</button><div class="scene-dots">${mediaFor(chosen).map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next image">›</button></div></div>
-      <div class="vibe-info"><div class="vibe-kicker">${VIBES.indexOf(chosen)+1} / 3</div>
+      <div class="vibe-info"><div class="vibe-kicker">SWIPE THE VIBE</div>
         <h3 class="vibe-theme-title">${e(chosen.title)}</h3>
         <div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote></div>
-        <div class="v22-vibe-listen"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ ${e(VIBE_AUDIO[chosen.id].title)}</button><button type="button" class="v22-view-story" data-action="open-vibe-gallery">View the collection</button></div>
+        <div class="v22-vibe-listen"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ ${e(VIBE_AUDIO[chosen.id].title)}</button><button type="button" class="v22-view-story" data-action="open-vibe-gallery">Open full connection</button></div>
         <div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">Connect ♥</button></div></div>
       </div></div></section>`;
   }
   function renderVibeGallery(){
     const chosen=activeVibe();const index=(store.mediaIndex||0)%mediaFor(chosen).length;
-    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim vibe-gallery-scrim" data-dismiss="gallery"><section class="vibe-gallery" role="dialog" aria-modal="true" aria-labelledby="vibe-gallery-title"><div class="vibe-gallery-header"><div><h2 id="vibe-gallery-title">${e(chosen.title)}</h2></div><button class="modal-x" data-action="close-vibe-gallery" aria-label="Close gallery">×</button></div><div class="vibe-gallery-stage" data-gallery-swipe="1"><div class="vibe-gallery-tapzones"><button type="button" data-action="gallery-prev" aria-label="Previous image"></button><button type="button" data-action="gallery-next" aria-label="Next image"></button></div><button class="vibe-gallery-arrow prev" data-action="gallery-prev" aria-label="Previous scene">‹</button>${sceneSurface(vibeMoment(chosen,index),true)}<button class="vibe-gallery-arrow next" data-action="gallery-next" aria-label="Next scene">›</button><span class="vibe-gallery-count">${index+1} / ${mediaFor(chosen).length}</span></div><div class="vibe-gallery-thumbs">${mediaFor(chosen).map((m,i)=>`<button class="${i===index?'active':''}" data-action="gallery-jump" data-index="${i}" aria-label="View vibe moment ${i+1}">${m.src?`<img src="${e(m.src)}" data-fallback="${e(m.fallback||'')}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="">`:`<span class="vibe-word-thumb">${e({sound:'♫',poem:'✦',activity:'↗',exchange:'❝',quote:'❞'}[m.kind]||'✦')}</span>`}<span>${i+1}</span></button>`).join('')}</div><div class="vibe-gallery-profile" aria-label="Connection story">
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim vibe-gallery-scrim" data-dismiss="gallery"><section class="vibe-gallery" role="dialog" aria-modal="true" aria-labelledby="vibe-gallery-title"><div class="vibe-gallery-header"><div><h2 id="vibe-gallery-title">${e(chosen.title)}</h2></div><button class="modal-x" data-action="close-vibe-gallery" aria-label="Close gallery">×</button></div><div class="vibe-gallery-stage" data-gallery-swipe="1"><div class="vibe-gallery-tapzones"><button type="button" data-action="gallery-prev" aria-label="Previous image"></button><button type="button" data-action="gallery-next" aria-label="Next image"></button></div><button class="vibe-gallery-arrow prev" data-action="gallery-prev" aria-label="Previous scene">‹</button>${sceneSurface(vibeMoment(chosen,index),true)}<button class="vibe-gallery-arrow next" data-action="gallery-next" aria-label="Next scene">›</button><span class="vibe-gallery-count">${index+1} / ${mediaFor(chosen).length}</span></div><div class="vibe-gallery-thumbs">${mediaFor(chosen).map((m,i)=>`<button class="${i===index?'active':''}" data-action="gallery-jump" data-index="${i}" aria-label="View vibe moment ${i+1}">${m.src?`<img src="${e(m.src)}" data-fallback="${e(m.fallback||'')}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="">`:`<span class="vibe-word-thumb">${e({sound:'♫',poem:'✦',activity:'↗',exchange:'❝',quote:'❞'}[m.kind]||'✦')}</span>`}<span>${i+1}</span></button>`).join('')}</div><div class="vibe-gallery-profile" aria-label="Expanded connection story">
       <blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote>
       <p class="vibe-gallery-activity">${e((VIBE_EXTRAS[chosen.id]||[]).find(x=>x.kind==='activity')?.text||'')}</p>
       <h3>Twin Date</h3>

@@ -3020,3 +3020,66 @@ body:has(.immersive-messenger){overflow:hidden!important}
 }
 
 @media(max-width:700px){.v22-discover .vibe-media{min-height:min(49dvh,450px)!important;height:min(49dvh,450px)!important}.v22-discover .vibe-info{padding-block:14px 18px!important}}
+
+
+/* v23: editorial introduction + denser, matched dialogue pairs */
+.heritage-intro .board-dates-v23 .board-network-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px!important;font-size:.67rem}
+.heritage-intro .board-dates-v23 .board-network-line>span:first-child{margin-right:auto;white-space:nowrap}
+.heritage-intro .board-dates-v23 .board-filter-pill{display:inline-flex;align-items:center;white-space:nowrap;background:#f4efe9;color:#775747;border:1px solid #e6d5c7;border-radius:20px;padding:4px 8px;letter-spacing:0;font-size:.65rem;font-weight:700}
+.heritage-intro .board-dates-v23 .board-drop-field{gap:7px!important;grid-template-rows:repeat(3,minmax(0,1fr))}
+.heritage-intro .board-dates-v23 .intro-date-pair{width:93%!important}
+.heritage-intro .board-dates-v23 .studio-float-dialogue{gap:0!important}
+.heritage-intro .board-dates-v23 .studio-float-bubble.other{z-index:1!important;transform:none!important}
+.heritage-intro .board-dates-v23 .studio-float-bubble.mine{z-index:2!important;margin-top:-3px!important;margin-right:0!important}
+.heritage-intro .board-dates-v23 .studio-float-bubble{font-size:.77rem!important;padding:7px 10px!important;line-height:1.16!important}
+.heritage-intro .board-dates-v23 .drop-match{font-size:.55rem!important;margin:4px 0 0 2px!important;align-self:flex-end}
+@media(max-width:700px){
+ .heritage-intro .board-dates-v23 .board-network-line{font-size:.58rem}
+ .heritage-intro .board-dates-v23 .board-filter-pill{font-size:.56rem;padding:3px 6px}
+ .heritage-intro .board-dates-v23 .studio-float-bubble{font-size:.66rem!important;padding:6px 9px!important;line-height:1.15!important}
+ .heritage-intro .board-dates-v23 .intro-date-pair{width:95%!important}
+}
+
+/* v23: one immersive image-led Vibe swipe field, tap through to full profile */
+.v23-discover .vibe-shell{box-shadow:0 20px 60px #262c2535;border-color:#e4dad0;min-height: min(740px, calc(100dvh - 166px));}
+.v23-discover .vibe-media{min-height:620px}
+.v23-discover .v22-moodboard img{filter:saturate(1.23) contrast(1.095)!important}
+.v23-discover .vibe-photo-touchzones .vibe-tap-center{background:transparent!important;text-shadow:0 2px 6px #000b}
+.v23-discover .vibe-kicker{letter-spacing:.13em}
+.v23-discover .vibe-photo-backdrop{background:#242b28}
+.v23-discover .vibe-words-preview blockquote{max-width:22em}
+.v23-discover .vibe-photo-counter{z-index:4}
+/* Full connection opens in an almost full-screen scrolling gallery. */
+@media(max-width:700px){
+  body:has(.v23-discover) .site-footer{display:none!important}
+  .v23-discover{min-height:calc(100dvh - 105px)!important}
+  .v23-discover .discover-inner{width:100%!important;padding:0!important;max-width:none!important}
+  .v23-discover .vibe-shell{position:relative!important;height:calc(100dvh - 110px)!important;min-height:570px!important;max-height:none!important;margin:0!important;border-radius:0!important;border:0!important;overflow:hidden!important;display:block!important;background:#222924!important}
+  .v23-discover .vibe-media{position:absolute!important;inset:0!important;min-height:0!important;height:100%!important;width:100%!important;z-index:1!important;display:block!important}
+  .v23-discover .vibe-photo-open{inset:0!important;bottom:0!important;height:100%!important}
+  .v23-discover .vibe-photo-nav{position:absolute!important;bottom:242px!important;z-index:4!important;background:transparent!important;left:0;right:0;padding:0 18px!important}
+  .v23-discover .vibe-photo-nav>button{color:#fff!important;background:#17231b8f!important;border-color:#ffffff75!important}
+  .v23-discover .vibe-photo-nav .scene-dots span{background:#ffffff80!important}
+  .v23-discover .vibe-photo-nav .scene-dots span.active{background:#fff!important}
+  .v23-discover .vibe-info{position:absolute!important;bottom:0!important;left:0;right:0;z-index:5!important;padding:72px 22px max(21px,env(safe-area-inset-bottom))!important;background:linear-gradient(to top,rgba(18,28,25,.98) 0%,rgba(20,28,25,.92) 61%,rgba(20,28,25,0) 100%)!important;gap:7px!important;min-width:0!important;color:#fff!important;pointer-events:none}
+  .v23-discover .vibe-info h3{color:#fff!important;margin:0!important;font-size:clamp(1.7rem,7vw,2.38rem)!important;line-height:1.1!important}
+  .v23-discover .vibe-kicker{color:#e6d1bc!important;font-size:.66rem!important}
+  .v23-discover .vibe-words-preview{margin:2px 0 4px!important;padding:0!important}
+  .v23-discover .vibe-words-preview blockquote{font-size:clamp(.93rem,3.8vw,1.14rem)!important;line-height:1.3!important;color:#f5eadd!important;text-shadow:0 2px 4px #0004}
+  .v23-discover .v22-vibe-listen{margin:0!important;gap:9px!important}
+  .v23-discover .v22-view-story{color:#fff!important;text-decoration-color:#fff8}
+  .v23-discover .vibe-audio-control{background:#fff2!important;color:#fff!important;border-color:#fffa!important}
+  .v23-discover .vibe-info button{pointer-events:auto!important}
+  .v23-discover .swipe-actions{padding-top:7px!important;gap:10px!important}
+  .v23-discover .swipe-actions .btn{font-size:.91rem!important;padding:13px 15px!important}
+  .v23-discover .swipe-actions .btn.white{border:1px solid #fffc!important;background:#ffffff1a!important;color:#fff!important}
+  .v23-discover .swipe-actions .btn:not(.white){background:#cf5741!important;color:#fff!important;border-color:#cf5741!important}
+  .vibe-gallery-scrim{padding:0!important}
+  .vibe-gallery-scrim .vibe-gallery{border-radius:0!important;max-height:100dvh!important;height:100dvh!important;overflow-y:auto!important;scrollbar-width:thin!important;padding:13px 14px max(20px,env(safe-area-inset-bottom))!important}
+  .vibe-gallery-scrim .vibe-gallery-stage{height:min(53dvh,520px)!important}
+}
+@media(max-width:360px){
+  .v23-discover .vibe-info{padding-inline:15px!important;padding-bottom:14px!important}
+  .v23-discover .vibe-photo-nav{bottom:230px!important}
+}
+@media(prefers-reduced-motion:reduce){.v23-discover .v22-moodboard img{transition:none!important}}
