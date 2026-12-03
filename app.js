@@ -95,9 +95,9 @@
   // Introduction follows fictional Maja (28) through the product concept.
   // Everything in her story is illustrative, not a live reservation or alert.
   const originalSlides=[
-    {label:'',title:'Connection first. Photos later.',copy:'A little like Love Is Blind: start with the feeling of a connection before the usual gallery of faces. Tell your Twin who you are, what draws you in, and what helps you feel at ease. It explores possible compatibility first. You decide what happens next.',visual:''},
+    {label:'',title:'Connection first. Photos later',copy:'A little like Love Is Blind: tell your Twin who you are, what draws you in, what helps you feel at ease, who you are attracted to and what your type is. Then your Twin explores possible compatibility and attraction. You decide what happens next.',visual:''},
     {label:'1 · Talk to your Twin',title:'',copy:'Your Twin learns the parts a normal profile misses — your humour, contradictions, attraction, soft spots and slightly messy human edges. You can correct it at any time, so it represents you better.',visual:''},
-    {label:'2 · Virtual twin dates',title:'',copy:'Choose a location and age range. Your Twin explores conversations with other Twins. It is not there to judge you for being complicated. It looks for the kind of fit that might let you feel seen.',visual:''},
+    {label:'2 · Virtual twin dates',title:'',copy:'Your Twin explores conversations with other Twins. It is not there to judge you for being complicated. It looks for the kind of fit that might let you feel seen.',visual:''},
     {label:'3 · Swipe the vibe',title:'',copy:'Instead of judging a face in a split second, you first meet a possible connection through mood, photographs, art, music and shared feeling.',visual:''},
     {label:'4 · Chat and meet',title:'',copy:'If the interest is mutual, start talking, share photos when you are ready, and let the connection become human from there.',visual:''}
   ];  function majaStoryVisual(i){
@@ -112,7 +112,7 @@
       ${turn('My Twin','That’s the idea. No public photo profile; in a real version, any private attraction assessment would need your permission and proper safeguards.')}
     </div>`;
     if(i===2)return `<div class="intro-board board-dates board-dates-v21 board-dates-v23 board-dates-v24">
-      <div class="board-caption board-network-line"><span>TWIN NETWORK</span><span class="board-filter-pill">📍 Lund</span><span class="board-filter-pill">Ages 25–35</span></div>
+      <div class="board-caption board-network-line"><span>TWIN NETWORK</span></div>
       <div class="board-drop-field board-drop-field-v24" aria-label="Three example Twin-to-Twin conversations exploring different connections">
         <div class="intro-date-pair pair-one compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">There’s a gallery open late.</span><span class="studio-float-bubble mine">Perfect. Let’s argue about the art.</span></div><span class="intro-pair-note">curious · playful</span></div>
         <div class="intro-date-pair pair-two compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">A hike before breakfast?</span><span class="studio-float-bubble mine">Only if coffee comes first.</span></div><span class="intro-pair-note">warm but not quite a fit</span></div>
@@ -170,7 +170,7 @@
       </div>
     </div>`;
     if(i===2)return `<div class="intro-board board-dates board-dates-v21 board-dates-v23 board-dates-v24">
-      <div class="board-caption board-network-line"><span>TWIN NETWORK</span><span class="board-filter-pill">📍 Lund</span><span class="board-filter-pill">Ages 25–35</span></div>
+      <div class="board-caption board-network-line"><span>TWIN NETWORK</span></div>
       <div class="board-drop-field board-drop-field-v24" aria-label="Three example Twin-to-Twin conversations exploring different connections">
         <div class="intro-date-pair pair-one compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">There’s a gallery open late.</span><span class="studio-float-bubble mine">Perfect. Let’s argue about the art.</span></div><span class="intro-pair-note">curious · playful</span></div>
         <div class="intro-date-pair pair-two compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">A hike before breakfast?</span><span class="studio-float-bubble mine">Only if coffee comes first.</span></div><span class="intro-pair-note">warm but not quite a fit</span></div>
@@ -208,8 +208,8 @@
       <div class="board-chat-pair">
         <div class="board-mini-phone"><div class="board-phone-top"><span class="board-phone-dot"></span><b>Alex &amp; Maja</b></div>
           <div class="board-phone-messages">
-            <div class="board-phone-msg"><b>Alex</b>Jazz next week?</div>
-            <div class="board-phone-msg sent"><b>Maja</b>If the music is good.</div>
+            <div class="board-phone-msg"><b>Alex</b>Jazz next week? Then photos unlocked?</div>
+            <div class="board-phone-msg sent"><b>Maja</b>Wow, you are my type. Almost ;) </div>
             <div class="board-phone-hint">✦ Photos unlocked</div>
             <div class="board-phone-msg private"><b>My Twin · private</b>You both like Italian food. Monday at 19:00 could fit.</div>
             <div class="board-phone-msg sent"><b>Maja</b>Italian on Monday?</div>
@@ -341,25 +341,25 @@
   const HUMAN_ART='assets/vibes/human/';
   const VIBE_MEDIA={
     '1':[
-      {kind:'photo',role:'Mood',src:HUMAN_ART+'wonder-library.webp',caption:'Quiet library · human photography',creator:'photographybyog'},
-      {kind:'photo',role:'A walk',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'Blue hour · human photography',creator:'photographybyog'},
-      {kind:'photo',role:'Food',src:'assets/vibes/coffee-table.webp',caption:'Two coffees and a croissant · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'Mood',src:HUMAN_ART+'wonder-library.webp',caption:'Library hush · human photography',creator:'photographybyog'},
+      {kind:'photo',role:'Activity',src:'assets/vibes/forest-walk.webp',caption:'A walk with no hurry · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'Food',src:'assets/vibes/breakfast-table.webp',caption:'Coffee, fruit and a slow start · human photography',creator:'Be-You contributor'},
       {kind:'photo',role:'Painting',src:HUMAN_ART+'warm-rain-shelter.webp',caption:'Rain Shelter · human-created painting',creator:'isroart'},
-      {kind:'photo',role:'Night sky',src:HUMAN_ART+'wonder-aurora.webp',caption:'Night sky · human photography',creator:'giga_pixels_'}
+      {kind:'photo',role:'Colour',src:HUMAN_ART+'wonder-aurora.webp',caption:'Night sky · human photography',creator:'giga_pixels_'}
     ],
     '2':[
-      {kind:'photo',role:'Mood',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'After dark · human photography',creator:'photographybyog'},
-      {kind:'photo',role:'A date',src:'assets/vibes/coffee-date.webp',caption:'Coffee after the music · human photography',creator:'Be-You contributor'},
-      {kind:'photo',role:'Food',src:'assets/vibes/coffee-table.webp',caption:'Late coffee and something sweet · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'Mood',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'Blue hour streets · human photography',creator:'photographybyog'},
+      {kind:'photo',role:'Activity',src:'assets/vibes/coffee-date.webp',caption:'Coffee after the music · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'Food',src:'assets/vibes/coffee-table.webp',caption:'Something sweet after midnight · human photography',creator:'Be-You contributor'},
       {kind:'photo',role:'Painting',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg/960px-Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg',fallback:HUMAN_ART+'warm-tension-painting.webp',caption:'Café Terrace at Night · Vincent van Gogh',creator:'Vincent van Gogh',sourceUrl:'https://commons.wikimedia.org/wiki/File:Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg',license:'CC0 / public domain'},
-      {kind:'photo',role:'Colour',src:HUMAN_ART+'play-red-branches.webp',caption:'Original human artwork',creator:'isroart'}
+      {kind:'photo',role:'Colour',src:HUMAN_ART+'play-red-branches.webp',caption:'Night colour study · human-created painting',creator:'isroart'}
     ],
     '3':[
       {kind:'photo',role:'Mood',src:HUMAN_ART+'wonder-mountain-sunset.webp',caption:'Open sky · human photography',creator:'photographybyog'},
       {kind:'photo',role:'Activity',src:HUMAN_ART+'wonder-mountain-hike.webp',caption:'Climb first, decide later · human photography',creator:'giga_pixels_'},
-      {kind:'photo',role:'Food',src:'assets/vibes/coffee-table.webp',caption:'Something warm before the next turn · human photography',creator:'Be-You contributor'},
+      {kind:'photo',role:'Food',src:'assets/vibes/sunday-picnic.webp',caption:'A picnic worth missing the timetable for · human photography',creator:'Be-You contributor'},
       {kind:'photo',role:'Painting',src:HUMAN_ART+'play-lemons.webp',caption:'Lemons · human-created painting',creator:'isroart'},
-      {kind:'photo',role:'A place',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'A road that keeps going · human photography',creator:'photographybyog'}
+      {kind:'photo',role:'A place',src:'assets/vibes/sunlit-trees.webp',caption:'A path that keeps going · human photography',creator:'Be-You contributor'}
     ]
   };
   // Verified public-domain literary excerpts, credited to their authors.
@@ -574,10 +574,10 @@
     const isFinal=introIndex===originalSlides.length-1;
     const heading=isOverview?'':`<span class="heritage-slide-number">${introIndex}.</span><span class="heritage-slide-label">${e(s.label.replace(/^\d+\s*[·.:-]\s*/,''))}</span>`;
     const body=isOverview?`<ol class="be-you-step00-text">
-      <li><span class="step00-number">1.</span><span>Talk to your Twin.</span></li>
-      <li><span class="step00-number">2.</span><span>Virtual twin dates.</span></li>
-      <li><span class="step00-number">3.</span><span>Swipe the vibe.</span></li>
-      <li><span class="step00-number">4.</span><span>Chat and meet.</span></li>
+      <li><span class="step00-number">1</span><span>Talk to your Twin</span></li>
+      <li><span class="step00-number">2</span><span>Virtual twin dates</span></li>
+      <li><span class="step00-number">3</span><span>Swipe the vibe</span></li>
+      <li><span class="step00-number">4</span><span>Chat and meet</span></li>
     </ol>`:'';
     const footerActions=isFinal?`<div class="intro-end-actions"><button class="btn" data-action="intro-meet">Meet your twin</button></div>`:'';
     const arrowControls='';
@@ -662,7 +662,7 @@
     const open=releaseIsOpen();
     if(cta){cta.disabled=!canExploreVibes();cta.textContent='Explore matches';}
     if(countdown){
-      countdown.textContent=open?'Today’s connection release · 18:00':`Next release · Today 18:00 · ${timeUntilRelease()}`;
+      countdown.innerHTML=open?"<strong>Today's connection release: 18:00</strong><span>Open now</span>":`<strong>Next release: Today 18:00</strong><span>${timeUntilRelease()}</span>`;
     }
     const message=document.getElementById('studio-brand-message');
     if(message){
@@ -959,19 +959,18 @@
     const scenes=mediaFor(chosen);
     const media=(store.mediaIndex||0)%scenes.length,moment=vibeMoment(chosen,media);
     const person=vibePerson(chosen);
-    app.innerHTML=`<section class="discover-stage vibe-discover-refresh v22-discover v23-discover page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}">
+    app.innerHTML=`<section class="discover-stage vibe-discover-refresh v22-discover v24-discover page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}">
       <div class="wrap discover-inner"><div class="vibe-shell">
-      <div class="vibe-media"><div class="vibe-photo-open" aria-label="Vibe collection. Tap left or right to browse, or open the full connection story.">
+      <div class="vibe-media"><div class="vibe-photo-open" aria-label="Vibe collection. Tap left or right to browse, or tap the middle to open the full profile.">
         <div class="vibe-photo-backdrop">${sceneSurface(moment)}</div>
-        <div class="vibe-photo-touchzones"><button type="button" class="vibe-tap-prev" data-action="media-prev" aria-label="Previous photo">‹</button><button type="button" class="vibe-tap-center" data-action="open-vibe-gallery" aria-label="Open full connection story">Open full connection</button><button type="button" class="vibe-tap-next" data-action="media-next" aria-label="Next photo">›</button></div>
+        <div class="vibe-photo-touchzones"><button type="button" class="vibe-tap-prev" data-action="media-prev" aria-label="Previous photo">‹</button><button type="button" class="vibe-tap-center" data-action="open-vibe-gallery" aria-label="Open full connection story">Open full profile</button><button type="button" class="vibe-tap-next" data-action="media-next" aria-label="Next photo">›</button></div>
         <span class="vibe-photo-counter">${media+1} / ${scenes.length}</span></div>
         <div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous image">‹</button><div class="scene-dots">${scenes.map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next image">›</button></div></div>
-      <div class="vibe-info"><div class="vibe-kicker">SWIPE THE VIBE</div>
+      <div class="vibe-info">
         <div class="vibe-person-line"><strong>${e(person)}</strong><span>${e(chosen.tags.join(' · '))}</span></div>
         <h3 class="vibe-theme-title">${e(chosen.title)}</h3>
-        <p class="vibe-cover-note">${e(chosen.subtitle)}</p>
         <div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote></div>
-        <div class="v22-vibe-listen"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ ${e(VIBE_AUDIO[chosen.id].title)}</button><button type="button" class="v22-view-story" data-action="open-vibe-gallery">Why this could work</button></div>
+        <div class="v22-vibe-listen"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ ${e(VIBE_AUDIO[chosen.id].title)}</button><button type="button" class="v22-view-story" data-action="open-vibe-gallery">Open full profile</button></div>
         <div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">Connect ♥</button></div></div>
       </div></div></section>`;
   }
@@ -1191,13 +1190,13 @@
     const incoming=VIBES.filter(v=>store.likes[v.id]==='like');
     const selected=VIBES.find(v=>v.id===selectedInbox)||incoming[0]||VIBES[0];
     const pinned=`<section class="inbox-group" aria-label="Pinned chats"><div class="section-label">PINNED</div>
-      <button class="inbox-thread" data-action="inbox" data-id="twin"><span class="inbox-avatar">✦</span><span class="inbox-thread-copy"><strong>My Twin</strong><small>Get to know yourself</small></span><span class="inbox-chevron">›</span></button>
+      <button class="inbox-thread" data-action="inbox" data-id="twin"><span class="inbox-avatar">✦</span><span class="inbox-thread-copy"><strong>My Twin</strong><small>Let us get to know you</small></span><span class="inbox-chevron">›</span></button>
       <button class="inbox-thread" data-action="inbox" data-id="safe"><span class="inbox-avatar safe">♡</span><span class="inbox-thread-copy"><strong>Be Safe</strong><small>Plans and check-ins</small></span><span class="inbox-chevron">›</span></button></section>`;
     const matches=`<section class="inbox-group" aria-label="Matches"><div class="section-label">MATCHES</div>
       ${incoming.length?incoming.map(v=>`<button class="inbox-thread" data-action="inbox" data-id="${e(v.id)}"><span class="inbox-avatar match">✧</span><span class="inbox-thread-copy"><strong>${e(vibePerson(v))}</strong><small>Example conversation</small></span><span class="inbox-chevron">›</span></button>`).join(''):'<p class="inbox-placeholder">No matches yet. Discovery connections will appear here after you connect with a vibe.</p>'}</section>`;
     const shortcuts=`<div class="inbox-shortcuts" aria-label="Explore Be-You"><button type="button" data-action="open-studio">Explore Discovery</button><button type="button" data-action="open-privacy">AI &amp; data</button><button type="button" data-route="preferences">Preferences</button><button type="button" data-action="open-questionnaire">Manual questionnaire</button></div>`;
     if(!inboxOpen){
-      app.innerHTML=`<div class="wrap app-page page-enter chats-page inbox-home"><header class="inbox-heading"><h2>Messages<span class="serif">.</span></h2><p class="inbox-heading-copy">Start with My Twin, or jump straight into Discovery. New illustrative connections will appear here after you like a vibe.</p></header><section class="inbox-demo-guide"><div><span class="section-label">FOR THE DEMO</span><h3>Your starting point.</h3><p>Tap <strong>My Twin</strong> to build your profile and feel represented a little better. Or go straight to <strong>Discovery</strong> and explore the vibes first.</p></div><div class="inbox-demo-actions"><button type="button" class="btn" data-action="inbox" data-id="twin">Open My Twin</button><button type="button" class="btn white" data-action="open-studio">Explore Discovery</button></div></section><div class="inbox-home-card">${pinned}${matches}${shortcuts}</div></div>`;
+      app.innerHTML=`<div class="wrap app-page page-enter chats-page inbox-home"><header class="inbox-heading inbox-heading-lite"><span class="section-label">MESSAGES</span></header><section class="inbox-demo-guide inbox-demo-guide-lite"><div><span class="section-label">PSST</span><h3>Talk to your Twin</h3><p>Tell your Twin who you are, what draws you in, and what helps you feel at ease — or skip straight to <strong>Discovery</strong>.</p></div><div class="inbox-demo-actions"><button type="button" class="btn" data-action="inbox" data-id="twin">Open My Twin</button><button type="button" class="btn white" data-action="open-studio">Explore Discovery</button></div></section><div class="inbox-home-card">${pinned}${matches}${shortcuts}</div></div>`;
       return;
     }
     let content='';
