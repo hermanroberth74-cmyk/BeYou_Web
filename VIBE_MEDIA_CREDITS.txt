@@ -1,17 +1,94 @@
-VIBE MEDIA NOTES — Be-You v22
+Be-You v26 · Media Credits
+The new photographs are served from Unsplash by the creators named below (Unsplash License).
+These are real published photographs, not generated images.
+The app stores local fallbacks to remain navigable without remote imagery.
+You need an internet connection to see the newly sourced full-resolution photographs and streamed music.
+Images were not bundled in the ZIP because external downloads were unavailable in this environment.
+Unsplash license: https://unsplash.com/license
 
-Human-made photographs and art: selections from the contributor-supplied website/assets/vibes collection (unchanged original files).
-Public-domain references embedded by external URL with local fallback:
-Vincent van Gogh, Café Terrace at Night (1888)
+deep_mood: Swiss alpine lake at blue hour · Photographer: Chris Weiher
+Source page: https://unsplash.com/photos/snow-capped-mountains-reflected-in-a-lake-at-sunset-3epCdVoYCds
+Remote image: https://images.unsplash.com/photo-1767987470398-60f61e270383?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/human/wonder-aurora.webp
+
+deep_books: An old, warmly lit library · Photographer: Brett Wharton
+Source page: https://unsplash.com/photos/a-large-library-with-a-lot-of-books-on-the-shelves-XaVW0jy1hd4
+Remote image: https://images.unsplash.com/photo-1739918075668-fc7844c6d921?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/human/wonder-library.webp
+
+deep_food: A cappuccino and warm croissants · Photographer: Esra Afşar
+Source page: https://unsplash.com/photos/a-cappuccino-and-croissant-on-a-table-3FziX7DFVJY
+Remote image: https://images.unsplash.com/photo-1720692739658-ee952b1aebb1?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/coffee-table.webp
+
+deep_extra: Still lake beneath a pink alpine dusk · Photographer: eldhose kuriyan
+Source page: https://unsplash.com/photos/mountains-at-sunset-with-colorful-clouds-over-water-lXiU_b9hMb4
+Remote image: https://images.unsplash.com/photo-1770347314659-7fd45b638f87?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/human/wonder-aurora.webp
+
+night_mood: Neon lights and rain-soaked city streets · Photographer: Rochelle Lee
+Source page: https://unsplash.com/photos/neon-signs-illuminate-a-rainy-street-at-night-z6rKHkXMfRw
+Remote image: https://images.unsplash.com/photo-1763431921797-0882f6dec492?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/human/warm-twilight-walk.webp
+
+night_music: Musicians performing live on stage · Photographer: Pierre Goiffon
+Source page: https://unsplash.com/photos/musicians-playing-brass-and-saxophones-on-stage-t_0TKUsvbS8
+Remote image: https://images.unsplash.com/photo-1774437303066-0111ae6e0289?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/human/warm-orange-flower.webp
+
+night_food: Candlelit dinner for two · Photographer: Yimeng Zhao
+Source page: https://unsplash.com/photos/a-romantic-dinner-setting-with-food-and-candles--zcILE8jS0M
+Remote image: https://images.unsplash.com/photo-1772479020020-9bd8d2f577d0?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/coffee-table.webp
+
+wild_mood: Pink sunset over snowy alpine mountains · Photographer: Francesco Ungaro
+Source page: https://unsplash.com/photos/dramatic-sunset-over-snowy-mountains-and-lake-VwEDsOKoQtw
+Remote image: https://images.unsplash.com/photo-1741340418533-8e6b487f3920?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/human/wonder-mountain-sunset.webp
+
+wild_hike: Red jacket on an alpine ridge · Photographer: Luca Massimilian
+Source page: https://unsplash.com/photos/person-in-red-jacket-standing-on-rock-mountain-during-daytime-NCFCbcNVSVQ
+Remote image: https://images.unsplash.com/photo-1594832512784-dbd688e0572e?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/human/wonder-mountain-hike.webp
+
+wild_food: Strawberries, croissants and a meadow picnic · Photographer: Dina Makhmutova
+Source page: https://unsplash.com/photos/picnic-blanket-with-food-and-drinks-in-grassy-field-XlUqWzW_pR8
+Remote image: https://images.unsplash.com/photo-1767747909245-cb4d4841a321?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/sunday-picnic.webp
+
+wild_road: Mountain road twisting into the sunset · Photographer: Will Truettner
+Source page: https://unsplash.com/photos/a-winding-road-in-the-middle-of-a-mountain-range-HHwr5FZ_aE4
+Remote image: https://images.unsplash.com/photo-1633230329829-a52df5940e69?auto=format&fit=crop&w=1400&q=83
+License: Unsplash License
+Fallback: assets/vibes/human/wonder-mountain-hike.webp
+
+PAINTINGS (faithful public-domain reproductions):
+Claude Monet, Bridge over a Pond of Water Lilies (1899): https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_%281899%29.jpg/960px-Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_%281899%29.jpg
+Vincent van Gogh, Café Terrace at Night (1888): https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg/960px-Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg
+Paul Cézanne, Mont Sainte-Victoire: https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_mont-sainte-victoire.jpg?width=1280
+Wikimedia Commons file pages:
+https://commons.wikimedia.org/wiki/File:Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_(1899).jpg
 https://commons.wikimedia.org/wiki/File:Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg
-Wikimedia Commons file page identifies it as CC0/public domain.
+https://commons.wikimedia.org/wiki/File:Cezanne_mont-sainte-victoire.jpg
 
-Cameron Kirby, Photographer Hiking (2016; CC0 prior-to-2017 Unsplash release).
-https://commons.wikimedia.org/wiki/File:Photographer_Hiking_(Unsplash).jpg
-Wikimedia Commons documents its pre-2017 CC0 status. Displayed in Vibe 3 with local fallback. The fallback is a locally included human painting.
+SOUNDTRACKS (human-performed and freely licensed, streamed via Wikimedia Commons):
+Kjartan Abel, Whispers (CC BY-SA 4.0): https://commons.wikimedia.org/wiki/File:Whispers-by-Kjartan-Abel.ogg
+The Unknown Trio, Freejazz (CC BY 4.0): https://commons.wikimedia.org/wiki/File:The_Unknown_Trio_-_Freejazz.ogg
+Kjartan Abel, 25 for 25 (CC BY-SA 4.0): https://commons.wikimedia.org/wiki/File:25-for-25-by-Kjartan-Abel.ogg
 
-No generated images were added in v22. The fictional match photo unlock uses existing illustrative portraits from assets/people, not real user photos.
-
-Vibe quotes in v22 are original text written for the prototype. Ambient track links remain third-party; playback requires a compatible player or a licensed audio file.
-
-Note: The match, dialogue, photo unlocking, and Twin date suggestion are frontend scenarios, not real connections or bookings. Personal browser storage is not encrypted.
+Literary excerpts:
+Emily Dickinson, Poem 303: The Soul selects her own Society
+Sarah Williams, The Old Astronomer: I have loved the stars too fondly to be fearful of the night
+Robert Louis Stevenson, El Dorado: To travel hopefully is a better thing than to arrive
+Demo people and their conversations are invented illustrative characters, not actual profile data.
+Contact notifications, live matchmaking, restaurant reservations are not operational.

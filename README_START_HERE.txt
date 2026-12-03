@@ -1,14 +1,16 @@
-Be-You v22 — complete self-contained frontend
+Be-You v26 — complete GitHub Pages frontend
 
-Publish: upload the contents of THIS folder (index.html, app.js, style.css, assets/, vibe-preview.html) to the root of your GitHub Pages repository.
+To publish to GitHub Pages: extract the ZIP, open website/, and upload the CONTENTS of website/ (index.html, app.js, style.css, assets/, vibe-preview.html, VIBE_MEDIA_CREDITS.txt) to the root of your GitHub Pages repository.
 
-Try the demo journey:
-1. Open Be-You and review the intro or use Discover.
-2. Tap a Vibe collection to see images and its full story.
-3. Choose Connect ♥. You will land directly in Messages, in a scripted fictional match.
-4. Exchange a message, click “Unlock photos”, then “Date idea” and “Send the idea”.
-5. Back to Messages to see all matched conversations.
+What's different in v26:
+- Messages now has only one quiet nudge: "Psst! Talk to your Twin!" No extra promotional paragraph or buttons.
+- The My Twin pinned conversation is the natural starting point; Discover remains in the normal top navigation.
+- Newly sourced photography is from real Unsplash photographers, and reproductions of public-domain paintings are credited in VIBE_MEDIA_CREDITS.txt. To avoid redistribution problems and keep the ZIP compact, these new photos and streamed music load from their hosts over the internet; included local fallbacks can display if remote requests fail.
+- Vibe browsing: one large image at a time; tap the left/right edges to browse, the middle for the full profile; swipe to accept/pass or use buttons.
+- Expanded full profiles: five images (mood, activity, food, artwork, fifth scene), attributed literary text, a short compatibility rationale, fictional Twin exchange, creator credits, and an in-page audio player.
+- A Connect ♥ redirects to the Messages LIST (not automatically opening a chat). Tap the newly highlighted person to begin the fictional sample conversation.
 
-Matching, replies, photo sharing, and date suggestions are scripted frontend interactions. No external messages are sent, no restaurant is booked, and no real dating user exists in this package. The optional local Qwen integration in My Twin remains separate.
+IMPORTANT FOR TESTERS:
+The demo users, messages, AI responses, matches, photo unlock, and suggested dates are scripted illustrations only. No real person is contacted, no reservation is made, and no check-in alerts are delivered automatically. My Twin's optional local AI service is a separate integration that requires your local environment.
 
-Licensing and credits: VIBE_MEDIA_CREDITS.txt and assets/audio/README_ADD_LICENSED_TRACKS.txt.
+Artwork, photography, and soundtrack source pages and licenses: VIBE_MEDIA_CREDITS.txt

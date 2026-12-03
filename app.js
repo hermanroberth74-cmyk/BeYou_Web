@@ -114,8 +114,8 @@
     if(i===2)return `<div class="intro-board board-dates board-dates-v21 board-dates-v23 board-dates-v24">
       <div class="board-caption board-network-line"><span>TWIN NETWORK</span></div>
       <div class="board-drop-field board-drop-field-v24" aria-label="Three example Twin-to-Twin conversations exploring different connections">
-        <div class="intro-date-pair pair-one compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">There’s a gallery open late.</span><span class="studio-float-bubble mine">Perfect. Let’s argue about the art.</span></div><span class="intro-pair-note">curious · playful</span></div>
-        <div class="intro-date-pair pair-two compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">A hike before breakfast?</span><span class="studio-float-bubble mine">Only if coffee comes first.</span></div><span class="intro-pair-note">warm but not quite a fit</span></div>
+        <div class="intro-date-pair pair-one compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">There’s a gallery open late.</span><span class="studio-float-bubble mine">Perfect. Let’s argue about the art.</span></div></div>
+        <div class="intro-date-pair pair-two compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">A hike before breakfast?</span><span class="studio-float-bubble mine">Only if coffee comes first.</span></div></div>
         <div class="intro-date-pair pair-three compact-pair selected-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">I took a train just for jazz.</span><span class="studio-float-bubble mine">Good. I’ll bring snacks and bad ideas.</span></div><span class="drop-match">A promising possibility · attraction checked</span></div>
       </div>
     </div>`;
@@ -172,8 +172,8 @@
     if(i===2)return `<div class="intro-board board-dates board-dates-v21 board-dates-v23 board-dates-v24">
       <div class="board-caption board-network-line"><span>TWIN NETWORK</span></div>
       <div class="board-drop-field board-drop-field-v24" aria-label="Three example Twin-to-Twin conversations exploring different connections">
-        <div class="intro-date-pair pair-one compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">There’s a gallery open late.</span><span class="studio-float-bubble mine">Perfect. Let’s argue about the art.</span></div><span class="intro-pair-note">curious · playful</span></div>
-        <div class="intro-date-pair pair-two compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">A hike before breakfast?</span><span class="studio-float-bubble mine">Only if coffee comes first.</span></div><span class="intro-pair-note">warm but not quite a fit</span></div>
+        <div class="intro-date-pair pair-one compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">There’s a gallery open late.</span><span class="studio-float-bubble mine">Perfect. Let’s argue about the art.</span></div></div>
+        <div class="intro-date-pair pair-two compact-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">A hike before breakfast?</span><span class="studio-float-bubble mine">Only if coffee comes first.</span></div></div>
         <div class="intro-date-pair pair-three compact-pair selected-pair"><div class="studio-float-dialogue compact-dialogue"><span class="studio-float-bubble other">I took a train just for jazz.</span><span class="studio-float-bubble mine">Good. I’ll bring snacks and bad ideas.</span></div><span class="drop-match">A promising possibility · attraction checked</span></div>
       </div>
     </div>`;
@@ -181,21 +181,21 @@
       <div class="board-caption">THREE DIFFERENT CONNECTIONS</div>
       <div class="board-mini-profiles">
         <article class="board-mini-profile">
-          <div class="board-vibe-images"><img src="assets/vibes/human/wonder-aurora.webp" alt="Aurora under a quiet night sky"><img src="assets/vibes/human/wonder-library.webp" alt="Library photograph"></div>
+          <div class="board-vibe-images"><img src="https://images.unsplash.com/photo-1767987470398-60f61e270383?auto=format&fit=crop&w=1400&q=83" data-fallback="assets/vibes/human/wonder-aurora.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Aurora under a quiet night sky"><img src="assets/vibes/human/wonder-library.webp" alt="Library photograph"></div>
           <b>Between the words</b><span class="board-mood">Deep · mysterious</span>
           <p>Late library talks</p><blockquote>I like the quiet bits.</blockquote>
           <span class="board-track">♫ Sanctuary</span>
           <div class="board-twin-quote">Twin Date: Let’s keep talking.</div>
         </article>
         <article class="board-mini-profile">
-          <div class="board-vibe-images"><img src="assets/vibes/human/warm-twilight-walk.webp" alt="Moody twilight photograph"><img src="assets/vibes/human/warm-orange-flower.webp" alt="Vivid orange flower photograph"></div>
+          <div class="board-vibe-images"><img src="https://images.unsplash.com/photo-1763431921797-0882f6dec492?auto=format&fit=crop&w=1400&q=83" data-fallback="assets/vibes/human/warm-twilight-walk.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Moody twilight photograph"><img src="assets/vibes/human/warm-orange-flower.webp" alt="Vivid orange flower photograph"></div>
           <b>The night that never ended</b><span class="board-mood">Passionate · electric</span>
           <p>Jazz after dinner</p><blockquote>Just one more song.</blockquote>
           <span class="board-track">♫ Distances</span>
           <div class="board-twin-quote">Twin Date: Last train? What train?</div>
         </article>
         <article class="board-mini-profile">
-          <div class="board-vibe-images"><img src="assets/vibes/human/wonder-mountain-hike.webp" alt="Mountain adventure photograph"><img src="assets/vibes/human/wonder-mountain-sunset.webp" alt="Golden mountain sunset photograph"></div>
+          <div class="board-vibe-images"><img src="https://images.unsplash.com/photo-1741340418533-8e6b487f3920?auto=format&fit=crop&w=1400&q=83" data-fallback="assets/vibes/human/wonder-mountain-sunset.webp" onerror="this.onerror=null;this.src=this.dataset.fallback" alt="Mountain adventure photograph"><img src="assets/vibes/human/wonder-mountain-sunset.webp" alt="Golden mountain sunset photograph"></div>
           <b>Take the wrong turn</b><span class="board-mood">Spontaneous · playful</span>
           <p>Unplanned train trip</p><blockquote>Which way now?</blockquote>
           <span class="board-track">♫ Spaces Between</span>
@@ -209,7 +209,7 @@
         <div class="board-mini-phone"><div class="board-phone-top"><span class="board-phone-dot"></span><b>Alex &amp; Maja</b></div>
           <div class="board-phone-messages">
             <div class="board-phone-msg"><b>Alex</b>Jazz next week? Then photos unlocked?</div>
-            <div class="board-phone-msg sent"><b>Maja</b>Wow, you are my type. Almost ;) </div>
+            <div class="board-phone-msg sent"><b>Maja</b>Okay… you are very much my type. Almost 😉</div>
             <div class="board-phone-hint">✦ Photos unlocked</div>
             <div class="board-phone-msg private"><b>My Twin · private</b>You both like Italian food. Monday at 19:00 could fit.</div>
             <div class="board-phone-msg sent"><b>Maja</b>Italian on Monday?</div>
@@ -341,38 +341,38 @@
   const HUMAN_ART='assets/vibes/human/';
   const VIBE_MEDIA={
     '1':[
-      {kind:'photo',role:'Mood',src:HUMAN_ART+'wonder-library.webp',caption:'Library hush · human photography',creator:'photographybyog'},
-      {kind:'photo',role:'Activity',src:'assets/vibes/forest-walk.webp',caption:'A walk with no hurry · human photography',creator:'Be-You contributor'},
-      {kind:'photo',role:'Food',src:'assets/vibes/breakfast-table.webp',caption:'Coffee, fruit and a slow start · human photography',creator:'Be-You contributor'},
-      {kind:'photo',role:'Painting',src:HUMAN_ART+'warm-rain-shelter.webp',caption:'Rain Shelter · human-created painting',creator:'isroart'},
-      {kind:'photo',role:'Colour',src:HUMAN_ART+'wonder-aurora.webp',caption:'Night sky · human photography',creator:'giga_pixels_'}
+      {kind:'photo',role:'Atmosphere',src:'https://images.unsplash.com/photo-1767987470398-60f61e270383?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/human/wonder-aurora.webp',caption:'Swiss alpine lake at blue hour',creator:'Chris Weiher',sourceUrl:'https://unsplash.com/photos/snow-capped-mountains-reflected-in-a-lake-at-sunset-3epCdVoYCds',license:'Unsplash License'},
+      {kind:'photo',role:'Where we meet',src:'https://images.unsplash.com/photo-1739918075668-fc7844c6d921?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/human/wonder-library.webp',caption:'An old, warmly lit library',creator:'Brett Wharton',sourceUrl:'https://unsplash.com/photos/a-large-library-with-a-lot-of-books-on-the-shelves-XaVW0jy1hd4',license:'Unsplash License'},
+      {kind:'photo',role:'Something to share',src:'https://images.unsplash.com/photo-1720692739658-ee952b1aebb1?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/coffee-table.webp',caption:'A cappuccino and warm croissants',creator:'Esra Afşar',sourceUrl:'https://unsplash.com/photos/a-cappuccino-and-croissant-on-a-table-3FziX7DFVJY',license:'Unsplash License'},
+      {kind:'photo',role:'Painting',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_%281899%29.jpg/960px-Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_%281899%29.jpg',fallback:'assets/vibes/human/warm-rain-shelter.webp',caption:'Bridge over a Pond of Water Lilies (1899)',creator:'Claude Monet',sourceUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_%281899%29.jpg/960px-Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_%281899%29.jpg',license:'Public domain'},
+      {kind:'photo',role:'After the city',src:'https://images.unsplash.com/photo-1770347314659-7fd45b638f87?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/human/wonder-aurora.webp',caption:'Still lake beneath a pink alpine dusk',creator:'eldhose kuriyan',sourceUrl:'https://unsplash.com/photos/mountains-at-sunset-with-colorful-clouds-over-water-lXiU_b9hMb4',license:'Unsplash License'}
     ],
     '2':[
-      {kind:'photo',role:'Mood',src:HUMAN_ART+'warm-twilight-walk.webp',caption:'Blue hour streets · human photography',creator:'photographybyog'},
-      {kind:'photo',role:'Activity',src:'assets/vibes/coffee-date.webp',caption:'Coffee after the music · human photography',creator:'Be-You contributor'},
-      {kind:'photo',role:'Food',src:'assets/vibes/coffee-table.webp',caption:'Something sweet after midnight · human photography',creator:'Be-You contributor'},
-      {kind:'photo',role:'Painting',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg/960px-Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg',fallback:HUMAN_ART+'warm-tension-painting.webp',caption:'Café Terrace at Night · Vincent van Gogh',creator:'Vincent van Gogh',sourceUrl:'https://commons.wikimedia.org/wiki/File:Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg',license:'CC0 / public domain'},
-      {kind:'photo',role:'Colour',src:HUMAN_ART+'play-red-branches.webp',caption:'Night colour study · human-created painting',creator:'isroart'}
+      {kind:'photo',role:'Atmosphere',src:'https://images.unsplash.com/photo-1763431921797-0882f6dec492?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/human/warm-twilight-walk.webp',caption:'Neon lights and rain-soaked city streets',creator:'Rochelle Lee',sourceUrl:'https://unsplash.com/photos/neon-signs-illuminate-a-rainy-street-at-night-z6rKHkXMfRw',license:'Unsplash License'},
+      {kind:'photo',role:'A night out',src:'https://images.unsplash.com/photo-1774437303066-0111ae6e0289?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/human/warm-orange-flower.webp',caption:'Musicians performing live on stage',creator:'Pierre Goiffon',sourceUrl:'https://unsplash.com/photos/musicians-playing-brass-and-saxophones-on-stage-t_0TKUsvbS8',license:'Unsplash License'},
+      {kind:'photo',role:'Dinner',src:'https://images.unsplash.com/photo-1772479020020-9bd8d2f577d0?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/coffee-table.webp',caption:'Candlelit dinner for two',creator:'Yimeng Zhao',sourceUrl:'https://unsplash.com/photos/a-romantic-dinner-setting-with-food-and-candles--zcILE8jS0M',license:'Unsplash License'},
+      {kind:'photo',role:'Painting',src:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg/960px-Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg',fallback:'assets/vibes/human/warm-tension-painting.webp',caption:'Café Terrace at Night (1888)',creator:'Vincent van Gogh',sourceUrl:'https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg/960px-Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg',license:'Public domain'},
+      {kind:'photo',role:'Last song',src:'assets/vibes/human/warm-orange-flower.webp',caption:'Colour, just before dawn',creator:'Be-You human-art contributor',license:'Contributor-supplied image'}
     ],
     '3':[
-      {kind:'photo',role:'Mood',src:HUMAN_ART+'wonder-mountain-sunset.webp',caption:'Open sky · human photography',creator:'photographybyog'},
-      {kind:'photo',role:'Activity',src:HUMAN_ART+'wonder-mountain-hike.webp',caption:'Climb first, decide later · human photography',creator:'giga_pixels_'},
-      {kind:'photo',role:'Food',src:'assets/vibes/sunday-picnic.webp',caption:'A picnic worth missing the timetable for · human photography',creator:'Be-You contributor'},
-      {kind:'photo',role:'Painting',src:HUMAN_ART+'play-lemons.webp',caption:'Lemons · human-created painting',creator:'isroart'},
-      {kind:'photo',role:'A place',src:'assets/vibes/sunlit-trees.webp',caption:'A path that keeps going · human photography',creator:'Be-You contributor'}
+      {kind:'photo',role:'Atmosphere',src:'https://images.unsplash.com/photo-1741340418533-8e6b487f3920?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/human/wonder-mountain-sunset.webp',caption:'Pink sunset over snowy alpine mountains',creator:'Francesco Ungaro',sourceUrl:'https://unsplash.com/photos/dramatic-sunset-over-snowy-mountains-and-lake-VwEDsOKoQtw',license:'Unsplash License'},
+      {kind:'photo',role:'An adventure',src:'https://images.unsplash.com/photo-1594832512784-dbd688e0572e?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/human/wonder-mountain-hike.webp',caption:'Red jacket on an alpine ridge',creator:'Luca Massimilian',sourceUrl:'https://unsplash.com/photos/person-in-red-jacket-standing-on-rock-mountain-during-daytime-NCFCbcNVSVQ',license:'Unsplash License'},
+      {kind:'photo',role:'Food for the road',src:'https://images.unsplash.com/photo-1767747909245-cb4d4841a321?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/sunday-picnic.webp',caption:'Strawberries, croissants and a meadow picnic',creator:'Dina Makhmutova',sourceUrl:'https://unsplash.com/photos/picnic-blanket-with-food-and-drinks-in-grassy-field-XlUqWzW_pR8',license:'Unsplash License'},
+      {kind:'photo',role:'Painting',src:'https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_mont-sainte-victoire.jpg?width=1280',fallback:'assets/vibes/human/play-lemons.webp',caption:'Mont Sainte-Victoire',creator:'Paul Cézanne',sourceUrl:'https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_mont-sainte-victoire.jpg?width=1280',license:'Public domain'},
+      {kind:'photo',role:'The long way home',src:'https://images.unsplash.com/photo-1633230329829-a52df5940e69?auto=format&fit=crop&w=1400&q=83',fallback:'assets/vibes/human/wonder-mountain-hike.webp',caption:'Mountain road twisting into the sunset',creator:'Will Truettner',sourceUrl:'https://unsplash.com/photos/a-winding-road-in-the-middle-of-a-mountain-range-HHwr5FZ_aE4',license:'Unsplash License'}
     ]
   };
   // Verified public-domain literary excerpts, credited to their authors.
   // Ambient links point to HUMAN-MADE CC BY tracks by named musicians on Free Music Archive.
   const VIBE_LITERATURE={
-    '1':{quote:'Some conversations make silence feel like home.',author:'',work:''},
-    '2':{quote:'We said one more song. We meant the whole night.',author:'',work:''},
-    '3':{quote:'One wrong turn and the day became ours.',author:'',work:''}
+    '1':{quote:'The Soul selects her own Society —',author:'Emily Dickinson',work:'Poem 303'},
+    '2':{quote:'I have loved the stars too fondly to be fearful of the night.',author:'Sarah Williams',work:'The Old Astronomer'},
+    '3':{quote:'To travel hopefully is a better thing than to arrive.',author:'Robert Louis Stevenson',work:'El Dorado'}
   };
   const VIBE_AUDIO={
-    '1':{title:'Sanctuary',artist:'Pamela Yuen',url:'https://freemusicarchive.org/index.php/music/pamela-yuen/ambient-music-1/sanctuary-1/',license:'CC BY 4.0'},
-    '2':{title:'Distances',artist:'JMHBM (Johnathon M. Horner)',url:'https://freemusicarchive.org/music/beat-mekanik/single/distances/',license:'CC BY 4.0'},
-    '3':{title:'The Spaces Between',artist:'Pamela Yuen',url:'https://freemusicarchive.org/index.php/music/pamela-yuen/ambient-music-1/the-spaces-between/',license:'CC BY 4.0'}
+    '1':{title:'Whispers',artist:'Kjartan Abel',url:'https://commons.wikimedia.org/wiki/File:Whispers-by-Kjartan-Abel.ogg',stream:'https://commons.wikimedia.org/wiki/Special:FilePath/Whispers-by-Kjartan-Abel.ogg',license:'CC BY-SA 4.0'},
+    '2':{title:'Freejazz',artist:'The Unknown Trio',url:'https://commons.wikimedia.org/wiki/File:The_Unknown_Trio_-_Freejazz.ogg',stream:'https://commons.wikimedia.org/wiki/Special:FilePath/The_Unknown_Trio_-_Freejazz.ogg',license:'CC BY 4.0'},
+    '3':{title:'25 for 25',artist:'Kjartan Abel',url:'https://commons.wikimedia.org/wiki/File:25-for-25-by-Kjartan-Abel.ogg',stream:'https://commons.wikimedia.org/wiki/Special:FilePath/25-for-25-by-Kjartan-Abel.ogg',license:'CC BY-SA 4.0'}
   };
   const shortTwinExchange=id=>(VIBE_EXTRAS[id]||[]).find(x=>x.kind==='exchange')?.text||'';
   // Keep the conversational meaning intact while presenting each turn like a chat.
@@ -596,7 +596,7 @@
         <div class="modal-footer intro-minimal-footer"><div class="intro-progress">${arrowControls}${introDots}</div>${footerActions}</div>
       </section></div>`;
   }
-  function goMeetTwin(){document.getElementById('modal-root').innerHTML='';store.stage=0;store.onboardComplete=true;selectedInbox='twin';inboxOpen=false;save();setRoute('messages');notice('Start with My Twin, or jump straight to Discovery.');}
+  function goMeetTwin(){document.getElementById('modal-root').innerHTML='';store.stage=0;store.onboardComplete=true;selectedInbox='twin';inboxOpen=false;save();setRoute('messages');}
   const fields=(group,key,label,type='text',opts={},full=false)=>{const val=store[group]?.[key]??'';let input;if(type==='select'){input=`<select data-group="${group}" name="${key}">${Object.entries(opts).map(([v,n])=>`<option value="${e(v)}" ${String(val)===v?'selected':''}>${e(n)}</option>`).join('')}</select>`}else if(type==='textarea'){input=`<textarea data-group="${group}" name="${key}" placeholder="${e(opts.placeholder||'')}" rows="3">${e(val)}</textarea>`}else input=`<input data-group="${group}" name="${key}" type="${type}" value="${e(val)}" placeholder="${e(opts.placeholder||'')}" ${opts.min?`min="${opts.min}"`:''} ${opts.max?`max="${opts.max}"`:''}>`;return `<label class="form-field ${full?'full':''}"><span>${e(label)}</span>${input}${opts.note?`<small>${e(opts.note)}</small>`:''}</label>`};
   const stepTitles=[['A little about you.','The basics help us understand who might be relevant. Nothing needs to sound impressive.'],['Tell me who you are.','Five starting points, not a personality test. Answer in your own words. Skip anything you don’t want to share.'],['Your type. Your terms.','Attraction matters too. Describe your preferences, non-negotiables, and where you’re flexible.'],['Explore what catches your eye.',''],['The ways you love.','What feels natural when you give and receive affection? Choose as many as you like.'],['Add photos','Optional photos for twin-assisted attraction matching. You can change them any time.']];
   function renderOnboard(){const n=Math.min(5,store.stage||0),meta=stepTitles[n];app.innerHTML=`<div class="wrap-narrow onboard-layout page-enter"><div class="eyebrow">YOUR FIRST CHAPTER · ${n+1} OF 6</div><div class="stepper">${Array.from({length:6},(_,i)=>`<i class="${i<=n?'done':''}"></i>`).join('')}</div><div class="onboard-title"><h2>${meta[0]}</h2>${meta[1]?`<p>${meta[1]}</p>`:''}</div><div class="onboard-form">${n===0?basicForm():n===1?deeperForm():n===2?physicalForm():n===3?calibrationForm():n===4?affectionOnboardForm():photoUploadForm()}${n!==3?`<div class="onboard-actions"><button class="btn outline" data-action="step-back" ${n===0?'disabled':''}>← Back</button><button class="btn" data-action="${n===5?'complete-onboard':'step-next'}">${n===5?(editingPhotosFromTwin?'Save & return to My Twin →':'Explore chemistry →'):'Continue →'}</button></div>`:`<div class="onboard-actions"><button class="btn outline" data-action="step-back">← Back</button><button class="btn soft" data-action="skip-calib">Continue to affection →</button></div>`}</div></div>`}
@@ -935,19 +935,7 @@
   }
   function openVibeAudioPanel(id){
     const track=VIBE_AUDIO[id];if(!track)return;
-    // Free Music Archive is third-party. Its official track page is framed only if
-    // the provider permits it. Do not silently substitute synthetic music.
-    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim vibe-audio-scrim" data-dismiss="audio"><section class="vibe-audio-panel" role="dialog" aria-modal="true" aria-label="Listen to ${e(track.title)}"><div class="row spread"><strong>Soundtrack · ${e(track.title)}</strong><button type="button" class="modal-x" data-action="close-modal" aria-label="Close player">×</button></div><p>${e(track.artist)} · ${e(track.license)}</p><div class="audio-embed-wrap" id="vibe-audio-player"><iframe src="${e(track.url)}" title="${e(track.title)} — artist's player" loading="lazy" allow="autoplay" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin allow-popups"></iframe></div><p class="tiny">If the provider blocks its embedded player, use the official track link below. Local audio files, when supplied, play with native controls here.</p><a class="vibe-audio-control" href="${e(track.url)}" target="_blank" rel="noopener noreferrer">Open official track</a></section></div>`;
-    // Prefer a same-origin MP3 explicitly licensed and added by the site owner.
-    // The distributed prototype does not bundle somebody else's recording.
-    const audioName={'1':'sanctuary-pamela-yuen.mp3','2':'distances-jmhbm.mp3','3':'the-spaces-between-pamela-yuen.mp3'}[id];
-    const audioSrc=audioName&&'assets/audio/'+audioName;
-    if(audioSrc){fetch(audioSrc,{method:'HEAD'}).then(r=>{
-      if(!r.ok||!document.getElementById('vibe-audio-player'))return;
-      const container=document.getElementById('vibe-audio-player');
-      container.innerHTML=`<audio controls preload="none" style="width:100%" aria-label="Play ${e(track.title)}"><source src="${e(audioSrc)}" type="audio/mpeg">Audio playback is not supported in this browser.</audio>`;
-      container.classList.add('vibe-native-audio');
-    }).catch(()=>{});}
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim vibe-audio-scrim" data-dismiss="audio"><section class="vibe-audio-panel" role="dialog" aria-modal="true" aria-label="Listen to ${e(track.title)}"><div class="row spread"><strong>♫ ${e(track.title)}</strong><button type="button" class="modal-x" data-action="close-modal" aria-label="Close player">×</button></div><p>${e(track.artist)} · ${e(track.license)}</p><audio controls autoplay preload="metadata" src="${e(track.stream)}" style="width:100%;margin:12px 0" aria-label="Play ${e(track.title)}"></audio><p class="tiny">A freely licensed recording by a human musician. Streaming requires internet access.</p><a class="vibe-audio-control" href="${e(track.url)}" target="_blank" rel="noopener noreferrer">Open track and credits ↗</a></section></div>`;
   }
   function renderDiscover(){
     if(!canExploreVibes()){setRoute('studio');return;}
@@ -959,32 +947,30 @@
     const scenes=mediaFor(chosen);
     const media=(store.mediaIndex||0)%scenes.length,moment=vibeMoment(chosen,media);
     const person=vibePerson(chosen);
-    app.innerHTML=`<section class="discover-stage vibe-discover-refresh v22-discover v24-discover page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}">
+    app.innerHTML=`<section class="discover-stage vibe-discover-refresh v26-discover page-enter" style="--wash:${chosen.colors[0]};--wash2:${chosen.colors[1]}">
       <div class="wrap discover-inner"><div class="vibe-shell">
-      <div class="vibe-media"><div class="vibe-photo-open" aria-label="Vibe collection. Tap left or right to browse, or tap the middle to open the full profile.">
+      <div class="vibe-media"><div class="vibe-photo-open" aria-label="Tap left or right for the next image; tap in the middle to read the full profile">
         <div class="vibe-photo-backdrop">${sceneSurface(moment)}</div>
-        <div class="vibe-photo-touchzones"><button type="button" class="vibe-tap-prev" data-action="media-prev" aria-label="Previous photo">‹</button><button type="button" class="vibe-tap-center" data-action="open-vibe-gallery" aria-label="Open full connection story">Open full profile</button><button type="button" class="vibe-tap-next" data-action="media-next" aria-label="Next photo">›</button></div>
-        <span class="vibe-photo-counter">${media+1} / ${scenes.length}</span></div>
-        <div class="vibe-photo-nav"><button data-action="media-prev" aria-label="Previous image">‹</button><div class="scene-dots">${scenes.map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div><button data-action="media-next" aria-label="Next image">›</button></div></div>
-      <div class="vibe-info">
-        <div class="vibe-person-line"><strong>${e(person)}</strong><span>${e(chosen.tags.join(' · '))}</span></div>
-        <h3 class="vibe-theme-title">${e(chosen.title)}</h3>
-        <div class="vibe-words-preview"><blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote></div>
-        <div class="v22-vibe-listen"><button type="button" class="vibe-audio-control" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ ${e(VIBE_AUDIO[chosen.id].title)}</button><button type="button" class="v22-view-story" data-action="open-vibe-gallery">Open full profile</button></div>
-        <div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">Connect ♥</button></div></div>
-      </div></div></section>`;
+        <div class="vibe-photo-touchzones"><button type="button" class="vibe-tap-prev" data-action="media-prev" aria-label="Previous photo">‹</button><button type="button" class="vibe-tap-center" data-action="open-vibe-gallery" aria-label="Open ${e(chosen.title)} full profile">Open full profile</button><button type="button" class="vibe-tap-next" data-action="media-next" aria-label="Next photo">›</button></div>
+        <span class="vibe-photo-counter">${media+1} / ${scenes.length}</span>
+        <div class="v26-photo-dots" aria-label="Photo ${media+1} of ${scenes.length}">${scenes.map((_,i)=>`<span class="${i===media?'active':''}"></span>`).join('')}</div>
+      </div></div>
+      <div class="vibe-info"><div class="vibe-person-line"><strong>${e(person)}</strong><span>${e(chosen.tags.join(' · '))}</span></div>
+        <h2 class="vibe-theme-title">${e(chosen.title)}</h2>
+        <div class="v26-vibe-links"><button class="v26-profile-link" type="button" data-action="open-vibe-gallery">Read the connection</button><button class="v26-audio-link" type="button" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ ${e(VIBE_AUDIO[chosen.id].title)}</button></div>
+        <div class="swipe-actions"><button class="btn white" data-action="vibe-pass">Not my vibe</button><button class="btn" data-action="vibe-like">Connect ♥</button></div>
+      </div></div></div></section>`;
   }
   function renderVibeGallery(){
     const chosen=activeVibe();const scenes=mediaFor(chosen);const index=(store.mediaIndex||0)%scenes.length;
     document.getElementById('modal-root').innerHTML=`<div class="modal-scrim vibe-gallery-scrim" data-dismiss="gallery"><section class="vibe-gallery" role="dialog" aria-modal="true" aria-labelledby="vibe-gallery-title"><div class="vibe-gallery-header"><div><span class="eyebrow">${e(vibePerson(chosen))}</span><h2 id="vibe-gallery-title">${e(chosen.title)}</h2><p class="vibe-gallery-subtitle">${e(chosen.subtitle)}</p></div><button class="modal-x" data-action="close-vibe-gallery" aria-label="Close gallery">×</button></div><div class="vibe-gallery-stage" data-gallery-swipe="1"><div class="vibe-gallery-tapzones"><button type="button" data-action="gallery-prev" aria-label="Previous image"></button><button type="button" data-action="gallery-next" aria-label="Next image"></button></div><button class="vibe-gallery-arrow prev" data-action="gallery-prev" aria-label="Previous scene">‹</button>${sceneSurface(vibeMoment(chosen,index),true)}<button class="vibe-gallery-arrow next" data-action="gallery-next" aria-label="Next scene">›</button><span class="vibe-gallery-count">${index+1} / ${scenes.length}</span></div><div class="vibe-gallery-thumbs">${scenes.map((m,i)=>`<button class="${i===index?'active':''}" data-action="gallery-jump" data-index="${i}" aria-label="View vibe moment ${i+1}">${m.src?`<img src="${e(m.src)}" data-fallback="${e(m.fallback||'')}" onerror="if(this.dataset.fallback){this.onerror=null;this.src=this.dataset.fallback}" alt="">`:`<span class="vibe-word-thumb">${e({sound:'♫',poem:'✦',activity:'↗',exchange:'❝',quote:'❞'}[m.kind]||'✦')}</span>`}<span>${i+1}</span></button>`).join('')}</div><div class="vibe-gallery-profile" aria-label="Expanded connection story">
-      <p class="vibe-gallery-why">${e(chosen.why)}</p>
-      <blockquote>${e(VIBE_LITERATURE[chosen.id].quote)}</blockquote>
-      <p class="vibe-gallery-activity">${e((VIBE_EXTRAS[chosen.id]||[]).find(x=>x.kind==='activity')?.text||'')}</p>
-      <h3>Why we think this could work</h3>
-      <p>${e(chosen.subtitle)}</p>
-      <h3>From the virtual date</h3>
-      ${twinDateBubbles(chosen.id)}
-      <div class="vibe-audio-row"><button class="vibe-audio-control" type="button" data-action="play-vibe-audio" data-vibe="${e(chosen.id)}">♫ Listen: ${e(VIBE_AUDIO[chosen.id].title)}</button><small>${e(VIBE_AUDIO[chosen.id].artist)}</small></div>
+      <div class="v26-gallery-mood"><span>THE FEELING</span><p>${e(chosen.subtitle)}</p></div>
+      <blockquote class="v26-literary-quote">“${e(VIBE_LITERATURE[chosen.id].quote)}”<cite>${e(VIBE_LITERATURE[chosen.id].author)} · ${e(VIBE_LITERATURE[chosen.id].work)}</cite></blockquote>
+      <div class="v26-gallery-why"><h3>Why this might feel right</h3><p>${e(chosen.why)}</p></div>
+      <div class="v26-gallery-activity"><h3>A moment together</h3><p>${e((VIBE_EXTRAS[chosen.id]||[]).find(x=>x.kind==='activity')?.text||'')}</p></div>
+      <div class="v26-gallery-sound"><span class="eyebrow">A HUMAN-MADE SOUNDTRACK</span><strong>♫ ${e(VIBE_AUDIO[chosen.id].title)}</strong><small>${e(VIBE_AUDIO[chosen.id].artist)} · ${e(VIBE_AUDIO[chosen.id].license)}</small><audio controls preload="none" src="${e(VIBE_AUDIO[chosen.id].stream)}" aria-label="Play ${e(VIBE_AUDIO[chosen.id].title)}"></audio><a href="${e(VIBE_AUDIO[chosen.id].url)}" target="_blank" rel="noopener noreferrer">Source and artist credit ↗</a></div>
+      <div class="v26-gallery-exchange"><h3>From the virtual date</h3>${twinDateBubbles(chosen.id)}</div>
+      <details class="v26-credits"><summary>The photographers and artists</summary>${scenes.map(m=>`<div><span>${e(m.role)}: ${e(m.creator)}</span>${m.sourceUrl?` <a href="${e(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">View source ↗</a>`:''}<small>${e(m.license||'Creator-supplied')}</small></div>`).join('')}</details>
     </div><div class="vibe-gallery-actions"><button class="btn outline small" data-action="vibe-artists-info">ⓘ About the artists</button><button class="btn outline small" data-action="close-vibe-gallery">Back to vibe</button><button class="btn small" data-action="gallery-discuss">Ask My Twin</button></div></section></div>`;
     galleryOpen=true;
   }
@@ -1031,14 +1017,8 @@
     root.querySelector('.modal-x')?.focus();
   }
   function showVibeArtistInfo(){
-    const vibe=activeVibe(),art=VIBE_MEDIA[vibe.id]||[],audio=VIBE_AUDIO[vibe.id];
-    const original=[...new Set(art.filter(a=>!a.sourceUrl).map(a=>a.creator))];
-    const commons=art.filter(a=>a.sourceUrl);
-    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="artists-title"><div class="row spread"><span class="eyebrow">BE-YOU COLLECTION</span><button class="modal-x" data-action="close-artist-info" aria-label="Close artist information">×</button></div><h2 id="artists-title">The humans behind these works.</h2>
-      ${original.map(c=>c==='Be-You contributor'?'<p>Photography: Be-You contributor collection</p>':`<p>Art / photography: <a href="https://www.instagram.com/${encodeURIComponent(c)}/" rel="noopener noreferrer" target="_blank">@${e(c)}</a></p>`).join('')}
-      ${commons.map(a=>`<p>Photography: <a href="${e(a.sourceUrl)}" target="_blank" rel="noopener noreferrer">${e(a.creator)}</a> · ${e(a.license)} · Wikimedia Commons</p>`).join('')}
-      <p>Music: <a href="${e(audio.url)}" rel="noopener noreferrer" target="_blank">${e(audio.title)} · ${e(audio.artist)}</a> (${e(audio.license)}).</p>
-      <p class="tiny">Twin-date dialogue is fictional. External Wikimedia photos need an internet connection; the site includes local visual fallbacks.</p><button class="btn" data-action="close-artist-info">Back to the connection</button></section></div>`;
+    const vibe=activeVibe(),scenes=mediaFor(vibe),audio=VIBE_AUDIO[vibe.id];
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="privacy-modal" role="dialog" aria-modal="true"><div class="row spread"><span class="eyebrow">THE BE-YOU COLLECTION</span><button class="modal-x" data-action="close-artist-info" aria-label="Close artist information">×</button></div><h2>Meet the photographers and artists</h2><p>Real photographs, hand-painted art and music made by people.</p>${scenes.map(m=>`<p><b>${e(m.role)}:</b> ${e(m.creator)} · ${e(m.license||'Contributor-supplied')}${m.sourceUrl?` · <a href="${e(m.sourceUrl)}" target="_blank" rel="noopener noreferrer">Original work ↗</a>`:''}</p>`).join('')}<p><b>Music:</b> ${e(audio.artist)} — <a href="${e(audio.url)}" target="_blank" rel="noopener noreferrer">${e(audio.title)}</a> (${e(audio.license)})</p><p class="tiny">Some licensed photographs, paintings and recordings are hosted by their original providers and need internet access. Local image fallbacks are included.</p><button class="btn" data-action="close-artist-info">Back to the connection</button></section></div>`;
   }
   // Be Safe is an opt-in frontend demonstration. NO network monitoring,
   // automatic outgoing alerts, background delivery, or inference is implemented.
@@ -1193,10 +1173,10 @@
       <button class="inbox-thread" data-action="inbox" data-id="twin"><span class="inbox-avatar">✦</span><span class="inbox-thread-copy"><strong>My Twin</strong><small>Let us get to know you</small></span><span class="inbox-chevron">›</span></button>
       <button class="inbox-thread" data-action="inbox" data-id="safe"><span class="inbox-avatar safe">♡</span><span class="inbox-thread-copy"><strong>Be Safe</strong><small>Plans and check-ins</small></span><span class="inbox-chevron">›</span></button></section>`;
     const matches=`<section class="inbox-group" aria-label="Matches"><div class="section-label">MATCHES</div>
-      ${incoming.length?incoming.map(v=>`<button class="inbox-thread" data-action="inbox" data-id="${e(v.id)}"><span class="inbox-avatar match">✧</span><span class="inbox-thread-copy"><strong>${e(vibePerson(v))}</strong><small>Example conversation</small></span><span class="inbox-chevron">›</span></button>`).join(''):'<p class="inbox-placeholder">No matches yet. Discovery connections will appear here after you connect with a vibe.</p>'}</section>`;
+      ${incoming.length?incoming.map(v=>`<button class="inbox-thread ${store.newMatchId===v.id?'v26-new-match':''}" data-action="inbox" data-id="${e(v.id)}"><span class="inbox-avatar match">✧</span><span class="inbox-thread-copy"><strong>${e(vibePerson(v))}</strong><small>${store.newMatchId===v.id?'New connection · Say hello':'Your conversation'}</small></span><span class="inbox-chevron">›</span></button>`).join(''):'<p class="inbox-placeholder">No matches yet.</p>'}</section>`;
     const shortcuts=`<div class="inbox-shortcuts" aria-label="Explore Be-You"><button type="button" data-action="open-studio">Explore Discovery</button><button type="button" data-action="open-privacy">AI &amp; data</button><button type="button" data-route="preferences">Preferences</button><button type="button" data-action="open-questionnaire">Manual questionnaire</button></div>`;
     if(!inboxOpen){
-      app.innerHTML=`<div class="wrap app-page page-enter chats-page inbox-home"><header class="inbox-heading inbox-heading-lite"><span class="section-label">MESSAGES</span></header><section class="inbox-demo-guide inbox-demo-guide-lite"><div><span class="section-label">PSST</span><h3>Talk to your Twin</h3><p>Tell your Twin who you are, what draws you in, and what helps you feel at ease — or skip straight to <strong>Discovery</strong>.</p></div><div class="inbox-demo-actions"><button type="button" class="btn" data-action="inbox" data-id="twin">Open My Twin</button><button type="button" class="btn white" data-action="open-studio">Explore Discovery</button></div></section><div class="inbox-home-card">${pinned}${matches}${shortcuts}</div></div>`;
+      app.innerHTML=`<div class="wrap app-page page-enter chats-page inbox-home"><p class="inbox-nudge">Psst! Talk to your Twin!</p><div class="inbox-home-card">${pinned}${matches}${shortcuts}</div></div>`;
       return;
     }
     let content='';
@@ -1254,9 +1234,9 @@
     store.likes[chosen.id]=status;
     const next=activeVibes()[0];store.vibeIndex=next?.id||chosen.id;store.mediaIndex=0;
     if(status==='like'){
-      ensureMatchStory(chosen.id);selectedInbox=chosen.id;inboxOpen=true;galleryOpen=false;
+      ensureMatchStory(chosen.id);selectedInbox=chosen.id;inboxOpen=false;store.newMatchId=chosen.id;galleryOpen=false;
       document.getElementById('modal-root').innerHTML='';save();
-      route='messages';render();window.scrollTo(0,0);notice('A new connection · '+vibePerson(chosen));return;
+      route='messages';render();window.scrollTo(0,0);notice('You connected with '+vibePerson(chosen)+'. Say hello when you’re ready.');return;
     }
     save();renderDiscover();notice('Not your vibe.');
   }
@@ -1678,7 +1658,7 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
   });
   // Swipe the Discover card itself left/right to pass or save a fictional vibe.
   let discoverGesture=null;
-  document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.vibe-shell');if(ev.pointerType!=='mouse'||route!=='discover'||galleryOpen||!card||ev.target.closest('button,input,textarea,a'))return;discoverGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,card};});
+  document.addEventListener('pointerdown',ev=>{const card=ev.target.closest('.v26-discover .vibe-info');if(ev.pointerType!=='mouse'||route!=='discover'||galleryOpen||!card||ev.target.closest('button,input,textarea,a'))return;discoverGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY,card:card.closest('.vibe-shell')};});
   document.addEventListener('pointerup',ev=>{if(!discoverGesture||discoverGesture.id!==ev.pointerId)return;const dx=ev.clientX-discoverGesture.x,dy=ev.clientY-discoverGesture.y;discoverGesture=null;if(route==='discover'&&!galleryOpen&&Math.abs(dx)>85&&Math.abs(dx)>Math.abs(dy)*1.25){const choice=dx>0?'like':'pass';animateThen(document.querySelector('.vibe-shell'),choice==='like'?'right':'left',()=>flagVibe(choice));}});
   document.addEventListener('pointercancel',()=>{discoverGesture=null;});
   // Native mobile touch support for swiping actual vibe cards and appearance examples.
@@ -1688,8 +1668,8 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
     const t=ev.touches[0];if(!t||ev.touches.length!==1)return;
     const portrait=ev.target.closest('.visual-swipe-card');
     if(portrait&&route==='onboard'&&store.stage===3){portraitTouch={id:t.identifier,x:t.clientX,y:t.clientY,element:portrait};return;}
-    const vibe=ev.target.closest('.vibe-shell');
-    if(route==='discover'&&vibe&&!galleryOpen&&!ev.target.closest('button,a,input,textarea')){vibeTouch={id:t.identifier,x:t.clientX,y:t.clientY,element:vibe};}
+    const vibe=ev.target.closest('.v26-discover .vibe-info');
+    if(route==='discover'&&vibe&&!galleryOpen&&!ev.target.closest('button,a,input,textarea')){vibeTouch={id:t.identifier,x:t.clientX,y:t.clientY,element:vibe.closest('.vibe-shell')};}
   },{passive:true,capture:true});
   document.addEventListener('touchmove',ev=>{
     const t=ev.touches[0];if(!t)return;
@@ -1721,10 +1701,13 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
   document.addEventListener('pointerdown',ev=>{const surface=ev.target.closest('[data-gallery-swipe]');if(!surface)return;galleryGesture={x:ev.clientX,y:ev.clientY,at:Date.now()};});
   document.addEventListener('pointerup',ev=>{if(!galleryGesture||!galleryOpen)return;const dx=ev.clientX-galleryGesture.x,dy=ev.clientY-galleryGesture.y;galleryGesture=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.2){shiftGallery(dx<0?1:-1);}});
   // Swipe left/right on the main Discover photograph to view adjacent vibe moments.
-  let photoMomentGesture=null;
-  document.addEventListener('pointerdown',ev=>{const el=ev.target.closest('.vibe-photo-open');if(route==='discover'&&!galleryOpen&&el)photoMomentGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};});
+  let photoMomentGesture=null,photoMomentTouch=null;
+  document.addEventListener('pointerdown',ev=>{const el=ev.target.closest('.vibe-photo-open');if(ev.pointerType==='mouse'&&route==='discover'&&!galleryOpen&&el)photoMomentGesture={id:ev.pointerId,x:ev.clientX,y:ev.clientY};});
   document.addEventListener('pointerup',ev=>{if(!photoMomentGesture||photoMomentGesture.id!==ev.pointerId)return;const dx=ev.clientX-photoMomentGesture.x,dy=ev.clientY-photoMomentGesture.y;photoMomentGesture=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25){shiftGallery(dx<0?1:-1);}});
   document.addEventListener('pointercancel',()=>{photoMomentGesture=null;});
+  document.addEventListener('touchstart',ev=>{if(ev.touches.length!==1||route!=='discover'||galleryOpen||!ev.target.closest('.v26-discover .vibe-photo-open'))return;const t=ev.touches[0];photoMomentTouch={id:t.identifier,x:t.clientX,y:t.clientY};},{passive:true,capture:true});
+  document.addEventListener('touchend',ev=>{if(!photoMomentTouch||route!=='discover'||galleryOpen)return;const t=[...ev.changedTouches].find(x=>x.identifier===photoMomentTouch.id);if(!t)return;const dx=t.clientX-photoMomentTouch.x,dy=t.clientY-photoMomentTouch.y;photoMomentTouch=null;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.3){shiftGallery(dx<0?1:-1);}}, {passive:true,capture:true});
+  document.addEventListener('touchcancel',()=>{photoMomentTouch=null;},{passive:true,capture:true});
   document.getElementById('privacy-button')?.addEventListener('click',showPrivacyModal);
   document.getElementById('clear-data-button')?.addEventListener('click',clearBrowser);
   render();if(!PREVIEW_MODE)loadBackend();
