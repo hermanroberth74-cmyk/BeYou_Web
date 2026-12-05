@@ -574,13 +574,26 @@
         <h2 id="intro-title">Connection first. Photos later.</h2>
         <ol class="v28-steps">
           <li><span class="v28-symbol" aria-hidden="true">✦</span><div><strong>Meet your Twin</strong><p>An AI that gets to know you.</p></div></li>
-          <li><span class="v28-symbol" aria-hidden="true">♡</span><div><strong>Explore connections</strong><p>Your Twin explores virtual dates with other Twins.</p></div></li>
-          <li><span class="v28-symbol" aria-hidden="true">◈</span><div><strong>Swipe the vibe</strong><p>Discover the vibe of a potential connection through human-made art, music, photos and shared moments.</p></div></li>
-          <li><span class="v28-symbol" aria-hidden="true">✧</span><div><strong>Meet the human</strong><p>Match, chat and share photos when you're ready.</p></div></li>
+          <li><span class="v28-symbol" aria-hidden="true">♡</span><div><strong>Explore connections</strong><p>In a virtual date, your Twin shares selected details only with the other Twin to explore compatibility and attraction.</p></div></li>
+          <li><span class="v28-symbol" aria-hidden="true">◈</span><div><strong>Swipe the vibe</strong><p>When two Twins seem to click, we pick five human-made artworks and one song to capture the vibe. Would you meet?</p></div></li>
+          <li><span class="v28-symbol" aria-hidden="true">✧</span><div><strong>Chat and meet</strong><p>Match, chat, plan a date and share photos when you’re ready.</p></div></li>
         </ol>
-        <button class="btn v28-meet" data-action="intro-meet">Meet my Twin →</button>
-        <button class="small-link v28-more" data-action="intro-details">How it works</button>
+        <button class="btn v28-meet" data-action="intro-maja">Meet Maja · See an example →</button>
+        <button class="small-link v28-more" data-action="intro-meet">Skip to my Twin</button>
       </section></div>`;
+  }
+  function showMajaExample(){
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="v28-intro maja-example" role="dialog" aria-modal="true" aria-labelledby="maja-title">
+      <button class="modal-x v28-close" data-action="close-modal" aria-label="Close example">×</button>
+      <h2 tabindex="-1" id="maja-title">Meet Maja</h2><p class="maja-caption">A fictional example</p>
+      <ol class="maja-journey">
+        <li><strong>Maja meets her Twin</strong><p><b>Twin</b> What’s your idea of a good night out?</p><p><b>Maja</b> A tiny jazz club. Somewhere we can stay for one more song.</p></li>
+        <li><strong>From the virtual date</strong><p><b>Maja’s Twin</b> Front row or tucked away in the back?</p><p><b>Alex’s Twin</b> Back table. Close enough to hear the bass and still talk.</p></li>
+        <li><strong>Maja swipes the vibe</strong><p>Five artworks and a song. A painting of a couple at a café catches her eye. She puts on the song and taps Interested.</p></li>
+        <li><strong>It’s mutual. Now they talk.</strong><p><b>Maja</b> Know a place with a good back table?</p><p><b>Alex</b> I do! Friday at eight?</p></li>
+      </ol>
+      <button class="btn v28-meet" data-action="intro-meet">Meet my Twin →</button><button class="small-link v28-more" data-action="intro">Back to overview</button></section></div>`;
+    document.getElementById('maja-title').focus();
   }
   function renderIntro(){
     const s=originalSlides[introIndex];
@@ -791,12 +804,14 @@
       twinConnection=state.model?'ready':'no-model';
       store.twinProfile=state.profile||{};
       if(Array.isArray(state.messages)&&state.messages.length){store.guidedMessages=state.messages.map(m=>({mine:m.role==='user',text:m.content}));}
-      else {store.guidedMessages=[{mine:false,text:"Hey! I’m your AI Twin. I’ll get to know you and help you explore connections. We’ll take it one step at a time, and you can always skip a question. First things first, what should I call you?"}];}
+      else {store.guidedMessages=[{mine:false,text:"Hey, I’m your Twin. If you’re curious, ask me how Be-You works or what Be Safe does. First, what should I call you?"}];}
       save();if(route==='twin')renderTwin();else if(route==='messages'&&selectedInbox==='twin')renderMessages();
     }catch(err){twinConnection='offline';twinMessageError=err.message;if(route==='twin')renderTwin()}
   }
   function demoTwinReply(text){
     const t=(text||'').toLowerCase();
+    if(/be safe|safety|check.in/.test(t))return 'Be Safe helps you plan a check-in and draft a message for someone you trust. You send it yourself. Automatic alerts are off in this demo. You can find Be Safe in Messages.';
+    if(/how .*work|explain|process|features|tutorial/.test(t))return 'First we chat. Then you can preview a virtual date and explore the connection through five artworks and a song. You decide whether you’d like to meet. Want to hear about Be Safe?';
     if(/interest|interests|lose yourself|lose track/.test(t))return 'What are your interests, and do you ever lose yourself in them?';
     if(/name|call me/.test(t))return 'Nice to meet you. What would you like your Twin to understand about you first?';
     if(/attract|type|eye|style|tattoo|smile|eyes/.test(t))return 'That helps. What usually catches your eye first: face, style, body language, humour, or the overall vibe?';
@@ -852,7 +867,7 @@
     try{window.speechSynthesis.cancel();const utt=new SpeechSynthesisUtterance(String(message).slice(0,3500));utt.rate=1;utt.lang=navigator.language||'en-US';window.speechSynthesis.speak(utt);}catch(_){notice('Spoken replies are not available in this browser.');}
   }
   function twinMessages(){
-    if(!store.guidedMessages.length){store.guidedMessages=[{mine:false,text:"Hey! I’m your AI Twin. I’ll get to know you and help you explore connections. We’ll take it one step at a time, and you can always skip a question. First things first, what should I call you?"}];save();}
+    if(!store.guidedMessages.length){store.guidedMessages=[{mine:false,text:"Hey, I’m your Twin. If you’re curious, ask me how Be-You works or what Be Safe does. First, what should I call you?"}];save();}
     return store.guidedMessages;
   }
   function redrawTwin(){if(route==='messages'&&selectedInbox==='twin')renderMessages();else renderTwin();}
@@ -1412,6 +1427,7 @@
     if(action==='close-modal'){document.getElementById('modal-root').innerHTML='';return}
     if(action==='intro-go'){const target=Number(btn.dataset.index);if(Number.isInteger(target)&&target>=0&&target<originalSlides.length){introIndex=target;renderIntro();}return}
     if(action==='intro-next'){if(introIndex<originalSlides.length-1){introIndex++;renderIntro()}else goMeetTwin();return}
+    if(action==='intro-maja'){showMajaExample();return;}
     if(action==='intro-details'){introIndex=0;renderIntro();return}
     if(action==='intro-meet'){goMeetTwin();return}
     if(action==='intro-back'){introIndex=Math.max(0,introIndex-1);renderIntro();return}
