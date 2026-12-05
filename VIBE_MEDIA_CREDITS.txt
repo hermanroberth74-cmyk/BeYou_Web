@@ -1,94 +1,216 @@
-Be-You v26 · Media Credits
-The new photographs are served from Unsplash by the creators named below (Unsplash License).
-These are real published photographs, not generated images.
-The app stores local fallbacks to remain navigable without remote imagery.
-You need an internet connection to see the newly sourced full-resolution photographs and streamed music.
-Images were not bundled in the ZIP because external downloads were unavailable in this environment.
-Unsplash license: https://unsplash.com/license
+BE-YOU V44 — IMAGE SOURCES AND REUSE TERMS
+30 newly downloaded human-created vibe images: 27 stock photographs + 3 public-domain paintings.
+Checked 5 December 2026. Images resized and encoded as WebP; shown with responsive crops.
+Unsplash photographs use the Unsplash License (free commercial and noncommercial use; not a public-domain or open-source license). Full terms: https://unsplash.com/license
+Museum paintings are public-domain reproductions under each museum’s Open Access policy.
+No earlier supplied or fallback vibe collection is used. Attraction example portraits and abstract interface illustrations are retained from v43; those are outside these 30 vibe images.
 
-deep_mood: Swiss alpine lake at blue hour · Photographer: Chris Weiher
-Source page: https://unsplash.com/photos/snow-capped-mountains-reflected-in-a-lake-at-sunset-3epCdVoYCds
-Remote image: https://images.unsplash.com/photo-1767987470398-60f61e270383?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/human/wonder-aurora.webp
+assets/vibes/alpine-hero.webp
+Snowy peaks catching the last light — Thomas de LUZE
+Unsplash License
+https://unsplash.com/photos/a-snowy-mountain-with-a-sunset-NAZI4uks8uw
+https://unsplash.com/license
+SHA-256: 9412ff08eb61bf7f24ed02202f024619d4e3dc7f3d9cf8014726082c1fc0d7b2
 
-deep_books: An old, warmly lit library · Photographer: Brett Wharton
-Source page: https://unsplash.com/photos/a-large-library-with-a-lot-of-books-on-the-shelves-XaVW0jy1hd4
-Remote image: https://images.unsplash.com/photo-1739918075668-fc7844c6d921?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/human/wonder-library.webp
+assets/vibes/alpine-hike.webp
+A trail worth getting up for — Alex Moliski
+Unsplash License
+https://unsplash.com/photos/hiker-with-backpack-walks-on-a-trail-in-the-mountains-aN30srK3lVY
+https://unsplash.com/license
+SHA-256: 533f356f81a21a01b51bd0fb8cd36e034032abfafb1366361e8ea3914f512d6b
 
-deep_food: A cappuccino and warm croissants · Photographer: Esra Afşar
-Source page: https://unsplash.com/photos/a-cappuccino-and-croissant-on-a-table-3FziX7DFVJY
-Remote image: https://images.unsplash.com/photo-1720692739658-ee952b1aebb1?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/coffee-table.webp
+assets/vibes/coast-hero.webp
+Clifftops at golden hour — Jack Nagz
+Unsplash License
+https://unsplash.com/photos/landscape-photography-of-cliff-HZmfZg_kSn8
+https://unsplash.com/license
+SHA-256: 502710f7397fb43f3a6d40c93543ba20885b776db9351214e1db60b6a20743c9
 
-deep_extra: Still lake beneath a pink alpine dusk · Photographer: eldhose kuriyan
-Source page: https://unsplash.com/photos/mountains-at-sunset-with-colorful-clouds-over-water-lXiU_b9hMb4
-Remote image: https://images.unsplash.com/photo-1770347314659-7fd45b638f87?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/human/wonder-aurora.webp
+assets/vibes/coast-walk.webp
+A quiet walk above the sea — Person
+Unsplash License
+https://unsplash.com/photos/a-person-standing-on-a-cliff-overlooking-the-ocean-LnFATFKeWL0
+https://unsplash.com/license
+SHA-256: 2ebae51b2d3c6c051a4ab0dc76bef6fbd5c8bba9fb2ab70a6bda8d3baea2916f
 
-night_mood: Neon lights and rain-soaked city streets · Photographer: Rochelle Lee
-Source page: https://unsplash.com/photos/neon-signs-illuminate-a-rainy-street-at-night-z6rKHkXMfRw
-Remote image: https://images.unsplash.com/photo-1763431921797-0882f6dec492?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/human/warm-twilight-walk.webp
+assets/vibes/coast-breakfast.webp
+A pastry, a coffee and another chapter — Chelsey Nicoll
+Unsplash License
+https://unsplash.com/photos/a-hand-holding-a-cup-of-coffee-next-to-a-tray-of-pastries-JhpWCItv7a4
+https://unsplash.com/license
+SHA-256: e14d3ddfdc7b627e698fc9780fce9919a3909c207d1d9c1effe3a3c1803ad7ab
 
-night_music: Musicians performing live on stage · Photographer: Pierre Goiffon
-Source page: https://unsplash.com/photos/musicians-playing-brass-and-saxophones-on-stage-t_0TKUsvbS8
-Remote image: https://images.unsplash.com/photo-1774437303066-0111ae6e0289?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/human/warm-orange-flower.webp
+assets/vibes/city-hero.webp
+City lights reflected after the rain — Josh Hild
+Unsplash License
+https://unsplash.com/photos/rainy-city-street-at-night-with-bright-lights-coam-W6_tK0
+https://unsplash.com/license
+SHA-256: a9916102c14ba80585658ee9c146cc1f94298340b8725d20e88aaffe1b3f6b93
 
-night_food: Candlelit dinner for two · Photographer: Yimeng Zhao
-Source page: https://unsplash.com/photos/a-romantic-dinner-setting-with-food-and-candles--zcILE8jS0M
-Remote image: https://images.unsplash.com/photo-1772479020020-9bd8d2f577d0?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/coffee-table.webp
+assets/vibes/city-music.webp
+Stay for one more song — Jens Thekkeveettil
+Unsplash License
+https://unsplash.com/photos/person-playing-saxophone-dBWvUqBoOU8
+https://unsplash.com/license
+SHA-256: 986bd06f66bb0df58be47da5dbba515f258a74470d4297b70dd4d29fbdaeee02
 
-wild_mood: Pink sunset over snowy alpine mountains · Photographer: Francesco Ungaro
-Source page: https://unsplash.com/photos/dramatic-sunset-over-snowy-mountains-and-lake-VwEDsOKoQtw
-Remote image: https://images.unsplash.com/photo-1741340418533-8e6b487f3920?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/human/wonder-mountain-sunset.webp
+assets/vibes/city-dinner.webp
+Pesto pasta made for lingering over dinner — Ella Olsson
+Unsplash License
+https://unsplash.com/photos/cooked-food-on-plate-n368kMQR1b0
+https://unsplash.com/license
+SHA-256: 665f730926b8182138483da3272c46d378a0c50d50ff94e43c1f26f778f2a804
 
-wild_hike: Red jacket on an alpine ridge · Photographer: Luca Massimilian
-Source page: https://unsplash.com/photos/person-in-red-jacket-standing-on-rock-mountain-during-daytime-NCFCbcNVSVQ
-Remote image: https://images.unsplash.com/photo-1594832512784-dbd688e0572e?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/human/wonder-mountain-hike.webp
+assets/vibes/city-records.webp
+Finding a record to take home — Mick Haupt
+Unsplash License
+https://unsplash.com/photos/a-row-of-records-on-display-in-a-store-CbNBjnXXhNg
+https://unsplash.com/license
+SHA-256: 1df4c9bf606738fa1d9e649a51c7e9e19079bf5bcb7579537490c0a7d0b281b7
 
-wild_food: Strawberries, croissants and a meadow picnic · Photographer: Dina Makhmutova
-Source page: https://unsplash.com/photos/picnic-blanket-with-food-and-drinks-in-grassy-field-XlUqWzW_pR8
-Remote image: https://images.unsplash.com/photo-1767747909245-cb4d4841a321?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/sunday-picnic.webp
+assets/vibes/city-table.webp
+A table for two, no reason to rush — Caroline Hernandez
+Unsplash License
+https://unsplash.com/photos/a-table-set-for-a-formal-dinner-with-a-lit-candle-Ro_TUH1cgA8
+https://unsplash.com/license
+SHA-256: 2f179a0e4e9300518ff780668b89673b26713c89c94dbf84c6af24055faaf31e
 
-wild_road: Mountain road twisting into the sunset · Photographer: Will Truettner
-Source page: https://unsplash.com/photos/a-winding-road-in-the-middle-of-a-mountain-range-HHwr5FZ_aE4
-Remote image: https://images.unsplash.com/photo-1633230329829-a52df5940e69?auto=format&fit=crop&w=1400&q=83
-License: Unsplash License
-Fallback: assets/vibes/human/wonder-mountain-hike.webp
+assets/vibes/city-river.webp
+The long way home along the river — Mohamed Jamil Latrach
+Unsplash License
+https://unsplash.com/photos/brown-concrete-bridge-over-water-during-night-time-uZLynbUbXWM
+https://unsplash.com/license
+SHA-256: 4f755b6a836b4f87ec6c232d819d2ec4279394bf45723738f14361e60479feb2
 
-PAINTINGS (faithful public-domain reproductions):
-Claude Monet, Bridge over a Pond of Water Lilies (1899): https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_%281899%29.jpg/960px-Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_%281899%29.jpg
-Vincent van Gogh, Café Terrace at Night (1888): https://upload.wikimedia.org/wikipedia/commons/thumb/0/04/Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg/960px-Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg
-Paul Cézanne, Mont Sainte-Victoire: https://commons.wikimedia.org/wiki/Special:FilePath/Cezanne_mont-sainte-victoire.jpg?width=1280
-Wikimedia Commons file pages:
-https://commons.wikimedia.org/wiki/File:Bridge_over_a_Pond_of_Water_Lilies_by_Claude_Monet_(1899).jpg
-https://commons.wikimedia.org/wiki/File:Vincent-van-gogh-cafe-terrace-on-the-place-du-forum-arles-at-night-the.jpg
-https://commons.wikimedia.org/wiki/File:Cezanne_mont-sainte-victoire.jpg
+assets/vibes/city-bar.webp
+One last stop at a warm little bar — Taylor Friehl
+Unsplash License
+https://unsplash.com/photos/a-bartender-pours-cocktails-at-a-dimly-lit-bar-ZI6ZYl8FypE
+https://unsplash.com/license
+SHA-256: 533b7cb03b82646610a4beb60f09a0059327b3ea106a65443ec9733314fe2576
 
-SOUNDTRACKS (human-performed and freely licensed, streamed via Wikimedia Commons):
-Kjartan Abel, Whispers (CC BY-SA 4.0): https://commons.wikimedia.org/wiki/File:Whispers-by-Kjartan-Abel.ogg
-The Unknown Trio, Freejazz (CC BY 4.0): https://commons.wikimedia.org/wiki/File:The_Unknown_Trio_-_Freejazz.ogg
-Kjartan Abel, 25 for 25 (CC BY-SA 4.0): https://commons.wikimedia.org/wiki/File:25-for-25-by-Kjartan-Abel.ogg
+assets/vibes/city-gelato.webp
+Gelato before the walk home — Juliana Malta
+Unsplash License
+https://unsplash.com/photos/person-holding-ice-cream-PyKDp7mittw
+https://unsplash.com/license
+SHA-256: 4b1d90e193f56b95a324e280a3efb1551d1beee8a4a6bceacad9c8abed3b4aab
 
-Literary excerpts:
-Emily Dickinson, Poem 303: The Soul selects her own Society
-Sarah Williams, The Old Astronomer: I have loved the stars too fondly to be fearful of the night
-Robert Louis Stevenson, El Dorado: To travel hopefully is a better thing than to arrive
-Demo people and their conversations are invented illustrative characters, not actual profile data.
-Contact notifications, live matchmaking, restaurant reservations are not operational.
+assets/vibes/city-together.webp
+Sitting by the water until the lights come on — Emma Lau
+Unsplash License
+https://unsplash.com/photos/two-people-sitting-on-a-bench-next-to-a-body-of-water-V_os6YhXLnk
+https://unsplash.com/license
+SHA-256: 79bd3a5fed7638d5b2d3494f456e2ae16e87f843c27cc66162f0e80db76fd18c
+
+assets/vibes/coast-kayak.webp
+A tiny kayak exploring a quiet cove — Red Zeppelin
+Unsplash License
+https://unsplash.com/photos/rocky-coast-meets-dark-green-ocean-with-a-small-boat-zbP3Z76zeZo
+https://unsplash.com/license
+SHA-256: 2416d1c8ac30b3fab115837abbc42646fb2b6e324fa4b2620b1c2cd745f55ba1
+
+assets/vibes/coast-lunch.webp
+Fresh seafood at a seaside table — Mitili Mitili
+Unsplash License
+https://unsplash.com/photos/a-plate-of-seafood-on-a-table-cloth-tw1MC2-R0dI
+https://unsplash.com/license
+SHA-256: a5943528a49dbd5f44b42ec960c283d7ba627c47421d1d5a2302bccc0c8b5e29
+
+assets/vibes/coast-village.webp
+A seaside village to wander through — Benjamin BEGIN
+Unsplash License
+https://unsplash.com/photos/coastal-village-nestled-on-a-green-mountainside-overlooking-the-ocean-FONDrgqV2jk
+https://unsplash.com/license
+SHA-256: a5ca9ae93330d686613769cdfe1ba304bbafbf7e8ecdd2a980598b9fc28a34d6
+
+assets/vibes/alpine-lake.webp
+A canoe drifting across an emerald lake — Michael Hamments
+Unsplash License
+https://unsplash.com/photos/a-lake-with-a-boat-in-it-surrounded-by-mountains-SHE3ALFxYYA
+https://unsplash.com/license
+SHA-256: 608205cc9069f5b8fcfd645acada7bf19b331a7f4a8a71663c7d60df18ad8830
+
+assets/vibes/alpine-stars.webp
+Evening light above the valley, a tent on the ridge — Luke Miller
+Unsplash License
+https://unsplash.com/photos/a-tent-pitched-up-on-top-of-a-mountain-under-a-night-sky-filled-with-stars-MZfMrdBWmsU
+https://unsplash.com/license
+SHA-256: 9bcffe263cc4157173aedb953301f0ee76315b560a30bde6e1bab5f26568aa31
+
+assets/vibes/alpine-waterfall.webp
+Finding a waterfall on the way — Job Savelsberg
+Unsplash License
+https://unsplash.com/photos/a-person-standing-on-a-rocky-cliff-with-a-waterfall-8jI06yq-BKU
+https://unsplash.com/license
+SHA-256: 4d7e7c8b4f76e7f5138a39cc0627825f36a9506dd37f418edd23d15a8f116d04
+
+assets/vibes/alpine-supper.webp
+Cooking supper together over the fire — Chu CHU
+Unsplash License
+https://unsplash.com/photos/people-cooking-food-over-an-open-campfire-90YeYWEV-ak
+https://unsplash.com/license
+SHA-256: 8fb7b9b34eee4ae37ef3de7cec8326f7045966a6b0c08f98e8d126844bcdcaa9
+
+assets/vibes/alpine-breakfast.webp
+Breakfast from the campfire pan — Fabio Sasso
+Unsplash License
+https://unsplash.com/photos/bread-frying-in-a-pan-over-a-campfire-TIJE3BqKx_k
+https://unsplash.com/license
+SHA-256: fcfcb714972c31247d4021bc20ff063ae5e0a7a02cc25d7ee74a872d518dec87
+
+assets/vibes/alpine-forest.webp
+Getting a little lost in the woods — Jens De Decker
+Unsplash License
+https://unsplash.com/photos/a-person-hiking-in-the-woods-Hda4wYiZxWc
+https://unsplash.com/license
+SHA-256: f4adeb8aa6645dbdda102237b017466f3db92296e42048a67be26dbf903ccf11
+
+assets/vibes/alpine-road.webp
+The mountain road we almost missed — Daniel J. Schwarz
+Unsplash License
+https://unsplash.com/photos/a-van-driving-down-a-winding-road-in-the-mountains-Wkkm_sIFtaw
+https://unsplash.com/license
+SHA-256: 5fbc535e500bde9181d5185e1fec0e69702658e663082fc5b100d6af2ee7ed4d
+
+assets/vibes/coast-ocean.webp
+Watching the waves roll into the cliffs — Zoshua Colah
+Unsplash License
+https://unsplash.com/photos/a-person-standing-on-top-of-a-cliff-near-the-ocean-eog2F1gwVEU
+https://unsplash.com/license
+SHA-256: 5bbaf865b72a63fb917bd4e5e060a099970a2cff9b49852071b4ebd3734cb9b2
+
+assets/vibes/coast-flowers.webp
+Flowers on the table and nowhere to be — Olya P
+Unsplash License
+https://unsplash.com/photos/a-cup-of-coffee-and-some-flowers-on-a-table-hX8MvMQ019c
+https://unsplash.com/license
+SHA-256: 3a56224f7302e5e8f29f948ff0d6a3b8f457e360b97c9544b1986741aca1fe2e
+
+assets/vibes/coast-reading.webp
+Another chapter with the sound of the waves — iridial
+Unsplash License
+https://unsplash.com/photos/person-relaxing-and-reading-a-book-on-the-beach-hLiZNdaqk1M
+https://unsplash.com/license
+SHA-256: e09325094a4ad35c1106fac94fb9ea5ce3eba4a6d38813cbf13fba02a9db42e1
+
+assets/vibes/coast-painting.webp
+Sainte-Adresse, 1867 — Claude Monet
+Public domain — National Gallery of Art Open Access
+https://www.nga.gov/artworks/71550-sainte-adresse
+https://www.nga.gov/open-access-policy
+SHA-256: 5821f5fe6f480213378b3061576d76a4d7472d5dfc9a8938f318062d55390f2b
+
+assets/vibes/city-painting.webp
+The Seine, c. 1902 — Henry Ossawa Tanner
+Public domain — National Gallery of Art Open Access
+https://www.nga.gov/artworks/52624-seine
+https://www.nga.gov/open-access-policy
+SHA-256: 464de95ddfa71d556e4c283ef25f3a44b7c4384e3eb735f222e50e6bc090677a
+
+assets/vibes/alpine-painting.webp
+Mountain Scene, 1880–90 — Albert Bierstadt
+Public domain — The Metropolitan Museum of Art Open Access (CC0)
+https://www.metmuseum.org/art/collection/search/10151
+https://www.metmuseum.org/policies/image-resources
+SHA-256: b76b556d8b309ef725039897a2fe161feed032b508cb0938560dc9fea6dd5019
