@@ -3295,3 +3295,7 @@ body:has(.immersive-messenger){overflow:hidden!important}
 .v28-more{display:block;margin:12px auto 0}
 @media(max-width:420px){.v28-intro{padding:27px 17px 16px;border-radius:19px}.v28-intro h2{margin-bottom:16px}.v28-steps{gap:12px;margin-bottom:17px}.v28-steps li{grid-template-columns:40px minmax(0,1fr);gap:10px}.v28-symbol{width:40px;height:40px}.v28-steps p{font-size:.85rem}}
 .maja-example h2{margin-bottom:3px}.maja-caption{text-align:center;margin:0 0 16px;color:#62584f}.maja-journey{padding-left:1.55rem;margin:0 0 18px}.maja-journey li+li{margin-top:13px}.maja-journey li::marker{font-weight:bold;color:#90573d}.maja-journey p{margin:4px 0;padding:5px 9px;border-radius:8px;background:#efe9dd;font-size:.88rem;line-height:1.35}.maja-journey p+p{background:#e2ece4;margin-left:12px}.maja-journey b{font-size:.77rem;margin-right:5px}
+
+.v28-intro .intro-premise{margin:-8px 0 20px;text-align:center;line-height:1.45}
+.maja-example .maja-caption{margin:4px 24px 8px;font-size:.85rem}
+.maja-example .v28-meet{margin-top:16px}

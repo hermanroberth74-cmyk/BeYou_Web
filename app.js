@@ -572,8 +572,9 @@
       <section class="v28-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
         <button class="modal-x v28-close" data-action="close-modal" aria-label="Close introduction">×</button>
         <h2 id="intro-title">Connection first. Photos later.</h2>
+        <p class="intro-premise">A little like <i>Love Is Blind</i>. Would you wanna meet someone who might be a great match before seeing their photo?</p>
         <ol class="v28-steps">
-          <li><span class="v28-symbol" aria-hidden="true">✦</span><div><strong>Meet your Twin</strong><p>An AI that gets to know you.</p></div></li>
+          <li><span class="v28-symbol" aria-hidden="true">✦</span><div><strong>Meet your Twin</strong><p>Your Twin is an AI you can talk to. Share as much or as little as you like, in your own words.</p></div></li>
           <li><span class="v28-symbol" aria-hidden="true">♡</span><div><strong>Explore connections</strong><p>In a virtual date, your Twin shares selected details only with the other Twin to explore compatibility and attraction.</p></div></li>
           <li><span class="v28-symbol" aria-hidden="true">◈</span><div><strong>Swipe the vibe</strong><p>When two Twins seem to click, we pick five human-made artworks and one song to capture the vibe. Would you meet?</p></div></li>
           <li><span class="v28-symbol" aria-hidden="true">✧</span><div><strong>Chat and meet</strong><p>Match, chat, plan a date and share photos when you’re ready.</p></div></li>
@@ -582,17 +583,43 @@
         <button class="small-link v28-more" data-action="intro-meet">Skip to my Twin</button>
       </section></div>`;
   }
-  function showMajaExample(){
-    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim"><section class="v28-intro maja-example" role="dialog" aria-modal="true" aria-labelledby="maja-title">
+  const majaPanels = [
+    {
+      title: 'Meet Maja',
+      copy: 'Maja starts with one thing she loves.',
+      turns: [['Her Twin', 'What should I call you?'], ['Maja', 'Maja!'], ['Her Twin', 'Hi Maja. What’s your idea of a good night out?'], ['Maja', 'A tiny jazz club. Somewhere we can stay for one more song.']],
+      next: 'See the virtual date'
+    },
+    {
+      title: 'The Twins go on a virtual date',
+      copy: 'Maja’s Twin meets Alex’s Twin. Here’s a moment from their simulated conversation.',
+      turns: [['Maja’s Twin', 'The band starts in five. Front row or tucked away in the back?'], ['Alex’s Twin', 'Back table. Close enough to hear the bass and still talk.']],
+      next: 'See what Maja gets'
+    },
+    {
+      title: 'Would she meet Alex?',
+      copy: 'Five human-made artworks and a song give Maja a feel for the connection. An evening walk and a jazz track catch her attention.',
+      image: 'assets/vibes/human/warm-twilight-walk.webp',
+      match: 'Maja taps Interested. Alex does too. Now they can chat.',
+      turns: [['Maja', 'Know a place with a good back table?'], ['Alex', 'I do! Friday at eight?']]
+    }
+  ];
+  function showMajaExample(index = 0){
+    const panel = majaPanels[index];
+    if (!panel) return;
+    const turns = panel.turns.map(([who, words], i) =>
+      `<div class="maja-example-turn ${i % 2 ? 'mine' : ''}"><b>${e(who)}</b><span>${e(words)}</span></div>`
+    ).join('');
+    document.getElementById('modal-root').innerHTML = `<div class="modal-scrim"><section class="v28-intro maja-example" role="dialog" aria-modal="true" aria-labelledby="maja-title" aria-describedby="maja-progress">
       <button class="modal-x v28-close" data-action="close-modal" aria-label="Close example">×</button>
-      <h2 tabindex="-1" id="maja-title">Meet Maja</h2><p class="maja-caption">A fictional example</p>
-      <ol class="maja-journey">
-        <li><strong>Maja meets her Twin</strong><p><b>Twin</b> What’s your idea of a good night out?</p><p><b>Maja</b> A tiny jazz club. Somewhere we can stay for one more song.</p></li>
-        <li><strong>From the virtual date</strong><p><b>Maja’s Twin</b> Front row or tucked away in the back?</p><p><b>Alex’s Twin</b> Back table. Close enough to hear the bass and still talk.</p></li>
-        <li><strong>Maja swipes the vibe</strong><p>Five artworks and a song. A painting of a couple at a café catches her eye. She puts on the song and taps Interested.</p></li>
-        <li><strong>It’s mutual. Now they talk.</strong><p><b>Maja</b> Know a place with a good back table?</p><p><b>Alex</b> I do! Friday at eight?</p></li>
-      </ol>
-      <button class="btn v28-meet" data-action="intro-meet">Meet my Twin →</button><button class="small-link v28-more" data-action="intro">Back to overview</button></section></div>`;
+      <p class="maja-caption" id="maja-progress">Fictional example · ${index + 1} of ${majaPanels.length}</p>
+      <h2 tabindex="-1" id="maja-title">${e(panel.title)}</h2>
+      <p class="maja-example-caption">${e(panel.copy)}</p>
+      ${panel.image ? `<img class="maja-example-image" src="${panel.image}" alt="A photograph from the evening walk collection"><p class="maja-example-caption">${e(panel.match)}</p>` : ''}
+      ${turns}
+      <button class="btn v28-meet" data-action="${panel.next ? 'intro-maja' : 'intro-meet'}" data-index="${index + 1}">${e(panel.next || 'Meet my Twin')} →</button>
+      <button class="small-link v28-more" data-action="${index ? 'intro-maja' : 'intro'}" data-index="${index - 1}">${index ? 'Back' : 'Back to overview'}</button>
+    </section></div>`;
     document.getElementById('maja-title').focus();
   }
   function renderIntro(){
@@ -1427,7 +1454,7 @@
     if(action==='close-modal'){document.getElementById('modal-root').innerHTML='';return}
     if(action==='intro-go'){const target=Number(btn.dataset.index);if(Number.isInteger(target)&&target>=0&&target<originalSlides.length){introIndex=target;renderIntro();}return}
     if(action==='intro-next'){if(introIndex<originalSlides.length-1){introIndex++;renderIntro()}else goMeetTwin();return}
-    if(action==='intro-maja'){showMajaExample();return;}
+    if(action==='intro-maja'){showMajaExample(Number(btn.dataset.index || 0));return;}
     if(action==='intro-details'){introIndex=0;renderIntro();return}
     if(action==='intro-meet'){goMeetTwin();return}
     if(action==='intro-back'){introIndex=Math.max(0,introIndex-1);renderIntro();return}
