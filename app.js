@@ -567,7 +567,21 @@
     app.innerHTML=`<div class="restored-home page-enter"><section class="heritage-hero"><div class="hero-copy"><p class="want" style="font-size:clamp(2rem, 5vw, 4rem)">I want</p><h1 id="authLine" aria-live="polite"></h1><p class="catchphrase">Show people the Real <i>You</i>.</p><div class="hero-actions"><button class="btn heritage-cta" data-action="intro">Be-You <span aria-hidden="true">→</span></button></div></div><div class="heritage-abstract" aria-hidden="true"><img src="${artPath(nextAbstract())}" alt="" width="600" height="420"></div><div class="hero-side"><span id="authCount">01 / 04</span><span class="side-line"></span></div></section>${LOCAL&&backendState?.started?'<div class="heritage-resume"><button class="btn outline small" data-action="resume-twin">Continue with my existing Twin</button></div>':''}</div>`;
     startRestoredAuthenticity();
   }
-  function showIntro(){introIndex=0;renderIntro()}
+  function showIntro(){
+    document.getElementById('modal-root').innerHTML=`<div class="modal-scrim" data-dismiss="intro">
+      <section class="v28-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title">
+        <button class="modal-x v28-close" data-action="close-modal" aria-label="Close introduction">×</button>
+        <h2 id="intro-title">Connection first. Photos later.</h2>
+        <ol class="v28-steps">
+          <li><span class="v28-symbol" aria-hidden="true">✦</span><div><strong>Meet your Twin</strong><p>An AI that gets to know you.</p></div></li>
+          <li><span class="v28-symbol" aria-hidden="true">♡</span><div><strong>Explore connections</strong><p>Your Twin explores virtual dates with other Twins.</p></div></li>
+          <li><span class="v28-symbol" aria-hidden="true">◈</span><div><strong>Swipe the vibe</strong><p>Discover the vibe of a potential connection through human-made art, music, photos and shared moments.</p></div></li>
+          <li><span class="v28-symbol" aria-hidden="true">✧</span><div><strong>Meet the human</strong><p>Match, chat and share photos when you're ready.</p></div></li>
+        </ol>
+        <button class="btn v28-meet" data-action="intro-meet">Meet my Twin →</button>
+        <button class="small-link v28-more" data-action="intro-details">How it works</button>
+      </section></div>`;
+  }
   function renderIntro(){
     const s=originalSlides[introIndex];
     const isOverview=introIndex===0;
@@ -580,7 +594,8 @@
       <li><span class="step00-number">4</span><span>Chat and meet</span></li>
     </ol>`:'';
     const footerActions=isFinal?`<div class="intro-end-actions"><button class="btn" data-action="intro-meet">Meet your twin</button></div>`:'';
-    const arrowControls='';
+    const arrowControls=`<button type="button" class="intro-footer-arrow intro-footer-prev" data-action="intro-back" aria-label="Previous introduction page" ${isOverview?'disabled':''}>‹</button>`;
+    const nextArrow=`<button type="button" class="intro-footer-arrow intro-footer-next" data-action="intro-next" aria-label="Next introduction page" ${isFinal?'disabled':''}>›</button>`;
     const introDots=`<div class="dots intro-clickable-dots" role="group" aria-label="Introduction pages">${originalSlides.map((_,i)=>`<button type="button" class="intro-step-dot ${i===introIndex?'active':''}" data-action="intro-go" data-index="${i}" aria-label="Go to introduction page ${i+1} of ${originalSlides.length}" ${i===introIndex?'aria-current="step"':''}></button>`).join('')}</div>`;
     document.getElementById('modal-root').innerHTML=`<div class="modal-scrim heritage-modal-scrim" data-dismiss="intro">
       <section class="intro-modal heritage-intro" role="dialog" aria-modal="true" aria-labelledby="intro-title" aria-roledescription="carousel">
@@ -593,10 +608,10 @@
           </div>
           ${isOverview?'':`<div class="slide-visual intro-storyboard" aria-label="Illustration of the app experience">${originalSlideVisual(introIndex)}</div>`}
         </div>
-        <div class="modal-footer intro-minimal-footer"><div class="intro-progress">${arrowControls}${introDots}</div>${footerActions}</div>
+        <div class="modal-footer intro-minimal-footer"><div class="intro-progress">${arrowControls}${introDots}${nextArrow}</div>${footerActions}</div>
       </section></div>`;
   }
-  function goMeetTwin(){document.getElementById('modal-root').innerHTML='';store.stage=0;store.onboardComplete=true;selectedInbox='twin';inboxOpen=false;save();setRoute('messages');}
+  function goMeetTwin(){document.getElementById('modal-root').innerHTML='';store.stage=0;store.onboardComplete=true;selectedInbox='twin';save();if(!store.twinPrivacyAcknowledged){showTwinPrivacyGate();return;}setRoute('twin');}
   const fields=(group,key,label,type='text',opts={},full=false)=>{const val=store[group]?.[key]??'';let input;if(type==='select'){input=`<select data-group="${group}" name="${key}">${Object.entries(opts).map(([v,n])=>`<option value="${e(v)}" ${String(val)===v?'selected':''}>${e(n)}</option>`).join('')}</select>`}else if(type==='textarea'){input=`<textarea data-group="${group}" name="${key}" placeholder="${e(opts.placeholder||'')}" rows="3">${e(val)}</textarea>`}else input=`<input data-group="${group}" name="${key}" type="${type}" value="${e(val)}" placeholder="${e(opts.placeholder||'')}" ${opts.min?`min="${opts.min}"`:''} ${opts.max?`max="${opts.max}"`:''}>`;return `<label class="form-field ${full?'full':''}"><span>${e(label)}</span>${input}${opts.note?`<small>${e(opts.note)}</small>`:''}</label>`};
   const stepTitles=[['A little about you.','The basics help us understand who might be relevant. Nothing needs to sound impressive.'],['Tell me who you are.','Five starting points, not a personality test. Answer in your own words. Skip anything you don’t want to share.'],['Your type. Your terms.','Attraction matters too. Describe your preferences, non-negotiables, and where you’re flexible.'],['Explore what catches your eye.',''],['The ways you love.','What feels natural when you give and receive affection? Choose as many as you like.'],['Add photos','Optional photos for twin-assisted attraction matching. You can change them any time.']];
   function renderOnboard(){const n=Math.min(5,store.stage||0),meta=stepTitles[n];app.innerHTML=`<div class="wrap-narrow onboard-layout page-enter"><div class="eyebrow">YOUR FIRST CHAPTER · ${n+1} OF 6</div><div class="stepper">${Array.from({length:6},(_,i)=>`<i class="${i<=n?'done':''}"></i>`).join('')}</div><div class="onboard-title"><h2>${meta[0]}</h2>${meta[1]?`<p>${meta[1]}</p>`:''}</div><div class="onboard-form">${n===0?basicForm():n===1?deeperForm():n===2?physicalForm():n===3?calibrationForm():n===4?affectionOnboardForm():photoUploadForm()}${n!==3?`<div class="onboard-actions"><button class="btn outline" data-action="step-back" ${n===0?'disabled':''}>← Back</button><button class="btn" data-action="${n===5?'complete-onboard':'step-next'}">${n===5?(editingPhotosFromTwin?'Save & return to My Twin →':'Explore chemistry →'):'Continue →'}</button></div>`:`<div class="onboard-actions"><button class="btn outline" data-action="step-back">← Back</button><button class="btn soft" data-action="skip-calib">Continue to affection →</button></div>`}</div></div>`}
@@ -776,7 +791,7 @@
       twinConnection=state.model?'ready':'no-model';
       store.twinProfile=state.profile||{};
       if(Array.isArray(state.messages)&&state.messages.length){store.guidedMessages=state.messages.map(m=>({mine:m.role==='user',text:m.content}));}
-      else {store.guidedMessages=[{mine:false,text:"Hi! I’m your guide and your digital twin. I’m here to get to know the real you. Share as much or as little as you feel comfortable with — you can always change your mind. First things first: what should I call you?"}];}
+      else {store.guidedMessages=[{mine:false,text:"Hey! I’m your AI Twin. I’ll get to know you and help you explore connections. We’ll take it one step at a time, and you can always skip a question. First things first, what should I call you?"}];}
       save();if(route==='twin')renderTwin();else if(route==='messages'&&selectedInbox==='twin')renderMessages();
     }catch(err){twinConnection='offline';twinMessageError=err.message;if(route==='twin')renderTwin()}
   }
@@ -837,7 +852,7 @@
     try{window.speechSynthesis.cancel();const utt=new SpeechSynthesisUtterance(String(message).slice(0,3500));utt.rate=1;utt.lang=navigator.language||'en-US';window.speechSynthesis.speak(utt);}catch(_){notice('Spoken replies are not available in this browser.');}
   }
   function twinMessages(){
-    if(!store.guidedMessages.length){store.guidedMessages=[{mine:false,text:"Hi! I’m your guide and your digital twin. I’m here to get to know the real you. Share as much or as little as you feel comfortable with — you can always change your mind. First things first: what should I call you?"}];save();}
+    if(!store.guidedMessages.length){store.guidedMessages=[{mine:false,text:"Hey! I’m your AI Twin. I’ll get to know you and help you explore connections. We’ll take it one step at a time, and you can always skip a question. First things first, what should I call you?"}];save();}
     return store.guidedMessages;
   }
   function redrawTwin(){if(route==='messages'&&selectedInbox==='twin')renderMessages();else renderTwin();}
@@ -1176,7 +1191,7 @@
       ${incoming.length?incoming.map(v=>`<button class="inbox-thread ${store.newMatchId===v.id?'v26-new-match':''}" data-action="inbox" data-id="${e(v.id)}"><span class="inbox-avatar match">✧</span><span class="inbox-thread-copy"><strong>${e(vibePerson(v))}</strong><small>${store.newMatchId===v.id?'New connection · Say hello':'Your conversation'}</small></span><span class="inbox-chevron">›</span></button>`).join(''):'<p class="inbox-placeholder">No matches yet.</p>'}</section>`;
     const shortcuts=`<div class="inbox-shortcuts" aria-label="Explore Be-You"><button type="button" data-action="open-studio">Explore Discovery</button><button type="button" data-action="open-privacy">AI &amp; data</button><button type="button" data-route="preferences">Preferences</button><button type="button" data-action="open-questionnaire">Manual questionnaire</button></div>`;
     if(!inboxOpen){
-      app.innerHTML=`<div class="wrap app-page page-enter chats-page inbox-home"><p class="inbox-nudge">Psst! Talk to your Twin!</p><div class="inbox-home-card">${pinned}${matches}${shortcuts}</div></div>`;
+      app.innerHTML=`<div class="wrap app-page page-enter chats-page inbox-home"><p class="inbox-nudge">Psst! Talk to your Twin!</p><div class="inbox-quick-actions" aria-label="Choose where to start"><button type="button" class="btn inbox-quick-twin" data-action="inbox" data-id="twin">Open My Twin</button><button type="button" class="btn outline inbox-quick-discover" data-action="open-studio">Explore Discovery</button></div><div class="inbox-home-card">${pinned}${matches}${shortcuts}</div></div>`;
       return;
     }
     let content='';
@@ -1397,6 +1412,7 @@
     if(action==='close-modal'){document.getElementById('modal-root').innerHTML='';return}
     if(action==='intro-go'){const target=Number(btn.dataset.index);if(Number.isInteger(target)&&target>=0&&target<originalSlides.length){introIndex=target;renderIntro();}return}
     if(action==='intro-next'){if(introIndex<originalSlides.length-1){introIndex++;renderIntro()}else goMeetTwin();return}
+    if(action==='intro-details'){introIndex=0;renderIntro();return}
     if(action==='intro-meet'){goMeetTwin();return}
     if(action==='intro-back'){introIndex=Math.max(0,introIndex-1);renderIntro();return}
     if(action==='edit-private-photos'){editingPhotosFromTwin=true;store.stage=5;save();setRoute('onboard');return}
