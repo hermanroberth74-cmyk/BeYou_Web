@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="630" viewBox="0 0 120 210" style="--sb-paper:#fbf7ef;--sb-ink:#203b43;--sb-maja:#E32F35;--sb-other:#146FCB;--sb-cloud:#fffdf8;--sb-spark:#F8C822;--cloud-accent:#E32F35"><title>Alex — editable placeholder</title><desc>Code and AI-assisted vector study for commissioning a human illustrator.</desc><style>.by-mouth-talk{display:none}</style><g id="alex-artwork"><g stroke="var(--sb-ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+<path d="M45 138 L34 196 M74 139 L94 196 M24 197 L39 196 M88 196 L105 197" fill="none"/>
+<path d="M41 79 L78 83 92 143 28 138Z" fill="var(--sb-other)"/>
+<path d="M44 86 Q27 99 13 78 M81 96 Q100 111 94 127" fill="none"/>
+<path d="M37 23 L71 16 84 47 64 73 35 58 29 40Z" fill="var(--sb-paper)"/>
+<path d="M37 32 L34 18 70 11 83 35 61 24Z" fill="var(--sb-spark)"/>
+<path d="M43 44 L46 43 M39 56 L47 58" fill="none" stroke-width="2"/>
+<ellipse class="by-alex-mouth by-mouth-talk" cx="44" cy="56" rx="3" ry="4" fill="var(--sb-ink)"/>
+</g></g></svg>

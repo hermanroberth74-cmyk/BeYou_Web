@@ -1,60 +1,87 @@
-BE-YOU V44 — COMPLETE FRONTEND WITH 30 NEW VIBE IMAGES
-5 December 2026
+BE-YOU V51 — COMPLETE FRONTEND WITH EDITABLE COMIC STORY
+6 December 2026
 
 OPEN IT
-Extract the ZIP first. Open website/index.html in your browser.
-For a local web preview, run Preview_Windows.bat or Preview_Mac.command.
-Python 3 is needed only for these optional preview launchers.
-Open http://127.0.0.1:8770 after starting the preview server.
-To go straight to the three collections, open website/vibe-preview.html.
+Extract the full ZIP. Open index.html for the normal frontend or storyboard.html
+for the editor. The package root also has Open_Animated_Mockup.html, a single
+self-contained offline copy. Preview_Windows.bat and Preview_Mac.command start
+an optional Python web server at http://127.0.0.1:8770.
 
-USE WITH YOUR EXISTING START_LOCAL PROJECT
-1. Close your existing Start_Local server window.
-2. Copy ALL contents of this website folder into your existing website folder.
-3. Replace matching frontend files and copy the assets folder too.
-4. Restart your existing Start_Local and hard-refresh with Ctrl+Shift+R.
-Your existing backend, model and private_data stay in their existing project.
-This ZIP contains the frontend; it does not contain your private backend or model.
-The optional preview launchers do not replace your existing Start_Local launcher.
+THIS REVISION
+Maja now has a second exchange about being her authentic self. Her Twin learns
+that she wants to be quiet or silly without feeling judged, and explains it will
+look for someone who understands her. Alex’s Twin has a different, relevant reply.
+The six dialogue turns play in order over 18 seconds; other scene timings are unchanged.
+Two Discover cloud pairs now touch the Swipe the Vibe title, bounce and drift
+back into the side rain lanes. The paths remeasure when the window changes size;
+reduced-motion mode remains still. The other three pairs keep falling normally.
+
+The original opening is restored from the earlier frontend: cream background,
+pastel icon tiles, Love Is Blind wording, short descriptions, terracotta See
+example button and Skip to my Twin. The animations keep the logo primaries.
+Panel clouds have new outlines. Discover’s face-free conversation pairs sit
+closer together, and their text remains wrapped inside the clouds.
+The successful Twin date releases Paul Klee’s Temple Gardens and three real
+photographs: flowers, a table for two and an evening by the water.
+Be Safe is written as two words. Its four-message conversation shows inviting
+Sara as a trusted contact, sharing a date plan and checking in with each other.
+The Meet your Twin button still opens the general Messages inbox.
+All 30 vibe images remain included and unchanged; the extra Klee artwork is
+bundled in assets/story, with source and reuse notes in STORY_ART_CREDITS.json.
 
 WHAT IS INCLUDED
-- All six example panels, four-part opening, Love Is Blind reference and See example.
-- Maja's quiet/shy conversation; compact My type / Pass attraction examples.
-- The permanent Twin-only photo rule during virtual dates, followed by voluntary photo sharing with a person later.
-- A travelling Twin with Compatibility and Mutual attraction assessments inside the network animation.
-- Three visibly layered, swipeable vibe cards. Each has a main photograph and nine images below it.
-- Separate date-planning/booking and BeSafe conversations, revealed in quick sequences.
-- Main Discover gallery, ten images per vibe, thumbnail selection, swipe choices and artist credits.
-- Existing Twin chat, questionnaire, private-photo previews, messages, preferences and BeSafe planning interface.
+The dismissible core-principles popup, Love Is Blind reference and four steps.
+Six animated scenes: Talk to your Twin; Attraction; Virtual dates; Swipe the vibe;
+Chat and meet; and a separate BeSafe conversation.
+Maja’s quiet/shy conversation; working My type / Pass attraction examples;
+private photo exchange only between Twins during virtual dates; independently
+floating Twins; compatibility and mutual-attraction bubbles inside the animation;
+a lightning connection releasing artwork; and three usable layered vibe cards.
+The existing main Discover gallery, Twin chat, questionnaire, private-photo previews,
+messages, preferences and BeSafe planning interface remain in the frontend.
+Main Discover shows falling ivory/blue cloud conversations with occasional sparks.
 
-THE NEW IMAGES
-One more song: city lights, live music, dinner, records and a warm evening by the water.
-Nowhere to rush: coastal walks, books, slow breakfasts, seafood and comfortable quiet.
+USE WITH YOUR START_LOCAL PROJECT
+Close your running Start_Local server window. Copy ALL contents of this website
+folder into your existing frontend/website folder, including assets. Restart your
+existing Start_Local and hard-refresh with Ctrl+Shift+R. Keep your existing backend,
+model and private_data in their existing project. This ZIP supplies the frontend;
+it does not contain your private backend or model. The optional preview launchers
+do not replace your existing Start_Local launcher.
+
+LOCAL IMAGES
+One more song: city lights, live music, dinner, records and a warm evening.
+Nowhere to rush: coastal walks, books, slow breakfasts and seafood.
 Take the long way: snowy peaks, hiking, a glacial lake, campfire food and open roads.
-There are exactly 30 different new vibe images: 27 stock photographs and 3 public-domain paintings.
-All 30 are physically included in assets/vibes. No old fallback vibe photographs or contributed paintings are used.
-The same collection is used in the panels and main Discover. The images need no network connection.
-An additional inline copy in app.js lets them display if an older Start_Local server rejects /assets requests.
-The existing attraction example portraits and abstract interface illustrations are retained from v43. The attraction portraits are synthetic illustrations, separate from the human-created vibe collection.
-VIBE_COLLECTION.json lists every filename, creator, source, license, dimensions and SHA-256 digest.
-VIBE_MEDIA_CREDITS.txt contains readable image credits and reuse terms.
-CURATED_VIBES.jpg shows all 30 images together for review.
+Each collection has 10 distinct human-created images: 27 stock photographs and
+3 public-domain paintings in total. They are physically included in assets/vibes.
+The same collection appears in the panels and main Discover. An inline copy in
+app.js also covers older Start_Local servers that reject /assets requests.
+VIBE_COLLECTION.json lists sources, creators, reuse terms, sizes and file hashes.
+VIBE_MEDIA_CREDITS.txt gives readable credits; CURATED_VIBES.jpg is a contact sheet.
+Inherited attraction portraits are synthetic illustrations, separate from those
+30 images. The comic drawings are code/AI-assisted placeholders for commissioning.
 
-EDIT AND UPLOAD TO GITHUB
-app.js: copy, panels, VIBES and the shared VIBE_MEDIA list.
-style.css: styling; the final V44 block controls the compact examples and layered cards.
-assets/vibes: the actual image files, with readable collection-specific filenames.
-VIBE_COLLECTION.json: curation and source reference for every image.
-No package installation or build is needed. Upload the contents of website/ to your frontend repository.
-Keep your backend, API credentials and private_data out of a public frontend repository.
-When replacing an image later, also update its inline backup in app.js; otherwise an old local server could show the previous backup.
+EDIT AND UPLOAD
+The browser editor changes names, text, colours and timings. Apply changes saves
+locally. Export/Import settings transfers your choices. Reset restores defaults.
+Edit storyboard/story-config.js, story-player.js and story-style.css for source
+changes. Run python rebuild_frontend.py afterwards. No rebuild is needed for
+on-screen edits. The root build_mockup.py refreshes the single-file snapshot.
+Individual editable drawings are in storyboard/artist-assets/; characters.svg
+is the four-character sheet. V51 settings have their own storage key. Older
+exported settings can be imported deliberately.
+No package install or build is needed to run the supplied files. Upload this
+website folder’s contents to your frontend repository. When replacing an image,
+update its inline backup in app.js as well as the actual asset.
 
-WHAT THIS FRONTEND CAN RUN
-The panels, local images, swipes, galleries, browser drafts, photo previews and guided BeSafe plan work in the frontend.
-Your existing live Twin integration still expects your existing backend on localhost:8765.
-The example panels showcase the intended product experience. Real autonomous Twin dates, attraction inference, live user matching, delivered messages, confirmed restaurant reservations, background check-ins and trusted-contact notifications require backend services. This ZIP does not add those services.
-BeSafe currently saves a plan on the device and lets a person copy/share it. It cannot deliver an automatic missed-check-in alert.
-Music buttons use the existing optional licensed streams and require internet access; the 30 photographs and paintings do not.
-
-NEXT STEPS
-See NEXT_STEPS.md for the curation approach and the specific backend connections needed to turn the showcased flows into live services.
+SERVICE INTEGRATIONS
+The panels, local images, swipes, galleries, browser drafts, photo previews and
+local BeSafe planning work in this frontend. Your existing live Twin integration
+expects your existing backend on localhost:8765. Real autonomous dates, attraction
+inference, matching, message delivery, reservations and reliable background safety
+notifications still require their backend services. The panels demonstrate the
+intended service; this visual revision does not implement those integrations.
+The running BeSafe planner saves a plan locally and supports copy/share. It does
+not send automatic missed-check-in alerts. See NEXT_STEPS.md for service work.
+Optional music streams require internet; all 30 visual collection assets work offline.

@@ -1,0 +1,27 @@
+{
+  "artworks": [
+    {
+      "title": "Temple Gardens",
+      "artist": "Paul Klee",
+      "date": "1920",
+      "source": "https://commons.wikimedia.org/wiki/File:Temple_Gardens,_1920_-_Paul_Klee,_MET_DT1372.jpg",
+      "museum_source": "https://www.metmuseum.org/art/collection/search/484870",
+      "download": "https://collectionapi.metmuseum.org/api/collection/v1/iiif/484870/2337684/restricted",
+      "reuse": "Public Domain Mark 1.0; PD-Art reproduction as documented on Wikimedia Commons. The current museum catalogue separately marks its download unavailable. This is a reduced display copy of the same public-domain work.",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "file": "assets/story/klee-temple-gardens.webp",
+      "dimensions": [
+        600,
+        485
+      ],
+      "sha256": "d5c09d851c776d5901ad2528c16604f5b367a1f8062ee9b92fad2650d90c5ea1",
+      "treatment": "Resized museum display copy encoded as WebP, shown as a falling artwork tile. No generative imagery."
+    }
+  ],
+  "photographs": [
+    "city-together",
+    "coast-flowers",
+    "city-table"
+  ],
+  "photo_credits": "See VIBE_COLLECTION.json for the three existing human photographs."
+}

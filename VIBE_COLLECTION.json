@@ -467,5 +467,7 @@
       "height": 1379,
       "sha256": "b76b556d8b309ef725039897a2fe161feed032b508cb0938560dc9fea6dd5019"
     }
-  ]
+  ],
+  "frontend_version": "46",
+  "image_collection_note": "Photographs and paintings preserved byte-for-byte from v44."
 }

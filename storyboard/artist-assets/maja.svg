@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="630" viewBox="0 0 120 210" style="--sb-paper:#fbf7ef;--sb-ink:#203b43;--sb-maja:#E32F35;--sb-other:#146FCB;--sb-cloud:#fffdf8;--sb-spark:#F8C822;--cloud-accent:#E32F35"><title>Maja — editable placeholder</title><desc>Code and AI-assisted vector study for commissioning a human illustrator.</desc><style>.by-mouth-talk{display:none}</style><g id="maja-artwork"><g stroke="var(--sb-ink)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8">
+<path d="M45 138 L25 196 M70 138 L94 196 M18 197 L33 196 M88 196 L104 197" fill="none"/>
+<path d="M43 78 L83 94 94 142 22 135Z" fill="var(--sb-maja)"/>
+<path d="M37 89 Q17 108 25 122 M79 95 Q100 110 110 77" fill="none"/>
+<ellipse cx="57" cy="44" rx="25" ry="29" fill="var(--sb-spark)" transform="rotate(-15 57 44)"/>
+<path d="M31 43 Q22 17 51 15 Q76 12 82 37 Q63 25 31 43" fill="var(--sb-ink)"/>
+<path d="M69 43 L72 44 M67 58 L75 56" fill="none" stroke-width="2"/>
+<ellipse class="by-maja-mouth by-mouth-talk" cx="72" cy="56" rx="3" ry="4" fill="var(--sb-ink)"/>
+</g></g></svg>
