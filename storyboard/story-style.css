@@ -488,3 +488,11 @@
 @media(max-width:700px){.sb-scene-0 [data-bubble="4"],.sb-scene-0 [data-bubble="5"]{left:15%!important;top:4%!important;width:82%!important}}
 .studio-v46 .studio-float[data-rain-bounce]{transform-origin:50% 100%}
 @media(prefers-reduced-motion:reduce){.studio-v9.studio-v46 .studio-float{animation:none!important;transform:none!important;opacity:1!important}}
+
+/* V52: follow Maja and her Twin in one clear scene. */
+@media(max-width:700px){.sb-scene-0 .sb-meet-world,.sb-scene-0 .sb-meet-world.sb-show-other{width:100%;left:0!important;top:35px;height:350px}.sb-scene-0 [data-bubble]{left:5%!important;top:3%!important;width:90%!important}}
+
+/* V53: static brand logo and a shorter principles popup. */
+.sb-principle-logo{display:flex;justify-content:center;height:120px;margin:0 auto 12px}.sb-principle-logo>svg{height:100%;width:180px;display:block;animation:none!important;transform:none!important}
+.sb-principles h2{margin-bottom:24px}.sb-principles ul{margin-bottom:26px}
+@media(max-width:700px){.sb-principle-logo{height:95px;margin-bottom:12px}.sb-principles h2{margin-bottom:20px}.sb-principles ul{margin-bottom:22px}.sb-scene-3 .sb-connection-note{display:block;left:5%;top:20%;max-width:90%;font-size:.72rem;line-height:1.3}}

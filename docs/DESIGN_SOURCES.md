@@ -37,3 +37,11 @@ The other three falling pieces are the already-bundled human photographs city-to
 ## V51
 
 Added a second Maja/Twin exchange about authentic self-expression, a separate reply for Alex’s Twin, and two measured rain paths that bounce off the Discover title. The original opening design, palette and credited image collection are unchanged.
+
+## V52
+
+Simplified the first conversation to Maja and her Twin, shortened the opening descriptions and added the Be-You Collection contribution flow. Existing art source records and the human-created vibe collection are unchanged. Creator confirmations are declarations reviewed by a person, not an automated authenticity claim.
+
+## V53
+
+Replaced the principles character animation with the existing abstract logo and reduced the principles to three. Revised the opening and vibe copy, removed the introductory chat notice, and reduced the rain to a single smaller rebound on each of three varied paths. Lightning is reserved for explicitly promising demonstration conversations. No images were replaced.

@@ -1,4 +1,4 @@
-# Be-You v51 animated story handoff
+# Be-You v52 animated story handoff
 
 The complete story has a new drawing direction: sparse geometric people and cloud outlines, with the logo’s red, blue and yellow. Maja remains the main character. The first conversation runs for eighteen seconds, Be Safe for ten, and the other scenes for 7–8 seconds. The original opening, including Love Is Blind, its four pastel icon tiles and the original descriptions, is restored. The last button says Meet your Twin and opens the general Messages inbox.
 
@@ -8,7 +8,7 @@ Read `../ARTIST_BRIEF.md` for the commission scope and `../DESIGN_SOURCES.md` fo
 | --- | --- |
 | Core principles | A dismissible popup about human art, human choice and control of data. Acknowledgement does not change separate privacy settings. The Love Is Blind reference remains. |
 | Four steps | Meet your Twin; Explore connections; Swipe the vibe; Chat and meet. |
-| Meet your Twin | Two different people speaking to their clouds, separated by one line. No location details or furniture. |
+| Meet your Twin | Maja and her Twin in one clear scene, discussing her personality, preferences and what helps her feel at ease. No split screen or pan. |
 | Attraction | My type / Pass swiping, then a locked photo exchanges only between Twins during virtual dates. |
 | Virtual dates | Maja’s Twin travels among drifting Twins. Compatibility and mutual-attraction assessments appear inside the scene at every meeting. The successful meeting releases photographs and a painting. |
 | Swipe the vibe | Three usable, visibly different collections, with ten locally bundled images each. |
@@ -17,7 +17,7 @@ Read `../ARTIST_BRIEF.md` for the commission scope and `../DESIGN_SOURCES.md` fo
 
 ## Editing
 
-The browser editor changes copy, names, colours and scene durations. Export/import transfers settings as JSON. New settings use version 6 and a separate storage key, so an earlier monochrome palette does not override this revision. Older exported settings can still be imported intentionally. The supplied SVG sheet and individual SVG character files are editable outside the browser too.
+The browser editor changes copy, names, colours and scene durations. Export/import transfers settings as JSON. New settings use version 7 and a separate storage key, so an earlier monochrome palette does not override this revision. Older exported settings can still be imported intentionally. The supplied SVG sheet and individual SVG character files are editable outside the browser too.
 
 Edit `storyboard/story-config.js`, `storyboard/story-player.js` and `storyboard/story-style.css` for permanent source changes, then run `rebuild_frontend.py`. Refresh the root single-file snapshot using `../build_mockup.py`. The snapshot includes fallback copies of the visual assets.
 
@@ -26,16 +26,6 @@ Edit `storyboard/story-config.js`, `storyboard/story-player.js` and `storyboard/
 The SVG cartoons are code/AI-assisted placeholders for commissioning. The 30 vibe images are the unchanged credited human-created collection; inherited attraction portraits are synthetic. Live matching, reservation providers and reliable safety notification delivery are separate service work described in `NEXT_STEPS.md`. The introduction demonstrates the intended interactions and does not add those services.
 
 
-## V49 flow
+## V52
 
-Principles popup → original opening with Love Is Blind and four steps → six animated scenes → Meet your Twin → general Messages inbox. The My Twin and Be Safe threads remain pinned there. Entering the Twin chat separately retains its existing privacy acknowledgement.
-
-## V50 changes
-
-The opening uses the actual earlier four icon tiles, short descriptions, Love Is Blind premise and terracotta controls. The animation uses new cloud outlines and closer Discover pairs. Four human-created pieces fall from the final connection: a Klee artwork and photographs suggesting flowers, dinner and an evening together. The Be Safe conversation demonstrates adding a trusted contact and checking in with each other. This remains a product demonstration; no real contact is invited and no notification service was added.
-
-## V51
-
-Added a second Maja/Twin exchange about authentic self-expression and a distinct reply for Alex’s Twin. The first scene has six turns over eighteen seconds; all other scene timings stay the same. The first four bubbles stay on Maja’s side before the phone view pans to Alex.
-
-Two floating Discover conversations use measured title-contact, rebound and deflection paths. The other pairs continue their earlier rain animation. Resize, hover/focus pausing, leaving Discover and reduced-motion preference changes are handled.
+The opening uses the same icons and warm colours with one short description per step. The first six dialogue turns all belong to Maja and her Twin. The collection flow lives under Preferences and at submit-art.html. It has a real local receiver and an honest downloadable-entry mode when a public receiver is not configured. See the package’s COLLECTION_START_HERE.md.

@@ -3403,7 +3403,19 @@ body:has(.immersive-messenger){overflow:hidden!important}
  .maja-deck .deck-0,.maja-reveal { animation:none; }
  .maja-orbit .orbit-traveller { transition:none; }
 }
-
+/* Short explanation before the actual connection deck. */
+.why-art-modal{width:min(100%,600px)}
+.why-art-modal .vibe-intro-top{display:flex;justify-content:flex-end;padding-bottom:0}
+.why-art-modal h2{font-size:clamp(30px,5vw,40px);margin:0 0 15px}
+.why-art-modal #why-art-intro{font-size:16px;line-height:1.55}
+.why-art-points{padding-left:20px;margin:22px 0}
+.why-art-points li{padding-left:5px;margin:0 0 17px}
+.why-art-points li::marker{color:#c14e37}
+.why-art-points strong{font-size:16px}
+.why-art-points li p{margin:4px 0 0;line-height:1.5;font-size:15px}
+.why-art-modal .why-art-training{font-size:12px;color:#71675c;margin-top:22px}
+.why-art-modal .vibe-intro-footer .btn{background:#c14e37;color:white}
+@media(max-width:600px){.why-art-points{margin:18px 0}.why-art-points li{margin-bottom:15px}.why-art-modal #why-art-intro{font-size:15px}.why-art-points li p{font-size:14px}.why-art-modal .vibe-intro-scroll{padding-bottom:10px}}
 /* BEGIN BEYOU STORY STYLE */
 /* Original ink-and-wash comic mock-up. Scoped to avoid changing the app itself. */
 .sb-modal-open { overflow:hidden; }
@@ -3896,4 +3908,20 @@ body:has(.immersive-messenger){overflow:hidden!important}
 .studio-v46 .studio-float[data-rain-bounce]{transform-origin:50% 100%}
 @media(prefers-reduced-motion:reduce){.studio-v9.studio-v46 .studio-float{animation:none!important;transform:none!important;opacity:1!important}}
 
+/* V52: follow Maja and her Twin in one clear scene. */
+@media(max-width:700px){.sb-scene-0 .sb-meet-world,.sb-scene-0 .sb-meet-world.sb-show-other{width:100%;left:0!important;top:35px;height:350px}.sb-scene-0 [data-bubble]{left:5%!important;top:3%!important;width:90%!important}}
+
+/* V53: static brand logo and a shorter principles popup. */
+.sb-principle-logo{display:flex;justify-content:center;height:120px;margin:0 auto 12px}.sb-principle-logo>svg{height:100%;width:180px;display:block;animation:none!important;transform:none!important}
+.sb-principles h2{margin-bottom:24px}.sb-principles ul{margin-bottom:26px}
+@media(max-width:700px){.sb-principle-logo{height:95px;margin-bottom:12px}.sb-principles h2{margin-bottom:20px}.sb-principles ul{margin-bottom:22px}.sb-scene-3 .sb-connection-note{display:block;left:5%;top:20%;max-width:90%;font-size:.72rem;line-height:1.3}}
+
 /* END BEYOU STORY STYLE */
+
+/* BEGIN BEYOU COLLECTION STYLE */
+.byc-open{overflow:hidden}.byc-scrim{position:fixed;inset:0;z-index:1200;background:#30362f70;backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}.byc-dialog{position:relative;width:min(670px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;background:#faf6ee;color:#39352e;border-radius:24px;padding:35px;font-family:'DM Sans','Segoe UI',sans-serif;box-shadow:0 16px 60px #32251e26}.byc-dialog *{box-sizing:border-box}.byc-dialog h2{font-family:inherit;font-size:1.9rem;font-weight:700;color:#39352e;letter-spacing:-.04em;margin:8px 0 20px;line-height:1.16}.byc-dialog h2:focus{outline:0}.byc-dialog p{color:#665e54;line-height:1.55}.byc-close{position:absolute;right:13px;top:10px;width:32px;height:32px;border:0;background:none;color:#747d71;font-size:25px}.byc-kicker{font-size:.68rem;letter-spacing:.1em;color:#9e4e3b!important;font-weight:700;margin:0 0 10px}.byc-promise{background:#e8eddf;border-left:3px solid #72896c;padding:14px 17px;border-radius:3px;margin:20px 0;color:#3d5437}.byc-promise p{margin:5px 0 0;color:#52624a;font-size:.88rem}.byc-field{display:block;color:#4b453d;font-weight:600;font-size:.87rem;margin:18px 0}.byc-field input,.byc-field select,.byc-field textarea{display:block;width:100%;margin-top:7px;border:1px solid #d5c9b9;border-radius:9px;background:#fffdf9;padding:11px 12px;color:#39352e;font:400 .93rem/1.45 'Segoe UI',sans-serif;min-height:44px}.byc-field textarea{resize:vertical}.byc-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.byc-help,.byc-file-name{font-size:.78rem;color:#817368!important;line-height:1.5;margin:8px 0 15px}.byc-categories{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:22px 0}.byc-categories button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:13px 5px;border:1px solid #ded5c7;border-radius:12px;background:#fffdf9;color:#746554;font:500 .72rem/1.25 'Segoe UI',sans-serif;min-height:90px}.byc-categories button[aria-pressed=true]{border:2px solid #b9543f;background:#f4e3d8;color:#963c2b;padding:12px 4px}.byc-categories svg{width:26px;height:26px}.byc-upload{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:10px 16px;border:1px solid #b69e85;border-radius:9px;color:#87523e;font-size:.86rem;font-weight:600;background:#fffaf2;overflow:hidden}.byc-upload input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.byc-label{margin-bottom:8px;color:#4b453d!important;font-size:.87rem;font-weight:600}.byc-label span{font-size:.76rem;font-weight:400}.byc-moods{display:flex;gap:8px;flex-wrap:wrap}.byc-moods button{border:1px solid #d3c7b5;border-radius:20px;padding:7px 12px;background:#fffdf8;color:#7a6252;font-size:.8rem}.byc-moods button[aria-pressed=true]{background:#e8e1cf;border-color:#a59270;color:#54452f}.byc-summary{border:1px solid #dfd4c3;border-radius:12px;padding:15px;background:#fffaf3;display:grid;gap:5px;overflow-wrap:anywhere}.byc-summary span,.byc-summary small{color:#7c6d5f;font-size:.85rem}.byc-confirm{padding:0;border:0;margin:20px 0}.byc-confirm legend{font-weight:600;color:#4b453d;font-size:.9rem;margin-bottom:10px}.byc-check{display:flex;align-items:flex-start;gap:10px;font-size:.86rem;color:#5a5046;line-height:1.45;margin:13px 0}.byc-check input{flex:0 0 18px;width:18px;height:18px;margin:2px 0 0;accent-color:#b9543f}.byc-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin:22px 0 0}.byc-actions .btn{font-size:.86rem;min-height:45px}.byc-small-actions{display:flex;gap:17px;flex-wrap:wrap;margin-top:22px}.byc-small-actions button{border:0;background:none;color:#8f6451;font-size:.74rem;padding:3px 0;text-decoration:underline;text-underline-offset:3px}.byc-error{color:#a24530!important;font-size:.85rem;min-height:0;margin:14px 0 0;white-space:pre-wrap}.byc-error:empty{display:none}.byc-delivery{font-size:.8rem;background:#f0e9db;border-radius:8px;padding:12px 14px}.byc-pref-actions{display:flex;gap:10px;flex-wrap:wrap}.byc-dialog :focus-visible{outline:3px solid #8da3b7;outline-offset:3px}
+@media(max-width:600px){.byc-scrim{padding:10px}.byc-dialog{padding:28px 20px 22px;max-height:calc(100dvh - 20px);border-radius:20px}.byc-dialog h2{font-size:1.55rem;padding-right:12px}.byc-grid{grid-template-columns:1fr;gap:0}.byc-categories{grid-template-columns:repeat(3,1fr);gap:7px}.byc-categories button{min-height:78px;font-size:.74rem}.byc-field{font-size:.84rem}.byc-check{font-size:.82rem}.byc-actions{justify-content:stretch}.byc-actions .btn{flex:1}.byc-small-actions{gap:14px}}
+
+.byc-upload:focus-within{outline:3px solid #8da3b7;outline-offset:3px}
+
+/* END BEYOU COLLECTION STYLE */
