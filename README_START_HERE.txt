@@ -1,4 +1,4 @@
-BE-YOU V54 — COMPLETE FRONTEND WITH EDITABLE COMIC STORY
+BE-YOU V55 — COMPLETE FRONTEND WITH EDITABLE COMIC STORY
 7 December 2026
 
 OPEN IT
@@ -8,6 +8,9 @@ self-contained offline copy. Preview_Windows.bat and Preview_Mac.command start
 an optional Python web server at http://127.0.0.1:8770.
 
 THIS REVISION
+The landing screen starts without introductory popups. Click Be-You to open
+the principles and panels. This also applies to the self-contained editor.
+
 A concise Why art? popup appears immediately before the first actual vibe deck.
 It explains human expression, the atmosphere of a possible connection and the
 user’s own interpretation. It can be dismissed, remembers that choice and can

@@ -782,7 +782,7 @@ window.BEYOU_COLLECTION_CONFIG={endpoint:'',contactEmail:''};
     app.innerHTML=`<div class="restored-home page-enter"><section class="heritage-hero"><div class="hero-copy"><p class="want" style="font-size:clamp(2rem, 5vw, 4rem)">I want</p><h1 id="authLine" aria-live="polite"></h1><p class="catchphrase">Show people the Real <i>You</i>.</p><div class="hero-actions"><button class="btn heritage-cta" data-action="intro">Be-You <span aria-hidden="true">→</span></button></div></div><div class="heritage-abstract" aria-hidden="true"><img src="${artPath(nextAbstract())}" alt="" width="600" height="420"></div><div class="hero-side"><span id="authCount">01 / 04</span><span class="side-line"></span></div></section>${LOCAL&&backendState?.started?'<div class="heritage-resume"><button class="btn outline small" data-action="resume-twin">Continue with my existing Twin</button></div>':''}</div>`;
     startRestoredAuthenticity();
   }
-  function showIntro(){if(!window.BeYouStory.seen())window.BeYouStory.principles({editor:false});else window.BeYouStory.overview({editor:false});}
+  function showIntro(){const options={editor:document.body.dataset.storyboard==='true'};if(!window.BeYouStory.seen())window.BeYouStory.principles(options);else window.BeYouStory.overview(options);}
   const MAJA_ORIGINAL_MEDIA=VIBE_MEDIA;
   function showMajaExample(index=0){window.BeYouStory.open({scene:index,editor:false});}
   function renderIntro(){
@@ -1948,6 +1948,5 @@ if(el.id==='adult-consent'){store.adultConsent=el.checked;store.adultOpen=true;i
   render();if(!PREVIEW_MODE)loadBackend();
   window.BeYouStory.install({vibes:VIBES,media:VIBE_MEDIA,people:VIBE_PEOPLE,onStart:goMeetTwin});
   if(document.body.dataset.collectionEntry==='true')window.BeYouCollection.open('about');
-  else if(document.body.dataset.storyboard==='true')window.BeYouStory.principles({editor:true});
-  else if(!PREVIEW_MODE&&!window.BeYouStory.seen())window.BeYouStory.principles({editor:false});
+  // Introductory principles and panels open only from the Be-You button.
 })();
