@@ -1,13 +1,9 @@
-# V61 validation
+# Be-You v62 validation
 
-V61 wording verified: exact restored core headline; same font size; representation absent from core principles and present in first step / narration; unchanged landing; eight-panel navigation; Mira first; 320/390px layout; no JavaScript errors. All 30 image assets and storyboard styles unchanged.
+normal: all 3 real tracks decoded and played with external requests blocked; singleton audio identity/time preserved across pictures, gallery open/next/close and story timeline; seek/pause/resume/mute; stop on different vibe and leaving; 320/390/768px controls; no automatic sound or music popup; passed.
 
-V60 functional regression results retained below:
+offline: all 3 real tracks decoded and played with external requests blocked; singleton audio identity/time preserved across pictures, gallery open/next/close and story timeline; seek/pause/resume/mute; stop on different vibe and leaving; 320/390/768px controls; no automatic sound or music popup; passed.
 
-normal: one balanced sentence; unchanged landing; Mira first in story and actual deck; story celebration to Mira chat; smooth sampled cloud paths at desktop/390/320px; match close cancels timer; button continuation and 2.4-second automatic transition; matches saved; Why art stays once-only; no page errors.
+All 30 images and all story copy / configuration unchanged. Music sources and license credits included; OGG originals and MP3 playback copies included. Actual browser decoding and playback tested, not a mock audio object. No JavaScript page errors.
 
-offline: one balanced sentence; unchanged landing; Mira first in story and actual deck; story celebration to Mira chat; smooth sampled cloud paths at desktop/390/320px; match close cancels timer; button continuation and 2.4-second automatic transition; matches saved; Why art stays once-only; no page errors.
-
-Reduced-motion static clouds verified. All 30 bundled human-created images preserved unchanged. Music remains streamed; external playback not retested.
-
-Equal-size principles sentence and unbroken human-made wording checked at 320 and 390px.
+Final tagged MP3 files: artist/title/license/source metadata verified. Final embedded copies of all three tracks played offline. Preview HTTP byte ranges (start, middle, suffix, invalid range) and existing collection configuration endpoint passed.

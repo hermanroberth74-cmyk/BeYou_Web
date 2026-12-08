@@ -1,15 +1,31 @@
-BE-YOU V61 — WORDING CORRECTION
+BE-YOU V62 — CONTINUOUS, SOFTER VIBE MUSIC
 
-Unzip everything and open Open_Animated_Mockup.html to view and edit, or open
-website/index.html for the normal frontend.
+Unzip everything and open Open_Animated_Mockup.html to view and edit. Open
+website/index.html for the normal frontend, or use the included preview launchers.
 
-The core-principles headline is restored exactly:
-AI matchmaking. Human-made art to feel the vibe.
-Both parts have the same size, with feel highlighted. The representation wording
-is moved out of core principles into Talk to your Twin and the first animation's
-narration: the Twin gets to know you to represent you better on the dating market.
+Press Play on a vibe. The same music element stays alive as you change pictures,
+read the profile or open / browse / close its gallery. Playback position is retained;
+the song does not restart when the page re-renders. Play / Pause, seek and mute
+controls refer to that one player. No music popup is needed.
 
-Mira remains first; the match artwork / spark celebration and smoother clouds are
-preserved. All 30 vibe images, prior app features and editable sources are included.
-Music streams require internet. This is the complete frontend and demonstration;
-live AI, matching, booking and safety delivery require backend services.
+A different vibe stops the previous song; you choose when to start the next one.
+Leaving the vibe area stops the music. There is no automatic sound on page load.
+Default playback volume is 30%, and each song loops while that vibe stays open.
+
+SOFTER SELECTIONS — all composed by Kjartan Abel
+Mira / coastal: Thinking of Driving — gentle piano.
+Alex / city: Whispers — reflective saxophone and piano, replacing Freejazz.
+Noa / mountains: 25 for 25 — calm, dreamy Nordic ambient.
+
+MUSIC IS INCLUDED
+Original OGG recordings and MP3 playback copies are in website/assets/audio/.
+The self-contained editable HTML embeds the MP3 tracks too. Playback works offline.
+Source pages, CC BY-SA 4.0 licenses, creator attribution and conversion notes are
+in MUSIC_CREDITS.txt / MUSIC_CREDITS.json in that folder. No generated music added.
+
+EDITING
+website/audio/vibe-music.js is the shared player. Track metadata is VIBE_AUDIO in
+app.js. To rebuild after source changes: python website/rebuild_frontend.py then
+python build_mockup.py. All prior copy, images, Mira-first order, match celebration,
+cloud movement, optional photo permission and other app features are preserved.
+This is the frontend and demonstration; live AI / matching services are separate.
