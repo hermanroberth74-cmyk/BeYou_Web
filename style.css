@@ -3999,3 +3999,14 @@ body:has(.immersive-messenger){overflow:hidden!important}
 @keyframes sb-card-peek {0%,15%,100%{transform:translateX(0) rotate(-1deg)}40%,58%{transform:translateX(8%) rotate(3deg)}}
 .sb-poem summary,.vibe-full-poem summary{cursor:pointer;list-style-position:inside}.sb-poem p{white-space:pre-line;margin:5px 0}.sb-poem[open]{max-height:140px;overflow:auto;touch-action:pan-y}.sb-poem a{color:inherit;text-decoration:underline}.poem-expand-label{display:block;font:normal .7rem sans-serif;text-decoration:underline;margin-top:3px}.sb-curated-card .sb-vibe-copy{overflow-y:auto;overscroll-behavior:contain}.sb-curated-card .sb-vibe-hero{flex-shrink:0}.sb-vibe-card:has(details[open]){animation:none!important}
 @media(max-width:700px){.sb-player .sb-scene-3{height:clamp(300px,calc(100dvh - 185px),490px);min-height:300px;flex-shrink:0}.sb-scene-3 .sb-vibe-deck{top:17%;bottom:4%}.sb-curated-card .sb-vibe-hero{height:22%}.sb-curated-images{height:65px}.sb-player .sb-navigation{position:sticky;bottom:0}}
+
+/* v65: illustrative rating labels and unobstructed story chat artwork */
+.sb-attraction-card .sb-portrait-rating{display:flex;justify-content:space-between;gap:4px;font-size:.65rem;font-weight:650;color:var(--sb-ink);pointer-events:none;position:relative;z-index:3;margin:5px 0}
+.sb-scene-1 .sb-photo-permission button:only-child{background:#146fcb;color:#fff;min-height:38px;padding:8px 14px}
+.sb-scene-4,.sb-scene-5{display:flex;flex-direction:column;align-items:center;gap:4px;overflow:hidden}
+.sb-scene-4 .sb-world,.sb-scene-5 .sb-world{position:relative;inset:auto;left:auto;top:auto;width:100%;height:105px;flex:0 0 105px;overflow:visible}
+.sb-scene-4 .sb-conversation-sheet,.sb-scene-5 .sb-safety-sheet{position:relative;inset:auto;width:min(94%,440px);max-height:calc(100% - 109px);overflow-y:auto;overscroll-behavior:contain;flex:0 1 auto;padding:8px 10px;box-sizing:border-box}
+.sb-scene-4 .sb-chat-line,.sb-scene-5 .sb-chat-line{padding:6px 8px;margin-bottom:4px;font-size:.76rem;line-height:1.3}
+.sb-scene-4 .sb-chat-line:not(.is-visible),.sb-scene-5 .sb-chat-line:not(.is-visible),.sb-scene-4 .sb-date-ticket:not(.is-visible),.sb-scene-5 .sb-safety-plan:not(.is-visible){display:none}
+.sb-scene-4 .sb-chat-heading,.sb-scene-5 .sb-safe-heading{padding-bottom:5px;margin-bottom:5px}
+@media(max-width:700px){.sb-player .sb-scene-4,.sb-player .sb-scene-5{height:clamp(300px,calc(100dvh - 190px),500px);min-height:300px;flex-shrink:0}.sb-scene-4 .sb-world,.sb-scene-5 .sb-world{height:76px;flex-basis:76px}.sb-scene-4 .sb-conversation-sheet,.sb-scene-5 .sb-safety-sheet{max-height:calc(100% - 80px);width:96%}.sb-scene-1 .sb-attraction-card{top:33%}.sb-scene-1 .sb-attraction-card>.sb-attraction-photo{height:clamp(65px,15dvh,121px)}}
