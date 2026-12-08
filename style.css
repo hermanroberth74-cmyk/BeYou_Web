@@ -3994,3 +3994,8 @@ body:has(.immersive-messenger){overflow:hidden!important}
  .sb-sequence-panel{padding:12px!important;max-height:calc(100dvh - 10px)!important;overflow:auto}
  .sb-sequence-panel h2{margin:4px 0 10px!important}.sb-sequence-panel ul{margin:8px 0!important}
 }
+
+/* v64: restored isolated storyboard vibe deck */
+@keyframes sb-card-peek {0%,15%,100%{transform:translateX(0) rotate(-1deg)}40%,58%{transform:translateX(8%) rotate(3deg)}}
+.sb-poem summary,.vibe-full-poem summary{cursor:pointer;list-style-position:inside}.sb-poem p{white-space:pre-line;margin:5px 0}.sb-poem[open]{max-height:140px;overflow:auto;touch-action:pan-y}.sb-poem a{color:inherit;text-decoration:underline}.poem-expand-label{display:block;font:normal .7rem sans-serif;text-decoration:underline;margin-top:3px}.sb-curated-card .sb-vibe-copy{overflow-y:auto;overscroll-behavior:contain}.sb-curated-card .sb-vibe-hero{flex-shrink:0}.sb-vibe-card:has(details[open]){animation:none!important}
+@media(max-width:700px){.sb-player .sb-scene-3{height:clamp(300px,calc(100dvh - 185px),490px);min-height:300px;flex-shrink:0}.sb-scene-3 .sb-vibe-deck{top:17%;bottom:4%}.sb-curated-card .sb-vibe-hero{height:22%}.sb-curated-images{height:65px}.sb-player .sb-navigation{position:sticky;bottom:0}}
