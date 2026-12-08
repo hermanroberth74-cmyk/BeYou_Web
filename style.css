@@ -4010,3 +4010,42 @@ body:has(.immersive-messenger){overflow:hidden!important}
 .sb-scene-4 .sb-chat-line:not(.is-visible),.sb-scene-5 .sb-chat-line:not(.is-visible),.sb-scene-4 .sb-date-ticket:not(.is-visible),.sb-scene-5 .sb-safety-plan:not(.is-visible){display:none}
 .sb-scene-4 .sb-chat-heading,.sb-scene-5 .sb-safe-heading{padding-bottom:5px;margin-bottom:5px}
 @media(max-width:700px){.sb-player .sb-scene-4,.sb-player .sb-scene-5{height:clamp(300px,calc(100dvh - 190px),500px);min-height:300px;flex-shrink:0}.sb-scene-4 .sb-world,.sb-scene-5 .sb-world{height:76px;flex-basis:76px}.sb-scene-4 .sb-conversation-sheet,.sb-scene-5 .sb-safety-sheet{max-height:calc(100% - 80px);width:96%}.sb-scene-1 .sb-attraction-card{top:33%}.sb-scene-1 .sb-attraction-card>.sb-attraction-photo{height:clamp(65px,15dvh,121px)}}
+
+/* v66: legible rating captions and collection panel */
+.sb-scene-1 .sb-attraction-card>.sb-portrait-shadow{height:calc(100% - 63px);top:0;object-fit:cover;z-index:-1}
+.sb-scene-1 .sb-attraction-card .sb-portrait-rating{position:relative;z-index:6;background:var(--sb-cloud,#fffdf8);padding:7px 4px;margin:0;min-height:32px;font-size:clamp(.72rem,1.3vw,.92rem);font-weight:750;line-height:1.2;white-space:nowrap;gap:6px;border-top:1px solid #d2d3c7}
+.sb-scene-1 .sb-attraction-card small{background:var(--sb-cloud,#fffdf8);padding:3px 0;position:relative;z-index:6}
+.sb-principles.sb-sequence-panel{width:min(720px,100%);padding:32px 38px 24px}
+.sb-principles.sb-sequence-panel h2{font-size:clamp(1.45rem,3vw,2rem);max-width:620px}
+.sb-principles li strong{font-size:1.05rem}.sb-principles li p{font-size:.98rem;line-height:1.55}.sb-principles ul{gap:20px}
+.sb-scene-6{height:auto!important;min-height:0!important;aspect-ratio:auto!important;overflow:visible!important}
+.sb-collection-content{padding:10px 12px;color:var(--sb-ink);text-align:center;max-width:650px;margin:auto}
+.sb-collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:20px}
+.sb-collection-grid figure{margin:0;min-width:0;background:#fffdf8;border:1px solid #c2c8ce;overflow:hidden}
+.sb-collection-grid img,.sb-collection-grid figure>span{display:block;width:100%;height:130px;object-fit:cover}
+.sb-collection-grid figure>span{display:grid;place-items:center;font:64px Georgia,serif;color:#203b43;background:#f8c822}
+.sb-collection-grid .sb-collection-poetry>span{background:#146fcb;color:white}
+.sb-collection-grid figcaption{font-size:.85rem;padding:8px 3px}.sb-collection-content p{font-size:1rem;line-height:1.5;margin:10px auto;max-width:550px}
+@media(max-width:700px){.sb-principles.sb-sequence-panel{padding:18px!important}.sb-principles li p{font-size:.9rem}.sb-principles li strong{font-size:.95rem}.sb-principles ul{gap:14px}.sb-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}.sb-collection-grid img,.sb-collection-grid figure>span{height:75px}.sb-collection-content{padding:5px}.sb-collection-content p{font-size:.85rem}.sb-collection-grid figcaption{font-size:.75rem;padding:4px}.sb-scene-1 .sb-attraction-card .sb-portrait-rating{font-size:.72rem;padding:6px 1px}}
+
+/* v67: readable principles, extended booking and visible desktop CTA */
+.sb-principles.sb-sequence-panel{width:min(820px,100%);padding:36px 44px 28px}
+.sb-principles.sb-sequence-panel h2{max-width:720px;font-size:clamp(1.5rem,3vw,2.1rem)}
+.sb-principles li p{font-size:1.04rem;line-height:1.55}
+.sb-principles h2 em:after{display:none}
+.sb-scene-4 .sb-conversation-sheet{width:min(96%,540px);scrollbar-width:thin}
+.sb-scene-4 .sb-chat-line{font-size:.85rem;line-height:1.4}
+.sb-collection-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.sb-collection-grid img,.sb-collection-grid figure>span{height:110px}
+@media(min-width:761px){
+ .studio-v9.processing-shell{height:calc(100dvh - var(--studio-header-height,112px));max-height:calc(100dvh - var(--studio-header-height,112px));padding:6px 0 12px!important;box-sizing:border-box;gap:6px}
+ .studio-v9.processing-shell>.studio-vibe-stage{min-height:0!important;max-height:none!important;flex:1 1 0!important}
+ .studio-v9 .studio-v7-cta{position:relative;flex:0 0 auto;margin:0 auto!important;padding:5px 12px 8px;z-index:10}
+ .studio-v9 .studio-v7-cta #studio-demo-cta{background:linear-gradient(115deg,#fff1ad,#e6effc)!important;color:#1f61b7!important;border:1px solid #efc74b!important;font-weight:780!important;min-height:48px;min-width:240px;font-size:1rem;cursor:pointer}
+ .studio-v9 .studio-v7-cta #studio-demo-cta:disabled{opacity:.55;cursor:not-allowed}
+}
+@media(min-width:761px) and (max-height:780px){.studio-v9 .chemistry-art{width:clamp(140px,24vh,230px)!important}.studio-v9 .studio-vibe-title{font-size:clamp(1.7rem,4vh,2.5rem)!important}.studio-v9 .studio-vibe-center #studio-brand-message{font-size:clamp(1.1rem,3vh,1.65rem)!important}}
+@media(max-width:700px){.sb-principles li p{font-size:.94rem}.sb-collection-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.sb-collection-grid img,.sb-collection-grid figure>span{height:65px}.sb-scene-4 .sb-chat-line{font-size:.78rem}}
+
+/* v69: match Explore Discovery hover treatment on the desktop CTA. */
+.studio-v9 .studio-v7-cta #studio-demo-cta:hover:not(:disabled){background:linear-gradient(115deg,#ffe47f,#cfddf6)!important;}
