@@ -29,3 +29,9 @@ The SVG cartoons are code/AI-assisted placeholders for commissioning. The 30 vib
 ## V52
 
 The opening uses the same icons and warm colours with one short description per step. The first six dialogue turns all belong to Maja and her Twin. The collection flow lives under Preferences and at submit-art.html. It has a real local receiver and an honest downloadable-entry mode when a public receiver is not configured. See the package’s COLLECTION_START_HERE.md.
+
+
+V56: seven story scenes. The new artist scene is index 3, before the vibe deck. It uses The Seine by Henry Ossawa Tanner, already in the city vibe. The abstract creator character is a code-assisted placeholder for an artist commission. No invented artist quote or claim the painting was made for Maja / Alex.
+
+
+V57 supersedes the V56 painter direction: no separate creator character or painter step. Six story scenes use short narration above the animation; human expression is explained in the vibe profile itself.

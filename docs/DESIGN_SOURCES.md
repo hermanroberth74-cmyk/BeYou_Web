@@ -45,3 +45,9 @@ Simplified the first conversation to Maja and her Twin, shortened the opening de
 ## V53
 
 Replaced the principles character animation with the existing abstract logo and reduced the principles to three. Revised the opening and vibe copy, removed the introductory chat notice, and reduced the rain to a single smaller rebound on each of three varied paths. Lightning is reserved for explicitly promising demonstration conversations. No images were replaced.
+
+
+V56: seven story scenes. The new artist scene is index 3, before the vibe deck. It uses The Seine by Henry Ossawa Tanner, already in the city vibe. The abstract creator character is a code-assisted placeholder for an artist commission. No invented artist quote or claim the painting was made for Maja / Alex.
+
+
+V57 supersedes the V56 painter direction: no separate creator character or painter step. Six story scenes use short narration above the animation; human expression is explained in the vibe profile itself.

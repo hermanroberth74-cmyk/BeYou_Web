@@ -16,6 +16,15 @@
       ],
       "sha256": "d5c09d851c776d5901ad2528c16604f5b367a1f8062ee9b92fad2650d90c5ea1",
       "treatment": "Resized museum display copy encoded as WebP, shown as a falling artwork tile. No generative imagery."
+    },
+    {
+      "title": "The Seine",
+      "artist": "Henry Ossawa Tanner",
+      "date": "c. 1902",
+      "source": "https://www.nga.gov/artworks/52624-seine",
+      "reuse": "Public domain — National Gallery of Art Open Access; existing bundled image unchanged.",
+      "file": "assets/vibes/city-painting.webp",
+      "treatment": "Existing city-vibe painting retained unchanged. The separate painter panel from v56 has been removed in v57."
     }
   ],
   "photographs": [

@@ -74,3 +74,17 @@ The opening title is “Let us get to know the real you.” Keep the familiar pa
 ## V54
 
 The actual vibe deck now opens with a concise Why art? explanation using the existing cream and terracotta UI. It needs no illustration or animation. The collection gives an impression of a possible connection for the user to interpret; art is not presented as an objective compatibility test. No story artwork or image collection changed.
+
+
+V56 STORY DIRECTION
+AI matchmaking. Human-made art to FEEL the vibe.
+Follow Maja's self-expression, the Twins' exploration, then the human artist's
+existing work. The piece reappears in Maja and Alex's vibe profile. The artist
+figure is a generic abstract placeholder, not a depiction of Henry Ossawa Tanner.
+Do not imply a commissioned work or invent historical artist quotes / intent.
+Preserve yellow #F8C822, blue #146FCB, red #E32F35 and the existing ink/paper.
+Artwork in the collection is human-made; interface character studies are temporary
+code-assisted mock-up elements to replace with commissioned illustration.
+
+
+V57 supersedes the V56 painter direction: no separate creator character or painter step. Six story scenes use short narration above the animation; human expression is explained in the vibe profile itself.
