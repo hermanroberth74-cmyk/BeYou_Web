@@ -4049,3 +4049,20 @@ body:has(.immersive-messenger){overflow:hidden!important}
 
 /* v69: match Explore Discovery hover treatment on the desktop CTA. */
 .studio-v9 .studio-v7-cta #studio-demo-cta:hover:not(:disabled){background:linear-gradient(115deg,#ffe47f,#cfddf6)!important;}
+
+.social-modes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:12px auto}.social-card{padding:20px;margin:12px auto;max-width:680px}.social-card p,.social-sheet p{white-space:pre-wrap;overflow-wrap:anywhere}.social-sheet{max-height:85vh;overflow:auto;padding:20px}.social-sheet .btn{margin:8px 4px}.social-card .chat-thread{min-height:180px}.social-modes .primary{background:#2458c6;color:white}
+
+.sb-activity-demo{max-width:560px;margin:12px auto;padding:16px;background:#fffdf8;color:#203b43;border-radius:16px;text-align:left;overflow:auto;max-height:100%;position:relative;z-index:2}.sb-activity-demo p{margin:8px 0;font-size:clamp(12px,2vw,16px)}.sb-activity-art{display:flex;align-items:center;gap:12px}.sb-activity-art img{width:100px;height:65px;object-fit:cover;border-radius:8px}.sb-activity-bubble{background:#f4ead6;padding:8px;border-radius:8px}.sb-activity-chat{border-top:1px solid #ddd;padding-top:8px}.sb-scene-4:has(.sb-activity-demo),.sb-scene-7{height:auto;min-height:290px;max-height:440px;overflow:auto}.sb-activity-demo [hidden]{display:none!important}
+/* v73: activity discovery shares the curated personal vibe card. */
+.sb-scene-4:has(.sb-activity-deck){position:relative;display:block;min-height:410px;overflow:visible}
+.sb-scene-4 .sb-activity-deck{opacity:1;transform:none;top:0;bottom:22px;left:8%;right:8%}
+.sb-activity-deck .sb-vibe-card{width:min(100%,440px);left:50%;transform:translateX(-50%);animation:none}
+.sb-activity-deck .sb-vibe-hero{height:23%}
+.sb-activity-deck .sb-activity-description{font-size:.76rem;line-height:1.35;margin:3px 0}
+.sb-activity-deck .sb-curated-name{display:block}.sb-activity-deck .sb-curated-name small{display:block;margin-top:3px}
+.sb-scene-4 .sb-deck-instruction{left:0;right:0;text-align:center}
+@media(max-width:700px){.sb-scene-4:has(.sb-activity-deck){min-height:420px}.sb-scene-4 .sb-activity-deck{left:2%;right:2%}}
+.sb-activity-deck .sb-vibe-card{left:0;right:0;margin-inline:auto;transform:none}
+
+/* v74: unified discovery and longer safety preview */
+.social-hero{width:100%;height:100%;min-height:220px;object-fit:cover;border-radius:inherit}.social-modes{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:12px 8px}.sb-scene-5 .sb-safety-sheet{max-height:calc(100% - 65px);scrollbar-width:thin}.sb-principles.sb-sequence-panel{max-height:90vh;overflow-y:auto}.sb-principles ul{gap:14px}.sb-principles li p{line-height:1.4}

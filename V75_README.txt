@@ -1,0 +1,1 @@
+Based on v74. Shorter principles, revised attraction copy, eight introduction panels (activity example removed), faster Be Safe messages, unified matches and activities inbox, creation only in My Twin. Local demonstration; no backend changes.

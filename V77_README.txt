@@ -1,0 +1,1 @@
+v77: unified discovery; two individual decisions then jam activity; no automatic match modal redirect; activity swipe dispatch and sample group chat. Existing credited human-made imagery reused. Browser navigation blocked; syntax checked.
